@@ -178,11 +178,23 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
 @media(max-width:1050px){.inventory-showcase{grid-template-columns:minmax(180px,.7fr) minmax(370px,1.3fr)}.kw-bag-panel{grid-column:1/-1}.kw-bag-grid{grid-template-columns:repeat(8,minmax(0,1fr))}.kw-bag-grid .slot{min-height:65px}}
 @media(max-width:650px){.inventory-showcase{grid-template-columns:1fr;gap:8px}.kw-profile-panel{order:1}.kw-doll-panel{order:0;min-height:0}.kw-bag-panel{order:2;grid-column:auto}.kw-doll-stage{grid-template-columns:64px minmax(130px,1fr) 64px;min-height:360px}.kw-doll-side{grid-template-rows:repeat(5,minmax(50px,1fr))}.kw-doll-slot{min-height:49px}.kw-doll-slot b{font-size:8px}.kw-doll-slot small{font-size:7px}.kw-doll-portrait,.kw-doll-portrait .avatar-render{min-height:350px}.kw-doll-portrait .avatar-portrait{max-height:355px}.kw-doll-bottom{gap:4px}.kw-doll-bottom .kw-doll-slot{min-height:55px}.kw-bag-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.kw-bag-grid .slot{min-height:54px}.kw-bag-grid .slot .ico{width:30px;height:29px}.kw-bag-grid .slot .ico svg{width:28px;height:28px}.kw-bag-grid .slot .nm{font-size:7px}.kw-profile-panel{padding:9px}}
 
+
+/* Knight War 5.0 — Character / Inventory refresh */
+.kw-v5-character-layout{display:grid;grid-template-columns:minmax(205px,.8fr) minmax(360px,1.35fr) minmax(205px,.8fr);gap:12px;padding:12px;background:radial-gradient(ellipse at 52% 38%,#3c3024 0,#17120e 62%)}
+.kw-v5-info,.kw-v5-doll,.kw-v5-stats,.kw-v5-bag{min-width:0;background:linear-gradient(155deg,#241d16,#100d0a);border:1px solid #75552e;border-radius:11px;padding:10px;box-shadow:inset 0 0 22px #0009}
+.kw-v5-heading{display:flex;justify-content:space-between;align-items:center;color:#f0d29a;font-family:Georgia,serif;font-weight:700;letter-spacing:.7px;border-bottom:1px solid #73552f;padding:5px 3px 9px;margin-bottom:10px;font-size:13px}.kw-v5-heading b{color:#ffe16b;font-size:18px}
+.kw-v5-identity{display:flex;align-items:center;gap:10px;padding:10px;background:#17120e;border:1px solid #4b3926;border-radius:8px;margin-bottom:10px}.kw-v5-identity .identity-emblem{width:42px;height:42px;display:grid;place-items:center;border:1px solid #98723d;border-radius:50%;font-size:24px;color:#e4bd75}.kw-v5-identity b,.kw-v5-identity small{display:block}.kw-v5-identity small,.kw-v5-info label{color:#b9a78b;font-size:11px}.kw-v5-info label{display:block;margin:8px 0}.kw-v5-info select{margin-top:4px;padding:7px}.kw-v5-level{border:1px solid #614729;background:#17120e;padding:10px;border-radius:8px;margin-top:12px}.kw-v5-level>div{display:flex;align-items:center;justify-content:space-between}.kw-v5-level>div span{color:#c4a36a;font-size:11px}.kw-v5-level>div b{font-size:25px;color:#f1d59d}.kw-v5-level strong{display:block;font-size:11px;color:#e8d8bd;margin:6px 0}.kw-v5-level>i{display:block;height:9px;background:#090807;border:1px solid #57432b;border-radius:10px;overflow:hidden}.kw-v5-level>i em{display:block;height:100%;background:linear-gradient(90deg,#9b6a2d,#f2ca69)}.kw-v5-level small{display:block;color:#b7a181;font-size:10px;margin-top:6px}
+.kw-v5-doll-stage{display:grid;grid-template-columns:minmax(76px,.75fr) minmax(150px,1.5fr) minmax(76px,.75fr);gap:5px;align-items:center;min-height:390px;background:radial-gradient(ellipse at 50% 43%,#59432b 0,#211910 48%,#100c09 100%);border:1px solid #60482b;border-radius:9px;padding:8px;overflow:hidden}.kw-v5-avatar{display:flex;align-items:center;justify-content:center;min-width:0;height:100%;position:relative}.kw-v5-avatar .avatar-render{width:100%;max-width:270px;min-height:320px}.kw-v5-avatar .avatar-portrait{width:100%;height:340px;object-fit:contain;filter:drop-shadow(0 8px 12px #000b)}.kw-v5-avatar .avatar-armor-badge{font-size:9px}.kw-v5-slots{display:grid;gap:5px;align-content:center}.kw-v5-slots .kw-doll-slot{padding:5px 3px;min-height:57px;border-radius:6px;background:linear-gradient(145deg,#33291d,#15100c);border:1px solid #70512d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0}.kw-v5-slots .kw-doll-slot b{font-size:9px;color:#c6a873}.kw-v5-slots .kw-doll-slot .kw-slot-icon{font-size:19px;line-height:1.1}.kw-v5-slots .kw-doll-slot small{font-size:8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kw-v5-slots .kw-doll-slot.equipped{border-color:#b78b49;box-shadow:inset 0 0 10px #bd8a3b26}.kw-v5-job-switch{display:flex;gap:5px;margin-top:9px}.kw-v5-job-switch button{flex:1;padding:7px 2px;font-size:10px}.kw-v5-job-switch button.active{border-color:#e0b866;background:#6b4b25;color:#fff1c9}
+.kw-v5-stat-row{display:grid;grid-template-columns:38px 1fr 38px 28px;align-items:center;gap:5px;padding:7px 4px;border-bottom:1px solid #34291d}.kw-v5-stat-row>b{color:#d9b878;font-size:12px}.kw-v5-stat-row span{color:#c4b49b;font-size:11px}.kw-v5-stat-row strong{text-align:right;color:#f4e5c9}.kw-v5-stat-row button{padding:2px 0;border-radius:4px}.kw-v5-actions{display:flex;gap:6px;margin-top:10px}.kw-v5-actions button{flex:1;padding:7px 3px;font-size:11px}.kw-v5-combat{display:grid;gap:6px;margin-top:12px;padding:9px;background:#17120e;border:1px solid #4b3926;border-radius:7px}.kw-v5-combat div,.kw-v5-records div{display:flex;justify-content:space-between;gap:8px;font-size:11px}.kw-v5-combat span,.kw-v5-records span{color:#b5a487}.kw-v5-combat b,.kw-v5-records b{color:#f0d29a}.kw-v5-records{display:grid;gap:6px;margin-top:10px}
+.kw-v5-inventory-layout{display:grid;grid-template-columns:minmax(250px,.9fr) minmax(400px,1.4fr);gap:12px;padding:12px;background:radial-gradient(ellipse at 50% 30%,#35291e,#120e0b 70%)}.kw-v5-doll.compact .kw-v5-doll-stage{min-height:365px;grid-template-columns:68px minmax(130px,1fr) 68px}.kw-v5-doll.compact .kw-v5-avatar .avatar-portrait{height:315px}.kw-v5-slots.bottom{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:7px}.kw-v5-equipped-note{font-size:10px;color:#b9a78b;text-align:center;margin-top:9px}.kw-v5-bag{padding:10px}.kw-v5-bag .kw-bag-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}.kw-v5-bag .slot{border-radius:5px;min-height:58px;padding:3px}.kw-v5-bag .slot .ico{font-size:22px}.kw-v5-bag .slot .nm{font-size:8px;line-height:1.1;max-height:18px;overflow:hidden}.kw-v5-detail{margin-top:10px;padding:12px;border:1px solid #806039;border-radius:8px;background:linear-gradient(145deg,#211910,#0d0a08);min-height:125px}.kw-v5-detail h3{margin:0;color:#e8c16e;font-family:Georgia,serif}.kw-v5-detail p{margin:4px 0 9px;color:#bca98b;font-size:11px}.kw-v5-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.kw-v5-detail-grid div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #3b2e20;padding:5px 2px;font-size:11px}.kw-v5-detail-grid span{color:#b6a58a}.kw-v5-detail-grid b{color:#e8d6b7;text-align:right}.kw-v5-detail-actions{display:flex;gap:6px;margin-top:10px}.kw-v5-detail-actions button{flex:1;padding:7px 4px;font-size:10px}
+@media(max-width:900px){.kw-v5-character-layout{grid-template-columns:1fr 1.2fr}.kw-v5-stats{grid-column:1/-1}.kw-v5-inventory-layout{grid-template-columns:1fr}.kw-v5-doll.compact .kw-v5-doll-stage{min-height:300px}}
+@media(max-width:560px){.kw-v5-character-layout{grid-template-columns:1fr}.kw-v5-doll-stage{min-height:340px;grid-template-columns:65px minmax(120px,1fr) 65px}.kw-v5-avatar .avatar-portrait{height:300px}.kw-v5-inventory-layout{padding:7px}.kw-v5-doll.compact .kw-v5-doll-stage{grid-template-columns:55px minmax(100px,1fr) 55px}.kw-v5-bag .kw-bag-grid{gap:3px}.kw-v5-bag .slot{min-height:47px}.kw-v5-bag .slot .nm{display:none}.kw-v5-detail-grid{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 4.7</span></header>
+<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 5.0</span></header>
 <section class="stats">
  <div class="stat"><small>Seviye</small><strong id="level">4</strong><div class="xpbar"><span id="xpbar"></span></div><small id="xptext">155 / 400 XP</small></div>
  <div class="stat"><small>Gümüş</small><strong id="silver">3</strong></div>
@@ -198,7 +210,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
  <div class="panel"><b>Geliştirme istatistikleri</b><div class="row small" style="margin-top:10px"><span class="muted">Deneme</span><b id="attempts">2</b></div><div class="row small"><span class="muted">Başarı</span><b id="successes">1</b></div><div class="row small"><span class="muted">Başarısızlık</span><b id="failures">0</b></div><div class="row small"><span class="muted">En yüksek geliştirme</span><b id="bestPlus">+0</b></div><div class="row small"><span class="muted">Rekor eşya</span><b id="bestItem" style="text-align:right">Henüz yok</b></div></div>
  <div class="panel"><b>Oyun kaydı</b><p class="small muted">İlerlemen bu tarayıcıda otomatik saklanır. Ayrıca yedek dosyası indirebilir veya önceki yedeği yükleyebilirsin.</p><div class="two"><button id="exportSave">Yedeği indir</button><button id="importBtn">Yedek yükle</button></div><input id="importFile" type="file" accept="application/json" hidden><button class="subtle" style="width:100%;margin-top:8px" id="resetBtn">Yeni oyun başlat</button></div>
  </aside></main>
-<footer>Knight War v4.6 · Geliştirilmiş karakter ve ekipman görselleri · Tek oyunculu yerel oyun</footer>
+<footer>Knight War v5.0 · Geliştirilmiş karakter ve ekipman görselleri · Tek oyunculu yerel oyun</footer>
 </div>
 <script>
 "use strict";
@@ -359,20 +371,37 @@ function hero(title,desc){return `<div class="hero"><h2>${title}</h2><p>${desc}<
 function renderCharacter(v){
  const st=stats(),c=state.character;
  const left=['helmet','earringL','weaponL','pauldron','pads','gauntlets','boots'];
- const right=['weaponR','earringR','necklace','belt','ringR','ringL'];
- const slotCard=k=>{let a=findItem(state.equipment[k]);return `<button class="usko-equip ${a?'equipped':''}" data-equip-slot="${k}"><b>${slotNames[k]}</b><span class="paper-icon">${a?icon(a):'＋'}</span><small>${a?`${esc(a.name)} +${a.plus}`:'Boş'}</small></button>`};
- v.innerHTML=hero("Karakter","Irk, job, seviye ve karakter gelişim bilgileri.")+
- `<div class="usko-window"><div class="usko-title"><span>♙ CHARACTER STATUS</span><span>LEVEL ${state.level}</span></div>
- <div class="character-profile-grid">
-  <div class="character-identity"><div class="identity-emblem">♞</div><div class="identity-fields"><label>Irk<select id="profileRace"><option ${c.race==='Human'?'selected':''}>Human</option><option ${c.race==='Karus'?'selected':''}>Karus</option></select></label><label>Job<select id="profileJob"><option ${c.job==='Warrior'?'selected':''}>Warrior</option><option ${c.job==='Rogue'?'selected':''}>Rogue</option><option ${c.job==='Mage'?'selected':''}>Mage</option><option ${c.job==='Priest'?'selected':''}>Priest</option></select></label><label>Cinsiyet<select id="profileGender"><option value="Male" ${c.gender==='Male'?'selected':''}>Erkek</option><option value="Female" ${c.gender==='Female'?'selected':''}>Kadın</option></select></label></div></div>
-  <div class="character-level-card"><div class="level-line"><span>LEVEL</span><strong>${state.level}</strong><span class="level-xp">${Math.floor(state.xp)} / ${state.level<100?xpForNextLevel(state.level):0} EXP</span></div><div class="character-xp"><i style="width:${Math.min(100,(state.level<100?state.xp/xpForNextLevel(state.level)*100:100))}%"></i></div><div class="character-xp-foot"><span>Seviye ${state.level}</span><span>Sonraki seviye ${state.level<100?Math.ceil(xpForNextLevel(state.level)-state.xp):0} EXP</span></div></div>
- </div>
- <div class="character-body-grid">
- <div class="character-stats-panel"><div class="character-paper-title">CHARACTER STATS</div><div class="stat-points-banner"><span>Dağıtılabilir stat puanı · ＋ ile dağıt</span><b>${c.statPoints}</b></div><div class="attribute-grid">${[['STR','Güç','str'],['DEX','Çeviklik','dex'],['INT','Zekâ','int'],['WIS','Bilgelik','wis'],['HP','Can','hp'],['MP','Mana','mp']].map(([abbr,label,key])=>`<div class="attribute-card"><span>${abbr}</span><small>${label}</small><b>${Number(c[key])||0}</b><button class="stat-add" data-stat-add="${key}" title="${label} +1" ${c.statPoints<1?'disabled':''}>＋</button></div>`).join('')}</div><div class="character-combat-stats"><div><small>Saldırı</small><b>${st.attack}</b></div><div><small>Savunma</small><b>${st.defense}</b></div><div><small>Karakter gücü</small><b>${st.power}</b></div></div><div class="character-records"><div><span>Toplam kazı</span><b>${state.mines.toLocaleString('tr-TR')}</b></div><div><span>Gümüş</span><b>${state.silver.toLocaleString('tr-TR')}</b></div><div><span>Altın</span><b>${state.gold.toLocaleString('tr-TR')}</b></div></div></div></div></div>`;
- $('profileRace').onchange=e=>{c.race=e.target.value;save();msg(`Irk ${c.race} olarak güncellendi.`)};
- $('profileJob').onchange=e=>{c.job=e.target.value;enforceJobEquipment();save();msg(`Job ${c.job} olarak güncellendi. Uygun olmayan ekipmanlar çıkarıldı.`);render()};
- $('profileGender').onchange=e=>{c.gender=e.target.value;save();msg(`Cinsiyet ${c.gender==='Male'?'Erkek':'Kadın'} olarak güncellendi.`)};
+ const right=['weaponR','shield','earringR','necklace','belt','ringR','ringL'];
+ const slotCard=k=>{let a=findItem(state.equipment[k]);return `<button class="kw-doll-slot ${a?'equipped':'empty'}" data-equip-slot="${k}" title="${a?esc(itemTooltip(a)):esc(slotNames[k]+' · Boş')}"><b>${slotNames[k]}</b><span class="kw-slot-icon">${a?icon(a):'＋'}</span><small>${a?`${esc(a.name)} +${a.plus}`:'Boş'}</small></button>`};
+ v.innerHTML=hero("Karakter","Irkını, job’unu, seviyeni ve karakter gelişimini yönet.")+
+ `<div class="usko-window kw-character-v5"><div class="usko-title"><span>♙ CHARACTER STATUS</span><span>LEVEL ${state.level} · ${esc(c.race)} ${esc(c.job)}</span></div>
+ <div class="kw-v5-character-layout">
+  <section class="kw-v5-info"><div class="kw-v5-heading">KARAKTER BİLGİLERİ</div>
+   <div class="kw-v5-identity"><div class="identity-emblem">♞</div><div><b>${esc(c.race)} · ${esc(c.job)}</b><small>${c.gender==='Female'?'Kadın':'Erkek'} karakter</small></div></div>
+   <label>Irk<select id="profileRace"><option ${c.race==='Human'?'selected':''}>Human</option><option ${c.race==='Karus'?'selected':''}>Karus</option></select></label>
+   <label>Job<select id="profileJob"><option ${c.job==='Warrior'?'selected':''}>Warrior</option><option ${c.job==='Rogue'?'selected':''}>Rogue</option><option ${c.job==='Mage'?'selected':''}>Mage</option><option ${c.job==='Priest'?'selected':''}>Priest</option></select></label>
+   <label>Cinsiyet<select id="profileGender"><option value="Male" ${c.gender==='Male'?'selected':''}>Erkek</option><option value="Female" ${c.gender==='Female'?'selected':''}>Kadın</option></select></label>
+   <div class="kw-v5-level"><div><span>LEVEL</span><b>${state.level}</b></div><strong>${Math.floor(state.xp).toLocaleString('tr-TR')} / ${state.level<100?xpForNextLevel(state.level).toLocaleString('tr-TR'):'MAX'} EXP</strong><i><em style="width:${Math.min(100,state.level<100?state.xp/xpForNextLevel(state.level)*100:100)}%"></em></i><small>${state.level<100?Math.ceil(xpForNextLevel(state.level)-state.xp).toLocaleString('tr-TR')+' EXP sonraki seviyeye':'Maksimum seviye'}</small></div>
+  </section>
+  <section class="kw-v5-doll"><div class="kw-v5-heading">KARAKTER GÖRÜNÜMÜ <span>${esc(c.job.toUpperCase())}</span></div>
+   <div class="kw-v5-doll-stage"><div class="kw-v5-slots">${left.map(slotCard).join('')}</div><div class="kw-v5-avatar">${renderCharacterAvatar()}</div><div class="kw-v5-slots">${right.map(slotCard).join('')}</div></div>
+   <div class="kw-v5-job-switch">${['Warrior','Rogue','Mage','Priest'].map(j=>`<button data-v5-job="${j}" class="${c.job===j?'active':''}">${j.toUpperCase()}</button>`).join('')}</div>
+  </section>
+  <section class="kw-v5-stats"><div class="kw-v5-heading">STAT PUANLARI <b>${c.statPoints}</b></div>
+   ${[['STR','Güç','str'],['DEX','Çeviklik','dex'],['INT','Zekâ','int'],['WIS','Bilgelik','wis'],['HP','Can','hp'],['MP','Mana','mp']].map(([a,l,k])=>`<div class="kw-v5-stat-row"><b>${a}</b><span>${l}</span><strong>${Number(c[k])||0}</strong><button data-stat-add="${k}" ${c.statPoints<1?'disabled':''}>＋</button></div>`).join('')}
+   <div class="kw-v5-actions"><button class="primary" id="kwStatConfirm">Onayla</button><button class="subtle" id="kwStatReset">Sıfırla</button></div>
+   <div class="kw-v5-combat"><div><span>Saldırı</span><b>${st.attack}</b></div><div><span>Savunma</span><b>${st.defense}</b></div><div><span>Karakter gücü</span><b>${st.power}</b></div></div>
+   <div class="kw-v5-records"><div><span>Gümüş</span><b>${state.silver.toLocaleString('tr-TR')}</b></div><div><span>Altın</span><b>${state.gold.toLocaleString('tr-TR')}</b></div></div>
+  </section>
+ </div></div>`;
+ $('profileRace').onchange=e=>{c.race=e.target.value;save();render()};
+ $('profileJob').onchange=e=>{c.job=e.target.value;enforceJobEquipment();save();msg('Job güncellendi; uygun olmayan ekipmanlar çıkarıldı.');render()};
+ $('profileGender').onchange=e=>{c.gender=e.target.value;save();render()};
  v.querySelectorAll('[data-stat-add]').forEach(btn=>btn.onclick=()=>distributeStatPoint(btn.dataset.statAdd));
+ v.querySelectorAll('[data-v5-job]').forEach(btn=>btn.onclick=()=>{c.job=btn.dataset.v5Job;enforceJobEquipment();save();render()});
+ const ok=v.querySelector('#kwStatConfirm');if(ok)ok.onclick=()=>{save();msg('Stat puanların kaydedildi.','good');render()};
+ const reset=v.querySelector('#kwStatReset');if(reset)reset.onclick=()=>msg('Stat sıfırlama şu an desteklenmiyor.','bad');
+ v.querySelectorAll('[data-equip-slot]').forEach(el=>el.onclick=()=>{const k=el.dataset.equipSlot,id=state.equipment[k];if(id)unequip(k);else msg(slotNames[k]+' yuvası için envanterden uygun eşya seç.')});
 }
 function distributeStatPoint(key){
  const allowed=['str','dex','int','wis','hp','mp'];if(!allowed.includes(key))return;
@@ -556,51 +585,18 @@ function itemTooltip(x){
  return `${x.name}\n${grade}\n${stats}${cls?`\nSınıf: ${cls}`:""}`;
 }
 function renderInventory(v){
- const b=bag(),x=selectedItem(),c=state.character,st=stats();
- const xpPct=Math.min(100,state.level<100?state.xp/xpForNextLevel(state.level)*100:100);
- const statRows=[["STR","Güç","str"],["DEX","Çeviklik","dex"],["INT","Zekâ","int"],["WIS","Bilgelik","wis"],["HP","Can","hp"],["MP","Mana","mp"]];
- const slotButton=k=>{const a=findItem(state.equipment[k]);return `<button class="kw-doll-slot ${a?"equipped":"empty"}" data-equip-slot="${k}" title="${a?esc(itemTooltip(a)):esc(slotNames[k]+" · Boş")}"><b>${slotNames[k]}</b><span class="kw-slot-icon">${a?icon(a):"＋"}</span><small>${a?`${esc(a.name)} +${a.plus}`:"Boş"}</small></button>`};
- const leftSlots=["helmet","earringL","shield","pauldron","gauntlets"];
- const rightSlots=["weaponL","pads","boots","weaponR","earringR"];
- const bottomSlots=["necklace","belt","ringR","ringL"];
- v.innerHTML=`<div class="usko-window">
- <div class="usko-title"><span>⚔ KNIGHT WAR · CHARACTER & INVENTORY</span><span>LEVEL ${state.level} · ${b.length}/48 SLOT</span></div>
- <div class="inventory-showcase">
-  <section class="kw-profile-panel">
-   <div class="kw-panel-heading">KARAKTER BİLGİLERİ</div>
-   <div class="kw-profile-top"><div class="kw-profile-emblem">♜</div><div><div class="kw-profile-name">${esc(c.race)} ${esc(c.job)}</div><div class="kw-profile-level">Seviye ${state.level} · ${c.gender==="Female"?"Kadın":"Erkek"}</div></div></div>
-   <div class="kw-profile-xp"><i style="width:${xpPct}%"></i></div><div class="kw-profile-xp-label"><span>${Math.floor(state.xp).toLocaleString("tr-TR")} EXP</span><span>${state.level<100?Math.ceil(xpForNextLevel(state.level)-state.xp).toLocaleString("tr-TR")+" kaldı":"MAX LEVEL"}</span></div>
-   <div class="kw-profile-currency"><div><span>Gümüş</span><b>${state.silver.toLocaleString("tr-TR")}</b></div><div><span>Altın</span><b>${state.gold.toLocaleString("tr-TR")}</b></div><div><span>Toplam kazı</span><b>${state.mines.toLocaleString("tr-TR")}</b></div></div>
-   <div class="kw-stat-head"><span>STAT PUANLARI</span><strong>${c.statPoints}</strong></div>
-   ${statRows.map(([abbr,label,key])=>`<div class="kw-stat-row"><b>${abbr}</b><small>${label}</small><b>${Number(c[key])||0}</b><button data-stat-add="${key}" ${c.statPoints<1?"disabled":""}>＋</button></div>`).join("")}
-   <div class="kw-stat-actions"><button class="primary" id="kwStatConfirm">Onayla</button><button class="subtle" id="kwStatReset">Sıfırla</button></div>
-   <div class="kw-combat-list"><div><span>Saldırı</span><b>${st.attack}</b></div><div><span>Savunma</span><b>${st.defense}</b></div><div><span>Güç</span><b>${st.power}</b></div><div><span>Giyili</span><b>${equippedIds().length}</b></div></div>
-  </section>
-  <section class="kw-doll-panel">
-   <div class="kw-doll-top"><span>KARAKTER</span><span>${esc(c.race.toUpperCase())} ${esc(c.job.toUpperCase())}</span></div>
-   <div class="kw-doll-stage">
-    <div class="kw-doll-side">${leftSlots.map(slotButton).join("")}</div>
-    <div class="kw-doll-portrait">${renderCharacterAvatar()}</div>
-    <div class="kw-doll-side right">${rightSlots.map(slotButton).join("")}</div>
-   </div>
-   <div class="kw-doll-bottom">${bottomSlots.map(slotButton).join("")}</div>
-   <div class="kw-job-switch">${["Warrior","Rogue","Mage","Priest"].map(j=>`<button data-kw-job="${j}" class="${c.job===j?"active":""}">${j.toUpperCase()}</button>`).join("")}</div>
-  </section>
-  <section class="kw-bag-panel">
-   <div class="kw-panel-heading">ENVANTER <span style="float:right">${b.length}/48</span></div>
-   <div class="kw-bag-cats"><button class="active" data-kw-filter="all">Tümü</button><button data-kw-filter="gear">Ekipman</button><button data-kw-filter="material">Diğer</button></div>
-   <div class="kw-bag-grid">${Array.from({length:48},(_,i)=>{const a=b[i];return a?`<button class="slot ${a.id===state.selected?"selected":""} ${a.type==="gear"?upgradeTier(a.plus).cls:""}" data-item="${a.id}" title="${esc(itemTooltip(a))}" aria-label="${esc(itemTooltip(a))}"><span class="ico">${icon(a)}</span><span class="qty">${a.stack?a.qty:"+"+a.plus}</span><span class="nm">${esc(a.name)}</span></button>`:`<button class="slot" disabled aria-label="Boş yuva"><span class="muted">·</span></button>`}).join("")}</div>
-   <div class="kw-bag-foot"><span>48 YUVA · 6 × 8</span><span>${b.length} DOLU</span></div>
-   <div class="kw-item-detail">${x?`<h3>${esc(x.name)} ${x.type==="gear"?"+"+(x.plus||0):""}</h3><p>${esc(x.grade|| (x.type==="gear"?"Ekipman":"Malzeme"))}${classForItem(x)?` · ${esc(classForItem(x))}`:""}</p><div class="kw-detail-stats">${x.type==="gear"?`<span>Saldırı: ${x.attack||0}</span><span>Savunma: ${x.defense||0}</span><span>Adet: 1</span>`:`<span>Miktar: ${x.qty||1}</span>`}</div>`:`<h3>Eşya bilgisi</h3><p>Detaylarını görmek için envanterden bir eşya seç.</p>`}</div>
-  </section>
+ const b=bag(),x=selectedItem(),c=state.character;
+ const slotButton=k=>{const a=findItem(state.equipment[k]);return `<button class="kw-doll-slot ${a?'equipped':'empty'}" data-equip-slot="${k}" title="${a?esc(itemTooltip(a)):esc(slotNames[k]+' · Boş')}"><b>${slotNames[k]}</b><span class="kw-slot-icon">${a?icon(a):'＋'}</span><small>${a?`${esc(a.name)} +${a.plus}`:'Boş'}</small></button>`};
+ const leftSlots=['helmet','earringL','shield','pauldron','gauntlets'],rightSlots=['weaponL','pads','boots','weaponR','earringR'],bottomSlots=['necklace','belt','ringR','ringL'];
+ const detail=x?`<h3>${esc(x.name)} ${x.type==='gear'?'+'+(x.plus||0):''}</h3><p>${esc(x.grade||(x.type==='gear'?'Ekipman':'Malzeme'))}${classForItem(x)?' · '+esc(classForItem(x)):''}</p><div class="kw-v5-detail-grid">${x.type==='gear'?`<div><span>Saldırı gücü</span><b>${Number(x.attack)||0}</b></div><div><span>Savunma</span><b>${Number(x.defense)||0}</b></div><div><span>Geliştirme</span><b>+${Number(x.plus)||0}</b></div><div><span>Sınıf</span><b>${esc(classForItem(x)||'Genel')}</b></div>${x.requiredLevel!=null?`<div><span>Gerekli seviye</span><b>${x.requiredLevel}</b></div>`:''}${x.requiredDex!=null?`<div><span>Gerekli DEX</span><b>${x.requiredDex}</b></div>`:''}`:`<div><span>Miktar</span><b>${x.qty||1}</b></div>`}</div><div class="kw-v5-detail-actions">${x.type==='gear'?'<button class="primary" data-equip>KUŞAN</button>':''}<button data-anvil>ÖRSE GİT</button><button data-sell>SAT</button></div>`:`<h3>Eşya bilgisi</h3><p>Detaylarını görmek için envanterden bir eşya seç.</p>`;
+ v.innerHTML=`<div class="usko-window kw-inventory-v5"><div class="usko-title"><span>⚔ KNIGHT WAR · ENVANTER</span><span>${esc(c.race)} ${esc(c.job)} · ${b.length}/48 SLOT</span></div>
+ <div class="kw-v5-inventory-layout">
+  <section class="kw-v5-doll compact"><div class="kw-v5-heading">KUŞANILAN EKİPMAN</div><div class="kw-v5-doll-stage"><div class="kw-v5-slots">${leftSlots.map(slotButton).join('')}</div><div class="kw-v5-avatar">${renderCharacterAvatar()}</div><div class="kw-v5-slots">${rightSlots.map(slotButton).join('')}</div></div><div class="kw-v5-slots bottom">${bottomSlots.map(slotButton).join('')}</div><div class="kw-v5-equipped-note">Eşyayı çift dokunarak kuşanabilir, tek dokunarak ayrıntılarını görebilirsin.</div></section>
+  <section class="kw-v5-bag"><div class="kw-v5-heading">ENVANTER <b>${b.length}/48</b></div><div class="kw-bag-cats"><button class="active" data-kw-filter="all">Tümü</button><button data-kw-filter="gear">Ekipman</button><button data-kw-filter="material">Diğer</button></div><div class="kw-bag-grid">${Array.from({length:48},(_,i)=>{const a=b[i];return a?`<button class="slot ${a.id===state.selected?'selected':''} ${a.type==='gear'?upgradeTier(a.plus).cls:''}" data-item="${a.id}" title="${esc(itemTooltip(a))}" aria-label="${esc(itemTooltip(a))}"><span class="ico">${icon(a)}</span><span class="qty">${a.stack?a.qty:'+'+a.plus}</span><span class="nm">${esc(a.name)}</span></button>`:`<button class="slot" disabled aria-label="Boş yuva"><span class="muted">·</span></button>`}).join('')}</div><div class="kw-bag-foot"><span>48 YUVA · 6 × 8</span><span>${b.length} DOLU</span></div><div class="kw-v5-detail">${detail}</div></section>
  </div></div>`;
- v.querySelectorAll("[data-equip-slot]").forEach(el=>el.onclick=()=>{const k=el.dataset.equipSlot,id=state.equipment[k];if(id)unequip(k);else msg(`${slotNames[k]} yuvası için envanterden uygun eşya seç.`)});
- v.querySelectorAll("[data-item]").forEach(el=>{el.onclick=()=>{state.selected=Number(el.dataset.item);render()};el.ondblclick=()=>{state.selected=Number(el.dataset.item);equipSelected()}});
- v.querySelectorAll("[data-stat-add]").forEach(btn=>btn.onclick=()=>distributeStatPoint(btn.dataset.statAdd));
- v.querySelectorAll("[data-kw-job]").forEach(btn=>btn.onclick=()=>{c.job=btn.dataset.kwJob;enforceJobEquipment();save();render()});
- v.querySelectorAll("[data-kw-filter]").forEach(btn=>btn.onclick=()=>{const f=btn.dataset.kwFilter;v.querySelectorAll("[data-kw-filter]").forEach(z=>z.classList.toggle("active",z===btn));v.querySelectorAll(".kw-bag-grid .slot[data-item]").forEach(z=>{const a=findItem(Number(z.dataset.item));z.style.display=f==="all"||!a?"":f==="gear"?(a.type==="gear"?"":"none"):(a.type==="gear"?"none":"")})});
- const confirmBtn=v.querySelector("#kwStatConfirm");if(confirmBtn)confirmBtn.onclick=()=>{save();msg("Stat puanların kaydedildi.","good");render()};
- const resetBtn=v.querySelector("#kwStatReset");if(resetBtn)resetBtn.onclick=()=>msg("Stat sıfırlama şu an desteklenmiyor; puanlar geri alınamaz.","bad");
+ v.querySelectorAll('[data-equip-slot]').forEach(el=>el.onclick=()=>{const k=el.dataset.equipSlot,id=state.equipment[k];if(id)unequip(k);else msg(slotNames[k]+' yuvası için envanterden uygun eşya seç.')});
+ v.querySelectorAll('[data-item]').forEach(el=>{el.onclick=()=>{state.selected=Number(el.dataset.item);render()};el.ondblclick=()=>{state.selected=Number(el.dataset.item);equipSelected()}});
+ v.querySelectorAll('[data-kw-filter]').forEach(btn=>btn.onclick=()=>{const f=btn.dataset.kwFilter;v.querySelectorAll('[data-kw-filter]').forEach(z=>z.classList.toggle('active',z===btn));v.querySelectorAll('.kw-bag-grid .slot[data-item]').forEach(z=>{const a=findItem(Number(z.dataset.item));z.style.display=f==='all'||!a?'':f==='gear'?(a.type==='gear'?'':'none'):(a.type==='gear'?'none':'')})});
  bindDetail(v,x);
 }
 function gearArt(x){
