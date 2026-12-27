@@ -100,7 +100,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
 </head>
 <body>
 <div class="wrap">
-<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 4.1</span></header>
+<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 4.2</span></header>
 <section class="stats">
  <div class="stat"><small>Seviye</small><strong id="level">4</strong><div class="xpbar"><span id="xpbar"></span></div><small id="xptext">155 / 400 XP</small></div>
  <div class="stat"><small>Gümüş</small><strong id="silver">3</strong></div>
@@ -121,7 +121,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
 <script>
 "use strict";
 const SAVE_KEY="darkmine_save_v1";
-const SAVE_VERSION=19;
+const SAVE_VERSION=20;
 const initialState={
  level:1,xp:0,silver:20,gold:0,mines:0,region:"Crystal Cave",tab:"character",selected:1,nextId:5,
  character:{race:"Human",job:"Warrior",gender:"Male",str:60,dex:50,int:50,wis:50,hp:60,mp:50,statPoints:0},
@@ -142,9 +142,15 @@ function loadState(){
  try{let raw=localStorage.getItem(SAVE_KEY);if(!raw)return clone(initialState);let saved=JSON.parse(raw);return normalize({...clone(initialState),...saved});}
  catch(e){return clone(initialState)}
 }
+function xpForNextLevel(level){return Math.ceil(Math.max(1,level)*116.36363636363636)}
+function miningXpRate(){return ({bronze:1.25,silver:1.5,gold:2}[premiumTier()]||1)}
+function awardMiningXp(){if(state.level>=100){state.level=100;state.xp=0;return 0;}const gained=miningXpRate();state.xp+=gained;while(state.level<100&&state.xp>=xpForNextLevel(state.level)){state.xp-=xpForNextLevel(state.level);state.level++;state.character.statPoints=(Number(state.character.statPoints)||0)+5;}if(state.level>=100){state.level=100;state.xp=0;}return gained}
+function classForItem(x){if(!x)return "All Classes";let cl=x.class||"";if(cl==="Magician")cl="Mage";if(["Warrior","Rogue","Mage","Priest"].includes(cl))return cl;let n=String(x.name||"").toLowerCase();if(/^(warrior)\s/.test(n))return "Warrior";if(/^rogue\s/.test(n))return "Rogue";if(/^(magician|mage)\s/.test(n))return "Mage";if(/^priest\s/.test(n))return "Priest";if(/^(raptor|hepa's exceptional raptor|iron impact|hell breaker|totamic spear|hepa's exceptional totemic spear|glave|buju|hepa's exceptional iron impact|hepa's iron impact|exceptional iron impact|hepa's exceptional blade axe|hepa's blade axe|blade axe|hepa's glave|hepa's exceptional mirage|hepa's mirage|exceptional mirage|mirage|hepa's totemic club|totemic club|durandal|hepa's bone cleaver)/.test(n))return "Warrior";if(/^(shard|mirage dagger|dark vane|iron bow|hepa's vortex bow|scorpion scythe|windforce|azagai bow)/.test(n))return "Rogue";if(/^(elixir staff|hepa's exceptional elixir staff|salamander staff|codex gigas|hell blood)/.test(n))return "Mage";if(/^(smite hammer|hero mace|impact|ruahue)/.test(n))return "Priest";if(/^(warrior|rogue|magician|priest) (chitin|krowaz)/.test(n))return n.split(" ")[0]==="Magician"?"Mage":n.split(" ")[0];if(/^(warrior|rogue|magician|priest) (earring|pendant|ring)/.test(n))return n.split(" ")[0]==="Magician"?"Mage":n.split(" ")[0];return "All Classes"}
+function itemAllowedForJob(x){let cl=classForItem(x);return cl==="All Classes"||cl===state.character.job}
+function enforceJobEquipment(){for(const k of Object.keys(slotNames)){let id=state.equipment[k],x=findItem(id);if(x&&!itemAllowedForJob(x))state.equipment[k]=0;}}
 function normalize(s){
  s.items=Array.isArray(s.items)?s.items:[];s.bank=Array.isArray(s.bank)?s.bank:[];
- s.character={...clone(initialState.character),...(s.character||{})};
+ s.character={...clone(initialState.character),...(s.character||{})};if(s.character.job==="Magician")s.character.job="Mage";
  if(s.afk && s.afk.processedAttempts===undefined)s.afk.processedAttempts=Math.max(0,Number(s.afk.processedMinutes)||0)*20;
  const oldEquip=s.equipment||{};
  if(oldEquip.weaponR===undefined&&oldEquip.weapon!==undefined)oldEquip.weaponR=oldEquip.weapon;
@@ -181,8 +187,9 @@ function normalize(s){
  s.premiumTier=["bronze","silver","gold"].includes(s.premiumTier)?s.premiumTier:(s.premiumUntil>Date.now()?"gold":"");
  if(s.afk&&!Number.isFinite(Number(s.afk.startedAt)))s.afk=null;else if(s.afk)s.afk.region="Crystal Cave";
  s.upgradeLog=Array.isArray(s.upgradeLog)?s.upgradeLog.slice(-10).filter(z=>z&&typeof z.text==="string").map(z=>({text:z.text,ok:!!z.ok})):[];s.bestPlus=Math.max(0,Math.min(10,Math.floor(Number(s.bestPlus)||0)));s.bestItem=typeof s.bestItem==="string"?s.bestItem:"Henüz yok";
- s.level=Math.max(1,Math.floor(Number(s.level)||1));s.xp=Math.max(0,Math.floor(Number(s.xp)||0));
- while(s.xp>=s.level*100){s.xp-=s.level*100;s.level++;}
+ s.level=Math.max(1,Math.min(100,Math.floor(Number(s.level)||1)));s.xp=Math.max(0,Number(s.xp)||0);
+ while(s.level<100&&s.xp>=xpForNextLevel(s.level)){s.xp-=xpForNextLevel(s.level);s.level++;s.character.statPoints=(Number(s.character.statPoints)||0)+5;}if(s.level>=100){s.level=100;s.xp=0;}
+ enforceJobEquipment();
  for(let key of ["silver","gold","mines","attempts","successes","failures","dryStreak"])s[key]=Math.max(0,Math.floor(Number(s[key])||0));
  s.miningHistory=Array.isArray(s.miningHistory)?s.miningHistory.slice(-8).filter(z=>z&&typeof z.name==="string").map(z=>({name:z.name,at:Number(z.at)||Date.now(),qty:Math.max(1,Number(z.qty)||1)})):[];
  s.region="Crystal Cave";
@@ -253,7 +260,7 @@ function logUpgrade(text,ok){state.upgradeLog.push({text,ok});state.upgradeLog=s
 function stats(){let worn=equippedIds().map(findItem).filter(Boolean);let attack=10+worn.reduce((n,x)=>n+x.attack,0),defense=10+worn.reduce((n,x)=>n+x.defense+(Number(x.defBonus)||0),0),bonuses={str:0,dex:0,int:0,wis:0,hp:0,mana:0};for(const x of worn){const b=itemBonuses(x.name);for(const k of Object.keys(bonuses))bonuses[k]+=Number(x[k]??b[k]??0)||0;}return{attack,defense,power:attack+defense+Object.values(bonuses).reduce((a,b)=>a+b,0),bonuses}}
 function render(){
  $("level").textContent=state.level;$("silver").textContent=state.silver;$("gold").textContent=state.gold;$("mines").textContent=state.mines;
- $("xptext").textContent=`${state.xp} / ${state.level*100} XP`;$("xpbar").style.width=Math.min(100,state.xp/(state.level*100)*100)+"%";
+ $("xptext").textContent=`${Math.floor(state.xp)} / ${state.level<100?xpForNextLevel(state.level):0} XP`;$("xpbar").style.width=Math.min(100,(state.level<100?state.xp/xpForNextLevel(state.level)*100:100))+"%";
  $("power").textContent=stats().power;$("attempts").textContent=state.attempts;$("successes").textContent=state.successes;$("failures").textContent=state.failures;$("bestPlus").textContent="+"+state.bestPlus;$("bestItem").textContent=state.bestItem;
  document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===currentTab));
  const v=$("view");v.innerHTML="";
@@ -266,17 +273,16 @@ function renderCharacter(v){
  const left=['helmet','earringL','weaponL','pauldron','pads','gauntlets','boots'];
  const right=['weaponR','earringR','necklace','belt','ringR','ringL'];
  const slotCard=k=>{let a=findItem(state.equipment[k]);return `<button class="usko-equip ${a?'equipped':''}" data-equip-slot="${k}"><b>${slotNames[k]}</b><span class="paper-icon">${a?icon(a):'＋'}</span><small>${a?`${esc(a.name)} +${a.plus}`:'Boş'}</small></button>`};
- v.innerHTML=hero("Karakter","Karakter bilgileri, gelişim puanları ve kuşandığın ekipmanlar.")+
+ v.innerHTML=hero("Karakter","Irk, job, seviye ve karakter gelişim bilgileri.")+
  `<div class="usko-window"><div class="usko-title"><span>♙ CHARACTER STATUS</span><span>LEVEL ${state.level}</span></div>
  <div class="character-profile-grid">
   <div class="character-identity"><div class="identity-emblem">♞</div><div class="identity-fields"><label>Irk<select id="profileRace"><option ${c.race==='Human'?'selected':''}>Human</option><option ${c.race==='Karus'?'selected':''}>Karus</option></select></label><label>Job<select id="profileJob"><option ${c.job==='Warrior'?'selected':''}>Warrior</option><option ${c.job==='Rogue'?'selected':''}>Rogue</option><option ${c.job==='Mage'?'selected':''}>Mage</option><option ${c.job==='Priest'?'selected':''}>Priest</option></select></label><label>Cinsiyet<select id="profileGender"><option value="Male" ${c.gender==='Male'?'selected':''}>Erkek</option><option value="Female" ${c.gender==='Female'?'selected':''}>Kadın</option></select></label></div></div>
-  <div class="character-level-card"><div class="level-line"><span>LEVEL</span><strong>${state.level}</strong><span class="level-xp">${state.xp} / ${state.level*100} EXP</span></div><div class="character-xp"><i style="width:${Math.min(100,state.xp/(state.level*100)*100)}%"></i></div><div class="character-xp-foot"><span>Seviye ${state.level}</span><span>Sonraki seviye ${Math.max(0,state.level*100-state.xp)} EXP</span></div></div>
+  <div class="character-level-card"><div class="level-line"><span>LEVEL</span><strong>${state.level}</strong><span class="level-xp">${Math.floor(state.xp)} / ${state.level<100?xpForNextLevel(state.level):0} EXP</span></div><div class="character-xp"><i style="width:${Math.min(100,(state.level<100?state.xp/xpForNextLevel(state.level)*100:100))}%"></i></div><div class="character-xp-foot"><span>Seviye ${state.level}</span><span>Sonraki seviye ${state.level<100?Math.ceil(xpForNextLevel(state.level)-state.xp):0} EXP</span></div></div>
  </div>
- <div class="character-body-grid"><div class="character-paper"><div class="character-paper-title">EQUIPMENT</div><div class="usko-equip-grid">${slotCard('helmet')}<div class="usko-figure"><svg viewBox="0 0 180 300" role="img" aria-label="Knight War zırhlı karakter"><defs><linearGradient id="knArmor" x1="0" x2="1"><stop stop-color="#5c5548"/><stop offset=".5" stop-color="#c2a878"/><stop offset="1" stop-color="#494238"/></linearGradient></defs><ellipse cx="90" cy="286" rx="64" ry="9" fill="#0008"/><path d="M68 45 Q90 20 112 45 L108 78 L72 78Z" fill="url(#knArmor)" stroke="#e0c58e" stroke-width="3"/><path d="M73 58 L107 58 L103 72 L77 72Z" fill="#171719"/><path d="M62 82 L118 82 L135 160 L45 160Z" fill="url(#knArmor)" stroke="#d8bd86" stroke-width="3"/><path d="M62 88 L34 104 L24 176 L43 180 L62 130 M118 88 L146 104 L156 176 L137 180 L118 130" fill="url(#knArmor)" stroke="#d8bd86" stroke-width="3"/><path d="M57 158 L123 158 L116 238 L64 238Z" fill="#4c4438" stroke="#d8bd86" stroke-width="3"/><path d="M64 235 L87 235 L82 282 L55 282Z M93 235 L116 235 L125 282 L98 282Z" fill="url(#knArmor)" stroke="#d8bd86" stroke-width="3"/><path d="M90 83 L90 158 M48 121 L132 121" stroke="#f0d29a" stroke-width="3"/><path d="M20 95 L8 270 L17 278 L31 268 L40 104Z" fill="#8d9ba5" stroke="#e2d5b5" stroke-width="2"/><path d="M8 270 L2 288 L20 282 L17 278Z" fill="#c49b52"/></svg></div>${slotCard('earringR')}${slotCard('weaponR')}${slotCard('necklace')}${slotCard('pauldron')}${slotCard('belt')}${slotCard('pads')}${slotCard('ringR')}${slotCard('gauntlets')}${slotCard('ringL')}${slotCard('boots')}${slotCard('earringL')}${slotCard('weaponL')}</div></div>
+ <div class="character-body-grid">
  <div class="character-stats-panel"><div class="character-paper-title">CHARACTER STATS</div><div class="stat-points-banner"><span>Dağıtılabilir stat puanı</span><b>${c.statPoints}</b></div><div class="attribute-grid">${[['STR','Güç','str'],['DEX','Çeviklik','dex'],['INT','Zekâ','int'],['WIS','Bilgelik','wis'],['HP','Can','hp'],['MP','Mana','mp']].map(([abbr,label,key])=>`<div class="attribute-card"><span>${abbr}</span><small>${label}</small><b>${Number(c[key])||0}</b></div>`).join('')}</div><div class="character-combat-stats"><div><small>Saldırı</small><b>${st.attack}</b></div><div><small>Savunma</small><b>${st.defense}</b></div><div><small>Karakter gücü</small><b>${st.power}</b></div></div><div class="character-records"><div><span>Toplam kazı</span><b>${state.mines.toLocaleString('tr-TR')}</b></div><div><span>Gümüş</span><b>${state.silver.toLocaleString('tr-TR')}</b></div><div><span>Altın</span><b>${state.gold.toLocaleString('tr-TR')}</b></div></div></div></div></div>`;
- v.querySelectorAll('[data-equip-slot]').forEach(el=>el.onclick=()=>{let k=el.dataset.equipSlot,id=state.equipment[k];if(id){state.selected=id;switchTab('inventory')}else{msg(`${slotNames[k]} yuvası için envanterden uygun eşya seç.`)}});
  $('profileRace').onchange=e=>{c.race=e.target.value;save();msg(`Irk ${c.race} olarak güncellendi.`)};
- $('profileJob').onchange=e=>{c.job=e.target.value;save();msg(`Job ${c.job} olarak güncellendi.`)};
+ $('profileJob').onchange=e=>{c.job=e.target.value;enforceJobEquipment();save();msg(`Job ${c.job} olarak güncellendi. Uygun olmayan ekipmanlar çıkarıldı.`);render()};
  $('profileGender').onchange=e=>{c.gender=e.target.value;save();msg(`Cinsiyet ${c.gender==='Male'?'Erkek':'Kadın'} olarak güncellendi.`)};
 }
 const USKO_CATALOG=[
@@ -313,11 +319,11 @@ const pools={
  ]]
 };
 // USKO High Class items can also be discovered as rare mining rewards.
-for(const it of USKO_CATALOG){const w=it.type==="weapon"?0.22:it.name.toLowerCase().includes("earring")||it.name.toLowerCase().includes("ring")||it.name.toLowerCase().includes("belt")||it.name.toLowerCase().includes("pendant")||it.name.toLowerCase().includes("necklace")?0.16:0.18;pools["Crystal Cave"].push([it.name,"gear",w,1,{attack:it.attack||gearStats(it.name).attack,defense:it.defense||gearStats(it.name).defense}]);}
+for(const it of USKO_CATALOG){const w=it.type==="weapon"?0.22:it.name.toLowerCase().includes("earring")||it.name.toLowerCase().includes("ring")||it.name.toLowerCase().includes("belt")||it.name.toLowerCase().includes("pendant")||it.name.toLowerCase().includes("necklace")?0.16:0.18;pools["Crystal Cave"].push([it.name,"gear",w,1,{class:it.class,attack:it.attack||gearStats(it.name).attack,defense:it.defense||gearStats(it.name).defense}]);}
 function renderMine(v){
  const afkLimit=afkHours(),running=!!state.afk;
  v.innerHTML=hero("Madencilik","Tek maden alanında kazı yap, oyun kapalıyken de ganimet biriktir.")+
- `<div class="panel"><div class="row"><div><b>⛏️ Knight War Madeni</b><div class="small muted">Tüm seviyeler için tek ve ortak maden alanı</div></div><span class="tier-tag">${afkLimit} saat kapasite</span></div><div class="miner-scene ${running?"mining-active":""}" role="img" aria-label="Madencilik sırasında kazmasını kristale vuran zırhlı madenci">
+ `<div class="panel"><div class="row"><div><b>⛏️ Knight War Madeni</b><div class="small muted">Tüm seviyeler için tek ve ortak maden alanı · Kazı başına ${miningXpRate()} EXP</div></div><span class="tier-tag">${afkLimit} saat kapasite</span></div><div class="miner-scene ${running?"mining-active":""}" role="img" aria-label="Madencilik sırasında kazmasını kristale vuran zırhlı madenci">
 <svg viewBox="0 0 520 190" xmlns="http://www.w3.org/2000/svg">
 <defs>
  <linearGradient id="cave" x2="0" y2="1"><stop stop-color="#354653"/><stop offset="1" stop-color="#17130f"/></linearGradient>
@@ -360,7 +366,7 @@ function addLoot(name,type,qty=1,stats={}){
  const stackable=type!=="gear"&&type!=="tool";
  if(stackable){for(let x of arr){if(x.name===name&&x.stack&&x.qty<99&&left>0){let n=Math.min(99-x.qty,left);x.qty+=n;left-=n;}}}
  const bagCount=()=>arr.filter(x=>!eq.has(x.id)).length;
- while(left>0&&bagCount()<48){let n=stackable?Math.min(99,left):1;arr.push({id:next++,name,type,qty:n,stack:stackable,plus:0,attack:stats.attack||gearStats(name).attack||0,defense:stats.defense||gearStats(name).defense||0});left-=n;}
+ while(left>0&&bagCount()<48){let n=stackable?Math.min(99,left):1;arr.push({id:next++,name,type,qty:n,stack:stackable,plus:0,class:stats.class||undefined,attack:stats.attack||gearStats(name).attack||0,defense:stats.defense||gearStats(name).defense||0});left-=n;}
  if(left>0)return false;state.items=arr;state.nextId=next;return true;
 }
 function recordMiningLoot(name,qty=1){
@@ -397,18 +403,19 @@ function rollMiningReward(){
 function mine(){
  let req=1;
  if(state.level<req){msg(`${state.region} için ${req}. seviye gerekli.`,"bad");return}
- state.mines++;state.xp+=5;while(state.xp>=state.level*100){state.xp-=state.level*100;state.level++;state.character.statPoints=(Number(state.character.statPoints)||0)+5;}
+ state.mines++;const gainedXp=awardMiningXp();
  const result=rollMiningReward(),drop=result.drop;
  if(drop){
   if(addLoot(drop[0],drop[1],drop[3],drop[4])){state.lastDrop=`${drop[0]} x${drop[3]}`;recordMiningLoot(drop[0],drop[3]);msg(`${result.pity?"Şansın döndü! ":""}Madenden ${drop[0]} buldun!`,"good");}
   else{state.lastDrop="Envanter dolu — ödül alınamadı";msg("Envanter dolu. Önce yer açmalısın.","bad");}
- }else{state.lastDrop="Eşya çıkmadı";msg(`Kazı tamamlandı. 5 XP kazandın. Değerli ganimet şansı birikimi: ${state.dryStreak}/8`);}
+ }else{state.lastDrop="Eşya çıkmadı";msg(`Kazı tamamlandı. ${gainedXp} EXP kazandın. Değerli ganimet şansı birikimi: ${state.dryStreak}/8`);}
  render();
 }
 function renderInventory(v){
  let b=bag(),x=selectedItem();
- v.innerHTML=hero("Envanter","48 yuvalı çantan. Ekipmanlarını buradan seçip karakterine takabilirsin.")+
- `<div class="usko-window"><div class="usko-title"><span>🎒 INVENTORY</span><span>${b.length}/48 SLOT</span></div><div class="usko-bag-head"><b>ÇANTA</b><span>48 yuva · 6 × 8</span></div><div class="inventory paper-inventory">${Array.from({length:48},(_,i)=>{let a=b[i];return `<button class="slot ${a&&a.id===state.selected?'selected':''} ${a&&a.type==='gear'?upgradeTier(a.plus).cls:''}" data-item="${a?a.id:0}" draggable="${!!a}" aria-label="${a?esc(a.name):'Boş yuva'}">${a?`<span class="ico">${icon(a)}</span><span class="qty">${a.stack?a.qty:'+'+a.plus}</span><span class="nm">${esc(a.name)}</span>`:"<span class='muted'>·</span>"}</button>`}).join('')}</div><div class="usko-detail">${x&&!equippedIds().includes(x.id)?detailHTML(x):x?`<b>${esc(x.name)}</b><p class="small muted">Bu eşya karakter üzerinde takılı.</p><button data-unequip-selected>Çıkart</button>`:`<span class="small muted">Eşya ayrıntılarını görmek için bir yuvaya dokun.</span>`}</div></div>`;
+ v.innerHTML=hero("Envanter","Ekipman yuvaları ve 48 yuvalı çantan.")+
+ `<div class="usko-window"><div class="usko-title"><span>🎒 INVENTORY & EQUIPMENT</span><span>${b.length}/48 SLOT</span></div><div class="character-paper" style="margin:10px"><div class="character-paper-title">EQUIPMENT · ${esc(state.character.job.toUpperCase())}</div><div class="usko-equip-grid">${["helmet","earringL","weaponL","pauldron","pads","gauntlets","boots","weaponR","earringR","necklace","belt","ringR","ringL"].map(k=>{let a=findItem(state.equipment[k]);return `<button class="usko-equip ${a?"equipped":""}" data-equip-slot="${k}"><b>${slotNames[k]}</b><span class="paper-icon">${a?icon(a):"＋"}</span><small>${a?`${esc(a.name)} +${a.plus}`:"Boş"}</small></button>`}).join("")}</div></div><div class="usko-bag-head"><b>ÇANTA</b><span>48 yuva · 6 × 8</span></div><div class="inventory paper-inventory">${Array.from({length:48},(_,i)=>{let a=b[i];return `<button class="slot ${a&&a.id===state.selected?'selected':''} ${a&&a.type==='gear'?upgradeTier(a.plus).cls:''}" data-item="${a?a.id:0}" draggable="${!!a}" aria-label="${a?esc(a.name):'Boş yuva'}">${a?`<span class="ico">${icon(a)}</span><span class="qty">${a.stack?a.qty:'+'+a.plus}</span><span class="nm">${esc(a.name)}</span>`:"<span class='muted'>·</span>"}</button>`}).join('')}</div><div class="usko-detail">${x&&!equippedIds().includes(x.id)?detailHTML(x):x?`<b>${esc(x.name)}</b><p class="small muted">Bu eşya karakter üzerinde takılı.</p><button data-unequip-selected>Çıkart</button>`:`<span class="small muted">Eşya ayrıntılarını görmek için bir yuvaya dokun.</span>`}</div></div>`;
+ v.querySelectorAll('[data-equip-slot]').forEach(el=>el.onclick=()=>{let k=el.dataset.equipSlot,id=state.equipment[k];if(id)unequip(k);else msg(`${slotNames[k]} yuvası için envanterden uygun eşya seç.`)});
  v.querySelectorAll('[data-item]').forEach(el=>{el.onclick=()=>{state.selected=Number(el.dataset.item);render()};el.ondblclick=()=>{state.selected=Number(el.dataset.item);equipSelected()};});
  v.querySelectorAll('[data-unequip-selected]').forEach(el=>el.onclick=()=>{let k=Object.keys(state.equipment).find(k=>state.equipment[k]===state.selected);if(k)unequip(k)});
  bindDetail(v,x);
@@ -443,11 +450,12 @@ function icon(x){
  else if(x.type==="box"){g="📦";tone="box"}else if(x.type==="tool"){g="⛏️";tone="tool"}else if(n.includes("kaba maden taşı")){g="🪨";tone="silver"}else if(n.includes("gold")){g="🟡";tone="gold"}else if(n.includes("gem")){g="💎";tone="gem"}else if(n.includes("silver")){g="🥈";tone="silver"}
  return `<span class="ico ${tone}" title="${esc(x.name)}">${g}</span>`;
 }
-function detailHTML(x){let tier=x.type==="gear"?upgradeTier(x.plus):null;return `<div class="item-detail"><div class="item-heading">${icon(x)}<h3>${esc(x.name)}</h3></div>${x.type==="gear"?`<span class="tier-tag ${tier.cls}">${tier.name}</span><b>+${x.plus}</b><p class="muted small">Saldırı: ${x.attack} · Savunma: ${x.defense}${Object.entries(itemBonuses(x.name)).map(([k,val])=>` · ${k.toUpperCase()} +${val}`).join("")}</p><button class="primary" data-equip>Karaktere tak</button> <button data-anvil>Örs'e götür</button>`:`<p class="muted small">Miktar: ${x.qty}</p>${x.type==="box"?`<button class="primary" data-openbox>Kutuyu aç</button>`:x.type==="tool"?`<p class="small good">Madencilik ganimet ihtimalini %35’ten %40’a çıkarır.</p>`:""}`} <button class="danger" data-sell>NPC'ye sat</button></div>`}
+function detailHTML(x){let tier=x.type==="gear"?upgradeTier(x.plus):null;return `<div class="item-detail"><div class="item-heading">${icon(x)}<h3>${esc(x.name)}</h3></div>${x.type==="gear"?`<span class="tier-tag ${tier.cls}">${tier.name}</span><b>+${x.plus}</b><p class="muted small">Saldırı: ${x.attack} · Savunma: ${x.defense}${Object.entries(itemBonuses(x.name)).map(([k,val])=>` · ${k.toUpperCase()} +${val}`).join("")}</p>${itemAllowedForJob(x)?`<button class="primary" data-equip>Karaktere tak</button>`:`<p class="small bad">Bu eşya ${esc(classForItem(x))} sınıfına ait. ${esc(state.character.job)} karakteri kuşanamaz.</p>`} <button data-anvil>Örs'e götür</button>`:`<p class="muted small">Miktar: ${x.qty}</p>${x.type==="box"?`<button class="primary" data-openbox>Kutuyu aç</button>`:x.type==="tool"?`<p class="small good">Madencilik ganimet ihtimalini %35’ten %40’a çıkarır.</p>`:""}`} <button class="danger" data-sell>NPC'ye sat</button></div>`}
 function bindDetail(v,x){if(!x)return;let e=v.querySelector("[data-equip]");if(e)e.onclick=equipSelected;let a=v.querySelector("[data-anvil]");if(a)a.onclick=()=>switchTab("anvil");let s=v.querySelector("[data-sell]");if(s)s.onclick=sellSelected;let o=v.querySelector("[data-openbox]");if(o)o.onclick=openBox;}
-function equipToSlot(id,slot){let x=findItem(id);if(!x||x.type!=="gear")return;let group=slotFor(x),ok=(group==="weapon"&&slot.startsWith("weapon"))||(group==="ring"&&slot.startsWith("ring"))||(group==="earring"&&slot.startsWith("earring"))||group===slot;if(!ok){msg(`${x.name} bu ekipman yuvasına takılamaz.`,"bad");return;}let old=state.equipment[slot];state.equipment[slot]=x.id;state.selected=old||0;msg(`${x.name}, ${slotNames[slot]} yuvasına takıldı.`,"good");render();}
+function equipToSlot(id,slot){let x=findItem(id);if(!x||x.type!=="gear")return;if(!itemAllowedForJob(x)){msg(`${x.name} ${classForItem(x)} sınıfına ait.`,"bad");return;}let group=slotFor(x),ok=(group==="weapon"&&slot.startsWith("weapon"))||(group==="ring"&&slot.startsWith("ring"))||(group==="earring"&&slot.startsWith("earring"))||group===slot;if(!ok){msg(`${x.name} bu ekipman yuvasına takılamaz.`,"bad");return;}let old=state.equipment[slot];state.equipment[slot]=x.id;state.selected=old||0;msg(`${x.name}, ${slotNames[slot]} yuvasına takıldı.`,"good");render();}
 function equipSelected(){
  let x=selectedItem();if(!x||x.type!=="gear"){msg("Takmak için ekipman seçmelisin.","bad");return}
+ if(!itemAllowedForJob(x)){msg(`${x.name}, ${classForItem(x)} sınıfına ait; ${state.character.job} kuşanamaz.`,"bad");return}
  let group=slotFor(x);if(!group){msg("Bu eşyanın ekipman yuvası tanımlanmamış.","bad");return}
  const pairs={weapon:["weaponR","weaponL"],ring:["ringR","ringL"],earring:["earringR","earringL"]};
  let candidates=pairs[group]||[group];let slot=candidates.find(k=>!state.equipment[k])||candidates[0];
@@ -518,9 +526,9 @@ function convertBars(){
 
 
 const PREMIUM_PACKAGES=[
- {id:"bronze",name:"Bronze Premium",duration:30*86400000,price:150,bonus:5,hours:4,tag:"Bronze"},
- {id:"silver",name:"Silver Premium",duration:30*86400000,price:700,bonus:10,hours:6,tag:"Silver"},
- {id:"gold",name:"Gold Premium",duration:30*86400000,price:2000,bonus:15,hours:8,tag:"Gold"}
+ {id:"bronze",name:"Bronze Premium",duration:30*86400000,price:150,bonus:5,hours:4,xp:1.25,days:16,tag:"Bronze"},
+ {id:"silver",name:"Silver Premium",duration:30*86400000,price:700,bonus:10,hours:6,xp:1.5,days:13.3,tag:"Silver"},
+ {id:"gold",name:"Gold Premium",duration:30*86400000,price:2000,bonus:15,hours:8,xp:2,days:10,tag:"Gold"}
 ];
 function premiumActive(){return Number(state.premiumUntil)>Date.now()}
 function premiumTier(){return premiumActive()?(state.premiumTier||"gold"):""}
@@ -537,9 +545,9 @@ function currentDropChance(){
 }
 function renderPremium(v){
  const active=premiumActive(),chance=currentDropChance(),tier=premiumTier();
- v.innerHTML=hero("Premium Üyelik","Premium üyelik hem AFK madencilik süresini hem de her kazıdaki ganimet şansını artırır.")+
- `<div class="panel premium-status ${active?"premium-active":""}"><div class="row"><div><span class="tier-tag">${active?esc(tier.toUpperCase())+" PREMIUM":"PREMIUM YOK"}</span><h3 style="margin:8px 0 3px;color:var(--gold2)">${active?esc(tier[0].toUpperCase()+tier.slice(1))+" Premium aktif":"Normal hesap"}</h3><div class="small muted">${active?`Kalan süre: ${premiumRemaining()}`:"Premium olmadan da 2 saat AFK madencilik yapabilirsin."}</div></div><div class="premium-emblem">✦</div></div><div class="premium-rate"><div><small class="muted">Ganimet şansı</small><b>%${chance}</b></div><div><small class="muted">AFK süresi</small><b>${afkHours()} saat</b></div><div><small class="muted">Premium bonusu</small><b>+%${({bronze:5,silver:10,gold:15}[tier]||0)}</b></div></div></div>`+
- `<h3 style="color:var(--gold2)">Premium seviyeleri</h3><div class="premium-packages">${PREMIUM_PACKAGES.map(p=>`<div class="panel premium-package"><span class="tier-tag">${p.tag}</span><h3>${p.name}</h3><div class="premium-price">${p.price.toLocaleString("tr-TR")} <small>Gümüş / 30 gün</small></div><p class="small muted">AFK madencilik: ${p.hours} saat<br>Ganimet şansı: +%${p.bonus}</p><button class="primary" data-premium="${p.id}" style="width:100%" ${state.silver<p.price?"disabled":""}>${active?"Satın al / Süre ekle":"Satın al"}</button></div>`).join("")}</div>`+
+ v.innerHTML=hero("Premium Üyelik","Premium üyelik AFK süresini, ganimet şansını ve madencilikten kazanılan EXP miktarını artırır.")+
+ `<div class="panel premium-status ${active?"premium-active":""}"><div class="row"><div><span class="tier-tag">${active?esc(tier.toUpperCase())+" PREMIUM":"PREMIUM YOK"}</span><h3 style="margin:8px 0 3px;color:var(--gold2)">${active?esc(tier[0].toUpperCase()+tier.slice(1))+" Premium aktif":"Normal hesap"}</h3><div class="small muted">${active?`Kalan süre: ${premiumRemaining()}`:"Premium olmadan da 2 saat AFK madencilik yapabilirsin."}</div></div><div class="premium-emblem">✦</div></div><div class="premium-rate"><div><small class="muted">Ganimet şansı</small><b>%${chance}</b></div><div><small class="muted">AFK süresi</small><b>${afkHours()} saat</b></div><div><small class="muted">EXP bonusu</small><b>x${miningXpRate()}</b></div></div></div>`+
+ `<h3 style="color:var(--gold2)">Premium seviyeleri</h3><div class="premium-packages">${PREMIUM_PACKAGES.map(p=>`<div class="panel premium-package"><span class="tier-tag">${p.tag}</span><h3>${p.name}</h3><div class="premium-price">${p.price.toLocaleString("tr-TR")} <small>Gümüş / 30 gün</small></div><p class="small muted">AFK madencilik: ${p.hours} saat<br>Ganimet şansı: +%${p.bonus}<br>Madencilik EXP: x${p.xp}<br>100. seviye hedefi: yaklaşık ${p.days} gün</p><button class="primary" data-premium="${p.id}" style="width:100%" ${state.silver<p.price?"disabled":""}>${active?"Satın al / Süre ekle":"Satın al"}</button></div>`).join("")}</div>`+
  `<div class="notice"><b>Bilgi:</b> Premium oyun içi gümüşle alınır. Her üyelik 30 gün sürer. Daha üst veya farklı bir seviye satın aldığında yeni seviye ve süresi etkinleşir; mevcut kalan süre korunarak eklenir.</div>`;
  v.querySelectorAll("[data-premium]").forEach(b=>b.onclick=()=>purchasePremium(b.dataset.premium));
 }
@@ -555,7 +563,7 @@ function startAfk(){
  const req=1;
  if(state.level<req){msg(`${state.region} için ${req}. seviye gerekli.`,"bad");return}
  if(state.afk){msg("Madencilik zaten devam ediyor.");return}
- state.afk={startedAt:Date.now(),region:"Crystal Cave",processedAttempts:0};msg("Otomatik madencilik başladı. Her 3 saniyede bir, dakikada 20 kazı yapılacak.","good");render();
+ state.afk={startedAt:Date.now(),region:"Crystal Cave",processedAttempts:0};msg("Otomatik madencilik başladı. Her 3 saniyede bir, dakikada 20 kazı yapılacak. Her kazı EXP kazandırır.","good");render();
 }
 function processAfk(silent=false){
  if(!state.afk)return;
@@ -566,14 +574,14 @@ function processAfk(silent=false){
  const oldRegion=state.region;state.region=afk.region;let found=0,missed=0,full=false;
  for(let i=0;i<due;i++){
   const before={level:state.level,xp:state.xp,mines:state.mines,dryStreak:state.dryStreak,statPoints:state.character.statPoints};
-  state.mines++;state.xp+=5;while(state.xp>=state.level*100){state.xp-=state.level*100;state.level++;state.character.statPoints=(Number(state.character.statPoints)||0)+5;}
+  state.mines++;awardMiningXp();
   const result=rollMiningReward(),drop=result.drop;
   if(drop){if(addLoot(drop[0],drop[1],drop[3],drop[4])){found++;state.lastDrop=drop[0]+" x"+drop[3];recordMiningLoot(drop[0],drop[3]);}else{state.level=before.level;state.xp=before.xp;state.mines=before.mines;state.dryStreak=before.dryStreak;state.character.statPoints=before.statPoints;full=true;break;}}
   else{missed++;}
-  afk.processedAttempts++;
+  afk.processedAttempts++;if(state.level>=100)break;
  }
  state.region=oldRegion;
- if(full||afk.processedAttempts>=limit)state.afk=null;
+ if(full||afk.processedAttempts>=limit||state.level>=100)state.afk=null;
  save();
  if(!silent&&found)msg(`Otomatik madencilik: ${found} ganimet envanterine eklendi. ${missed} boş kazı.`,"good");
  if(full)msg("Envanter dolduğu için madencilik durdu. Ganimetlerin envanterinde.","bad");
