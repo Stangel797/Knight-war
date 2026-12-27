@@ -100,7 +100,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
 </head>
 <body>
 <div class="wrap">
-<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 4.2</span></header>
+<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 4.3</span></header>
 <section class="stats">
  <div class="stat"><small>Seviye</small><strong id="level">4</strong><div class="xpbar"><span id="xpbar"></span></div><small id="xptext">155 / 400 XP</small></div>
  <div class="stat"><small>Gümüş</small><strong id="silver">3</strong></div>
@@ -121,7 +121,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
 <script>
 "use strict";
 const SAVE_KEY="darkmine_save_v1";
-const SAVE_VERSION=20;
+const SAVE_VERSION=21;
 const initialState={
  level:1,xp:0,silver:20,gold:0,mines:0,region:"Crystal Cave",tab:"character",selected:1,nextId:5,
  character:{race:"Human",job:"Warrior",gender:"Male",str:60,dex:50,int:50,wis:50,hp:60,mp:50,statPoints:0},
@@ -421,25 +421,45 @@ function renderInventory(v){
  bindDetail(v,x);
 }
 function gearArt(x){
- const n=x.name.toLowerCase(),slot=slotFor(x);let kind=slot==="weapon"?"weapon":(["ring","earring","necklace","belt"].includes(slot)?"jewel":"armor"),shape="";
- if(slot==="weapon"){
-  if(/dagger|shard|vane|mirage/.test(n))shape=`<path class="blade" d="M31 5 L42 15 L24 49 L17 43Z"/><path class="edge" d="M31 5 L35 20 L24 49"/><path class="hilt" d="M12 43 L29 52 L24 58 L8 48Z"/><path class="gold" d="M7 40 L28 52 L24 57 L4 46Z"/><path class="grip" d="M11 49 L20 57 L16 62 L7 54Z"/>`;
-  else if(/bow/.test(n))shape=`<path class="gold" d="M14 7 Q53 31 14 58" fill="none"/><path class="string" d="M14 7 L14 58"/><path class="blade" d="M14 32 L53 26 L49 32 L14 34Z"/><path class="gold" d="M44 25 L58 21 L51 32 L58 42 L44 36Z"/>`;
-  else if(/staff|codex|hell blood/.test(n))shape=`<path class="shaft" d="M29 18 L34 59 L28 61 L23 20Z"/><path class="gem" d="M27 3 L40 13 L35 27 L21 27 L16 13Z"/><path class="gold" d="M18 14 L11 8 L21 9 M39 14 L47 8 L37 9"/><path class="shine" d="M27 7 L22 15 L29 22"/>`;
-  else if(/axe|impact|breaker|hammer|club/.test(n))shape=`<path class="shaft" d="M28 22 L35 60 L29 62 L22 24Z"/><path class="blade" d="M9 5 L42 7 L51 19 L42 31 L12 26 L4 17Z"/><path class="edge" d="M9 8 L39 10 L46 19 L38 26 L12 22Z"/><path class="gold" d="M22 8 L26 26"/>`;
-  else shape=`<path class="shaft" d="M29 14 L34 61 L28 62 L23 15Z"/><path class="blade" d="M28 3 L43 15 L37 27 L31 22 L26 28 L17 16Z"/><path class="edge" d="M28 3 L31 22 L43 15"/><path class="gold" d="M17 33 L40 33 L43 38 L14 38Z"/>`;
+ const n=String(x.name||"").toLowerCase(),slot=slotFor(x),job=classForItem(x);
+ const palettes={
+  Warrior:{metal:"#8da8b5",mid:"#536c7a",dark:"#263b49",accent:"#d7a64f",gem:"#e36a45",glow:"#e86b43"},
+  Rogue:{metal:"#a9c2a0",mid:"#526c54",dark:"#1d332d",accent:"#c2b36b",gem:"#62d4b2",glow:"#54caa5"},
+  Mage:{metal:"#b8a6e8",mid:"#62528e",dark:"#292347",accent:"#e0c2ff",gem:"#62b9ff",glow:"#6bbcff"},
+  Priest:{metal:"#e6d9aa",mid:"#9b8550",dark:"#40351e",accent:"#f0d18a",gem:"#8fe0cf",glow:"#f1d27e"},
+  All:{metal:"#b7c3cb",mid:"#65727b",dark:"#26313a",accent:"#d5ad67",gem:"#8cc9df",glow:"#8cc9df"}
+ };
+ const pal=palettes[job]||palettes.All,uid=`g${Number(x.id)||Math.abs([...n].reduce((a,c)=>a+c.charCodeAt(0),0))}`;
+ let kind=["ring","earring","necklace","belt"].includes(slot)?"jewel":slot==="weapon"?"weapon":"armor",shape="",detail="";
+ if(kind==="weapon"){
+  if(job==="Rogue"&&(/bow/.test(n)))shape=`<path class="metal" d="M17 5 Q55 31 17 59" fill="none" stroke-width="5"/><path class="wire" d="M17 5 L17 59"/><path class="metal" d="M17 30 L55 23 L49 31 L17 34Z"/><path class="accent" d="M47 22 L60 18 L53 31 L60 43 L47 37Z"/>`;
+  else if(job==="Rogue")shape=`<path class="metal" d="M32 4 L43 16 L24 48 L17 42Z"/><path class="edge" d="M32 4 L35 20 L24 48"/><path class="accent" d="M12 42 L31 51 L25 58 L7 48Z"/><path class="dark" d="M10 49 L20 56 L16 62 L6 54Z"/>`;
+  else if(job==="Mage")shape=`<path class="shaft" d="M28 19 L35 61 L28 62 L22 20Z"/><path class="gem" d="M31 2 L43 13 L39 28 L24 32 L15 19 L20 7Z"/><path class="accent" d="M18 17 Q5 7 12 3 M40 16 Q54 5 51 1" fill="none"/><path class="shine" d="M29 7 L23 17 L31 24"/>`;
+  else if(job==="Priest")shape=`<path class="shaft" d="M28 22 L34 61 L27 62 L22 23Z"/><path class="metal" d="M17 8 L47 8 L51 18 L43 31 L21 31 L13 18Z"/><path class="accent" d="M32 7 L32 30 M19 19 L45 19"/><path class="gem" d="M32 12 L38 19 L32 26 L26 19Z"/>`;
+  else if(/axe|impact|breaker|hammer|club/.test(n))shape=`<path class="shaft" d="M28 22 L35 61 L28 62 L22 24Z"/><path class="metal" d="M9 5 L42 7 L53 18 L43 33 L12 27 L4 17Z"/><path class="edge" d="M9 8 L39 10 L47 19 L38 27 L12 22Z"/><path class="accent" d="M22 8 L26 27"/>`;
+  else shape=`<path class="shaft" d="M28 14 L34 61 L27 62 L22 15Z"/><path class="metal" d="M28 3 L44 15 L39 29 L31 23 L25 30 L15 16Z"/><path class="edge" d="M28 3 L31 23 L44 15"/><path class="accent" d="M16 34 L42 34 L45 40 L13 40Z"/>`;
  }else if(kind==="jewel"){
-  if(slot==="ring")shape=`<ellipse class="gold" cx="32" cy="39" rx="19" ry="13"/><ellipse class="ring-hole" cx="32" cy="39" rx="10" ry="6"/><path class="gem" d="M32 13 L44 24 L32 35 L20 24Z"/><path class="shine" d="M32 15 L27 24 L32 31"/>`;
-  else if(slot==="earring")shape=`<path class="gold" d="M23 9 Q32 -1 41 9 Q47 20 32 37 Q17 20 23 9Z" fill="none"/><path class="gem" d="M32 23 L43 34 L32 53 L21 34Z"/><path class="shine" d="M32 26 L27 35 L32 45"/>`;
-  else if(slot==="belt")shape=`<path class="gold" d="M5 24 L59 24 L59 40 L5 40Z"/><rect class="gem" x="24" y="18" width="16" height="28" rx="3"/><path class="shine" d="M32 22 L27 31 L32 41"/>`;
-  else shape=`<path class="gold" d="M14 7 Q32 28 50 7" fill="none"/><path class="gold" d="M14 7 L32 35 L50 7" fill="none"/><path class="gem" d="M32 27 L45 40 L32 57 L19 40Z"/><path class="shine" d="M32 30 L25 41 L32 50"/>`;
- }else if(/helmet/.test(n))shape=`<path class="armor" d="M8 33 Q8 6 32 5 Q56 6 56 33 L53 45 L11 45Z"/><path class="dark" d="M13 29 L51 29 L47 39 L17 39Z"/><path class="gold" d="M32 7 L32 43 M8 34 L56 34"/><path class="shine" d="M17 17 Q31 8 43 17"/>`;
- else if(/glove|gauntlet/.test(n))shape=`<path class="armor" d="M14 55 L10 32 L13 23 L18 27 L19 10 Q23 5 27 10 L28 25 L31 6 Q36 3 39 9 L38 26 L43 13 Q48 11 50 17 L46 34 L48 48 L39 58Z"/><path class="gold" d="M14 39 L47 39 M20 48 L42 48"/><path class="shine" d="M23 14 L24 26"/>`;
- else if(/boot/.test(n))shape=`<path class="armor" d="M18 6 L42 6 L40 35 L55 43 L57 55 L8 55 L8 45 L19 34Z"/><path class="gold" d="M18 16 L42 16 M14 45 L52 45 M22 23 L40 23"/><path class="shine" d="M24 9 L25 32"/>`;
- else if(/pads|pants/.test(n))shape=`<path class="armor" d="M15 6 L49 6 L53 56 L36 56 L31 32 L26 56 L9 56Z"/><path class="gold" d="M15 13 L49 13 M32 13 L32 32 M11 48 L26 48 M37 48 L52 48"/><path class="shine" d="M20 15 L22 38"/>`;
- else shape=`<path class="armor" d="M18 5 L46 5 L59 20 L51 57 L13 57 L5 20Z"/><path class="gold" d="M18 5 L32 20 L46 5 M32 20 L32 56 M7 26 L57 26"/><path class="shine" d="M20 11 L27 20 L22 43"/>`;
- const theme=kind==="weapon"?"steel":kind==="jewel"?"gem":"armor";
- return `<svg class="gear-art ${kind}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fbff"/><stop offset=".22" stop-color="#9cb8ca"/><stop offset=".48" stop-color="#435d73"/><stop offset=".72" stop-color="#d7e3e8"/><stop offset="1" stop-color="#263542"/></linearGradient><linearGradient id="armor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2d9a0"/><stop offset=".25" stop-color="#8e9c8d"/><stop offset=".55" stop-color="#435c56"/><stop offset=".8" stop-color="#c6a66d"/><stop offset="1" stop-color="#263630"/></linearGradient><linearGradient id="gem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffbd2"/><stop offset=".25" stop-color="#83e5f4"/><stop offset=".55" stop-color="#3575b9"/><stop offset=".8" stop-color="#a55bd4"/><stop offset="1" stop-color="#251c4c"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b8"/><stop offset=".4" stop-color="#d6a34c"/><stop offset=".75" stop-color="#805324"/><stop offset="1" stop-color="#f5d78a"/></linearGradient></defs><g stroke="#161b20" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">${shape}</g></svg>`;
+  if(slot==="ring")shape=`<ellipse class="accent" cx="32" cy="40" rx="19" ry="13"/><ellipse class="hole" cx="32" cy="40" rx="10" ry="6"/><path class="gem" d="M32 9 L46 23 L32 36 L18 23Z"/>`;
+  else if(slot==="earring")shape=`<path class="accent" d="M22 8 Q32 -2 42 8 Q48 21 32 38 Q16 21 22 8Z" fill="none"/><path class="gem" d="M32 24 L44 35 L32 55 L20 35Z"/>`;
+  else if(slot==="belt")shape=`<path class="metal" d="M5 24 L59 24 L59 40 L5 40Z"/><rect class="accent" x="23" y="17" width="18" height="30" rx="3"/><path class="gem" d="M32 21 L39 31 L32 42 L25 31Z"/>`;
+  else shape=`<path class="accent" d="M13 7 Q32 30 51 7 M13 7 L32 37 L51 7" fill="none"/><path class="gem" d="M32 28 L46 41 L32 59 L18 41Z"/>`;
+ }else{
+  if(/helmet/.test(n)){
+   if(job==="Mage")shape=`<path class="metal" d="M12 39 Q8 13 30 7 L39 2 L44 18 Q55 24 53 43Z"/><path class="dark" d="M14 34 L51 34 L48 43 L16 43Z"/><path class="accent" d="M30 7 L34 34 M12 39 L53 39"/>`;
+   else if(job==="Rogue")shape=`<path class="metal" d="M8 39 Q10 12 31 7 L55 18 L48 42 L16 45Z"/><path class="dark" d="M12 32 L51 28 L48 41 L15 44Z"/><path class="accent" d="M31 8 L27 31 L49 20"/>`;
+   else if(job==="Priest")shape=`<path class="metal" d="M9 38 Q8 9 32 6 Q56 9 55 38 L50 46 L14 46Z"/><path class="accent" d="M32 7 L32 44 M9 37 L55 37"/><path class="gem" d="M32 13 L39 21 L32 29 L25 21Z"/>`;
+   else shape=`<path class="metal" d="M7 38 Q5 8 32 4 Q59 8 57 38 L51 48 L13 48Z"/><path class="dark" d="M12 30 L52 30 L48 42 L16 42Z"/><path class="accent" d="M32 5 L32 46 M8 36 L56 36"/>`;
+  }else if(/glove|gauntlet/.test(n))shape=`<path class="metal" d="M14 56 L10 32 L13 23 L18 27 L19 10 Q23 5 27 10 L28 25 L31 6 Q36 3 39 9 L38 26 L43 13 Q48 11 50 17 L46 34 L48 48 L39 58Z"/><path class="accent" d="M14 39 L47 39 M20 48 L42 48"/>`;
+  else if(/boot/.test(n))shape=`<path class="metal" d="M18 6 L42 6 L40 35 L55 43 L57 55 L8 55 L8 45 L19 34Z"/><path class="accent" d="M18 16 L42 16 M14 45 L52 45 M22 23 L40 23"/>`;
+  else if(/pads|pants/.test(n))shape=`<path class="metal" d="M15 6 L49 6 L53 56 L36 56 L31 32 L26 56 L9 56Z"/><path class="accent" d="M15 13 L49 13 M32 13 L32 32 M11 48 L26 48 M37 48 L52 48"/>`;
+  else if(job==="Mage")shape=`<path class="metal" d="M20 5 L44 5 L59 20 L53 58 L11 58 L5 20Z"/><path class="dark" d="M20 7 L32 22 L44 7 L49 52 L15 52Z"/><path class="accent" d="M20 5 L32 22 L44 5 M32 22 L32 57"/><path class="gem" d="M32 28 L39 36 L32 45 L25 36Z"/>`;
+  else if(job==="Rogue")shape=`<path class="metal" d="M18 5 L46 5 L59 20 L50 57 L14 57 L5 20Z"/><path class="dark" d="M18 8 L27 21 L19 48 L12 22Z M46 8 L37 21 L45 48 L52 22Z"/><path class="accent" d="M18 5 L32 18 L46 5 M32 18 L32 54"/>`;
+  else if(job==="Priest")shape=`<path class="metal" d="M18 5 L46 5 L59 20 L51 57 L13 57 L5 20Z"/><path class="accent" d="M18 5 L32 20 L46 5 M32 20 L32 56 M7 26 L57 26"/><path class="gem" d="M32 25 L40 34 L32 44 L24 34Z"/>`;
+  else shape=`<path class="metal" d="M18 5 L46 5 L59 20 L51 57 L13 57 L5 20Z"/><path class="accent" d="M18 5 L32 20 L46 5 M32 20 L32 56 M7 26 L57 26"/>`;
+ }
+ const tier=Number(x.plus)||0,glow=tier>=8?`<circle cx="32" cy="32" r="29" fill="none" stroke="${pal.glow}" stroke-width="2" opacity=".9"/>`:"";
+ const crest=job==="Warrior"?`<path class="crest" d="M32 19 L37 25 L32 31 L27 25Z"/>`:job==="Rogue"?`<path class="crest" d="M32 17 L37 30 L32 27 L27 30Z"/>`:job==="Mage"?`<path class="crest" d="M32 17 L39 27 L32 34 L25 27Z"/>`:job==="Priest"?`<path class="crest" d="M32 17 L35 25 L43 25 L36 30 L39 38 L32 33 L25 38 L28 30 L21 25 L29 25Z"/>`:"";
+ return `<svg class="gear-art ${kind} job-${job.toLowerCase()}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${uid}s" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fbff"/><stop offset=".24" stop-color="${pal.metal}"/><stop offset=".58" stop-color="${pal.mid}"/><stop offset="1" stop-color="${pal.dark}"/></linearGradient><linearGradient id="${uid}a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1c4"/><stop offset=".42" stop-color="${pal.accent}"/><stop offset="1" stop-color="${pal.mid}"/></linearGradient><linearGradient id="${uid}g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="${pal.gem}"/><stop offset="1" stop-color="${pal.dark}"/></linearGradient></defs>${glow}<g stroke="#17130f" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><style>.gear-art .metal{fill:url(#${uid}s)}.gear-art .dark{fill:${pal.dark};stroke:${pal.accent};stroke-width:1.4}.gear-art .accent{fill:url(#${uid}a);stroke:#3c2a18;stroke-width:1.4}.gear-art .gem{fill:url(#${uid}g);stroke:#f4e9d2;stroke-width:1.2}.gear-art .shaft{fill:${pal.dark};stroke:${pal.accent};stroke-width:2}.gear-art .edge,.gear-art .shine,.gear-art .wire{fill:none;stroke:#fff4d6;stroke-width:2}.gear-art .crest{fill:${pal.gem};stroke:#fff1cf;stroke-width:1}</style>${shape}${crest}</g></svg>`;
 }
 function icon(x){
  let n=x.name.toLowerCase(),g="◆",tone="common";
