@@ -75,11 +75,28 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
 .gen-arrow{text-align:center;color:#caa76c;font-size:24px;margin:7px}
 .gen-crack-wrap{text-align:center;margin-top:12px}
 .gen-crack{min-width:170px;background:linear-gradient(#b18b4e,#72512c);border:1px solid #e2c58c;color:#fff4d7;font-weight:800;font-size:16px;padding:12px 24px}
+
+/* Knight War 4.0 — USKO inspired inventory */
+.usko-window{border:1px solid #8c744d;border-radius:8px;padding:10px;background:linear-gradient(145deg,#30271c,#15120f);box-shadow:inset 0 0 0 2px #17120e,0 8px 22px #0007}
+.usko-title{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;margin:-1px -1px 10px;border:1px solid #655033;background:linear-gradient(90deg,#574124,#211910);color:#f1d39b;font-weight:800;letter-spacing:.7px;font-size:12px}
+.usko-layout{display:grid;grid-template-columns:minmax(190px,.82fr) minmax(0,1.35fr);gap:10px;align-items:start}
+.usko-paper{border:1px solid #59452e;border-radius:6px;padding:8px;background:radial-gradient(ellipse at 50% 42%,#3b3024,#17130f 72%)}
+.usko-equip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-items:center}
+.usko-equip{min-width:0;min-height:62px;padding:4px 2px;border:1px solid #6b5739;border-radius:4px;background:linear-gradient(145deg,#403322,#17130f);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;font-size:9px;color:#e8d8b8}
+.usko-equip b{font-size:9px;color:#d8b978}.usko-equip .paper-icon{font-size:20px;line-height:1.1}.usko-equip small{font-size:8px;color:#b7a58b;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.usko-equip.equipped{border-color:#83a987;box-shadow:inset 0 0 10px #6eaa7330}.usko-equip.drag-over,.paper-slot.drag-over{outline:2px solid #e6c47b;background:#4c3a22}
+.usko-figure{grid-column:2;grid-row:1/4;display:flex;align-items:center;justify-content:center;min-height:205px}.usko-figure svg{max-height:260px;width:100%;max-width:160px}
+.usko-coinbar{display:flex;justify-content:space-between;gap:8px;padding:7px 9px;margin-top:7px;background:#17120f;border:1px solid #4a3925;border-radius:5px;font-size:11px}.usko-bag{border:1px solid #59452e;border-radius:6px;padding:8px;background:linear-gradient(145deg,#211b14,#12100d)}
+.usko-bag-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:7px;font-size:11px;color:#e5c88f}.paper-inventory{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.paper-inventory .slot{min-height:58px;aspect-ratio:1;padding:3px;border-radius:4px;background:linear-gradient(145deg,#3a3023,#17130f);border-color:#59472f}.paper-inventory .slot .ico{width:29px;height:27px;font-size:17px}.paper-inventory .slot .nm{font-size:8px;line-height:1.05}.paper-inventory .slot .qty{font-size:9px}
+.usko-detail{margin-top:8px;padding:9px;border:1px solid #57442c;border-radius:5px;background:#17120e;font-size:12px}.usko-detail h3{margin:0 0 4px;color:#f0d29a;font-size:14px}.usko-detail .item-heading{display:flex;align-items:center;gap:8px}.usko-catalog-tools{display:grid;grid-template-columns:1fr 170px;gap:8px;margin:10px 0}.usko-catalog-tools input,.usko-catalog-tools select{min-width:0;background:#17120e;color:#eee4d4;border:1px solid #59452e;border-radius:6px;padding:9px}
+.usko-catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.usko-item{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #4b3b28;border-radius:6px;background:#1b1611;min-width:0}.usko-item .usko-item-icon{font-size:23px;min-width:30px;text-align:center}.usko-item .usko-item-info{min-width:0;flex:1}.usko-item b{display:block;font-size:11px;color:#f0d29a;overflow-wrap:anywhere}.usko-item small{display:block;font-size:10px;color:#b7a58b}.usko-item button{padding:6px 8px;font-size:10px;white-space:nowrap}.usko-tag{display:inline-block;font-size:9px;border:1px solid #8a6d43;color:#e8c98e;border-radius:10px;padding:1px 5px;margin-left:3px}
+@media(max-width:620px){.usko-layout{grid-template-columns:1fr}.usko-catalog-tools{grid-template-columns:1fr}.usko-catalog{grid-template-columns:1fr}.usko-figure{min-height:170px}.usko-equip{min-height:55px}.paper-inventory .slot{min-height:48px}.usko-window{padding:7px}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 3.8</span></header>
+<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 4.0</span></header>
 <section class="stats">
  <div class="stat"><small>Seviye</small><strong id="level">4</strong><div class="xpbar"><span id="xpbar"></span></div><small id="xptext">155 / 400 XP</small></div>
  <div class="stat"><small>Gümüş</small><strong id="silver">3</strong></div>
@@ -88,19 +105,19 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
  <div class="stat"><small>Karakter Gücü</small><strong id="power">20</strong></div>
 </section>
 <nav class="tabs" id="tabs">
- <button data-tab="character" class="active">♙ Karakter</button><button data-tab="mine">⛏ Madencilik</button><button data-tab="anvil">⚒ Büyülü Örs</button><button data-tab="shop">♜ NPC</button><button data-tab="inn">🏨 Inn Hostes</button><button data-tab="generator">💎 Chaotic Generator</button><button data-tab="premium">✦ Premium</button>
+ <button data-tab="character" class="active">♙ Karakter</button><button data-tab="catalog">⚔ USKO Eşya Kataloğu</button><button data-tab="mine">⛏ Madencilik</button><button data-tab="anvil">⚒ Büyülü Örs</button><button data-tab="shop">♜ NPC</button><button data-tab="inn">🏨 Inn Hostes</button><button data-tab="generator">💎 Chaotic Generator</button><button data-tab="premium">✦ Premium</button>
 </nav>
 <main><section class="view" id="view"></section><aside class="side">
  <div class="panel"><div class="row"><b>Son işlem</b><span class="small muted" id="saveState">Otomatik kayıt açık</span></div><div class="notice" id="notice" aria-live="polite">Madene hoş geldin.</div></div>
  <div class="panel"><b>Geliştirme istatistikleri</b><div class="row small" style="margin-top:10px"><span class="muted">Deneme</span><b id="attempts">2</b></div><div class="row small"><span class="muted">Başarı</span><b id="successes">1</b></div><div class="row small"><span class="muted">Başarısızlık</span><b id="failures">0</b></div><div class="row small"><span class="muted">En yüksek geliştirme</span><b id="bestPlus">+0</b></div><div class="row small"><span class="muted">Rekor eşya</span><b id="bestItem" style="text-align:right">Henüz yok</b></div></div>
  <div class="panel"><b>Oyun kaydı</b><p class="small muted">İlerlemen bu tarayıcıda otomatik saklanır. Ayrıca yedek dosyası indirebilir veya önceki yedeği yükleyebilirsin.</p><div class="two"><button id="exportSave">Yedeği indir</button><button id="importBtn">Yedek yükle</button></div><input id="importFile" type="file" accept="application/json" hidden><button class="subtle" style="width:100%;margin-top:8px" id="resetBtn">Yeni oyun başlat</button></div>
  </aside></main>
-<footer>Knight War v3.7 · Tek oyunculu yerel oyun · Kayıtlar bu tarayıcıda tutulur</footer>
+<footer>Knight War v4.0 · USKO eşya havuzu · Tek oyunculu yerel oyun · Kayıtlar bu tarayıcıda tutulur</footer>
 </div>
 <script>
 "use strict";
 const SAVE_KEY="darkmine_save_v1";
-const SAVE_VERSION=17;
+const SAVE_VERSION=18;
 const initialState={
  level:1,xp:0,silver:20,gold:0,mines:0,region:"Crystal Cave",tab:"character",selected:1,nextId:5,
  attempts:0,successes:0,failures:0,dryStreak:0,miningHistory:[],premiumUntil:0,premiumTier:"",afk:null,lastDrop:"Henüz kazı yapılmadı",upgradeLog:[],bestPlus:0,bestItem:"Henüz yok",bank:[],
@@ -138,7 +155,7 @@ function normalize(s){
   usedIds.add(x.id);next=Math.max(next,x.id+1);
   if(x.name==="Mining Pickaxe")x.type="tool";
   if(x.name==="BUS")x.type="scroll";
-  if(x.type==="gear"){let gs=gearStats(x.name);x.attack=gs.attack;x.defense=gs.defense;}
+  if(x.type==="gear"){let gs=gearStats(x.name),pl=Math.max(0,Math.min(10,Math.floor(Number(x.plus)||0)));if(gs.attack||gs.defense){x.attack=gs.attack+(gs.attack>0?pl*2:0);x.defense=gs.defense+(gs.defense>0?pl*2:0);}else{x.attack=Number(x.attack)||0;x.defense=Number(x.defense)||0;}}
   if(!["material","scroll","gear","box","tool"].includes(x.type))x.type="material";
   x.qty=Math.max(1,Math.floor(Number(x.qty)||1));x.plus=Math.max(0,Math.min(10,Math.floor(Number(x.plus)||0)));
   x.attack=Number.isFinite(Number(x.attack))?Number(x.attack):0;
@@ -162,7 +179,7 @@ function normalize(s){
  for(let key of ["silver","gold","mines","attempts","successes","failures","dryStreak"])s[key]=Math.max(0,Math.floor(Number(s[key])||0));
  s.miningHistory=Array.isArray(s.miningHistory)?s.miningHistory.slice(-8).filter(z=>z&&typeof z.name==="string").map(z=>({name:z.name,at:Number(z.at)||Date.now(),qty:Math.max(1,Number(z.qty)||1)})):[];
  s.region="Crystal Cave";
- if(!["character","mine","inventory","anvil","shop","inn","premium"].includes(s.tab))s.tab="character";
+ if(!["character","catalog","mine","inventory","anvil","shop","inn","premium","generator"].includes(s.tab))s.tab="character";
  if(!s.items.some(x=>x.id===Number(s.selected)))s.selected=0;else s.selected=Number(s.selected);
  s.nextId=Math.max(next,...s.items.map(x=>x.id+1),1);s.saveVersion=SAVE_VERSION;
  return s;
@@ -178,27 +195,45 @@ function slotFor(x){
  let n=x.name.toLowerCase();
  if(n==="high class weapon")return "weapon";
  if(n==="high class armor")return "pauldron";
- if(["mirage dagger","shard","raptor","dark vane","iron impact","deep scar","totamic spear","glave","exceptional raptor","exceptional shard","hell breaker","chaotic generator","giga axe","sword of madness","chaos nebiros","totamic club","impact","glacier erenion","shio tears","iron bow","composite bow","scorpion scythe","chitin bow","large breaker","salamander staff","elixir staff","windforce","lightning staff","hell blood","raptor +1"].includes(n))return"weapon";
- if(n.includes("helmet"))return"helmet";
- if(n.includes("glove")||n.includes("gauntlet"))return"gauntlets";
- if(n.includes("boot"))return"boots";
- if(n.includes("ring"))return"ring";
- if(n.includes("earring")||n.includes("ear")||n.includes("küpe"))return"earring";
- if(n.includes("necklace")||n.includes("pendant"))return"necklace";
- if(n.includes("belt")||n.includes("waist"))return"belt";
- if(n.includes("pants")||n.includes("trousers")||n.includes("pads"))return"pads";
- if(n.includes("armor")||n.includes("pauldron"))return"pauldron";
- return"";
+ if(["mirage dagger","shard","raptor","dark vane","iron impact","deep scar","totamic spear","glave","exceptional raptor","exceptional shard","hell breaker","chaotic generator","giga axe","sword of madness","chaos nebiros","totamic club","impact","glacier erenion","shio tears","iron bow","composite bow","scorpion scythe","chitin bow","large breaker","salamander staff","elixir staff","windforce","lightning staff","hell blood","raptor +1","hepa's exceptional raptor","hepa's raptor","hepa's exceptional elixir staff","hepa's elixir staff","hepa's exceptional totemic spear","hepa's totemic spear","hepa's vortex bow","iron bow","codex gigas","smite hammer","hero mace","hero bow","enion bow","hell breaker","iron bow","buju long spear","buju","hepa's exceptional iron impact","hepa's iron impact","exceptional iron impact","hepa's exceptional blade axe","hepa's blade axe","blade axe","hepa's glave","hepa's exceptional mirage","hepa's mirage","exceptional mirage","mirage","hepa's totemic club","totemic club","durandal","hepa's bone cleaver","azagai bow","ruahue","hepa's exceptional shard","exceptional shard","hepa's shard","hepa's exceptional dark vane","hepa's dark vane"].includes(n))return "weapon";
+ if(n.includes("helmet")||n.includes("crown"))return "helmet";
+ if(n.includes("glove")||n.includes("gauntlet"))return "gauntlets";
+ if(n.includes("boot"))return "boots";
+ if(n.includes("earring")||n.includes("ear")||n.includes("küpe"))return "earring";
+ if(n.includes("ring"))return "ring";
+ if(n.includes("necklace")||n.includes("pendant")||n.includes("pendent"))return "necklace";
+ if(n.includes("belt"))return "belt";
+ if(n.includes("pants")||n.includes("trousers")||n.includes("pads")||n.includes("lower garment"))return "pads";
+ if(n.includes("armor")||n.includes("pauldron")||n.includes("upper garment")||n.includes("robe")||n.includes("garment"))return "pauldron";
+ return "";
 }
 function gearStats(name){
  const n=name.toLowerCase();
- const weapon={"mirage dagger":18,"shard":22,"raptor":26,"dark vane":30,"iron impact":24,"deep scar":25,"totamic spear":23,"glave":20,"exceptional raptor":34,"exceptional shard":30,"hell breaker":36,"chaotic generator":34,"giga axe":35,"sword of madness":32,"chaos nebiros":38,"totamic club":25,"impact":24,"glacier erenion":30,"shio tears":29,"iron bow":23,"composite bow":14,"scorpion scythe":28,"chitin bow":20,"large breaker":25,"salamander staff":27,"elixir staff":30,"windforce":32,"lightning staff":25,"hell blood":33,"raptor +1":28};
+ const weapon={"mirage dagger":18,"shard":22,"raptor":26,"dark vane":30,"iron impact":24,"deep scar":25,"totamic spear":23,"glave":20,"exceptional raptor":34,"exceptional shard":30,"hell breaker":36,"chaotic generator":34,"giga axe":35,"sword of madness":32,"chaos nebiros":38,"totamic club":25,"impact":24,"glacier erenion":30,"shio tears":29,"iron bow":23,"composite bow":14,"scorpion scythe":28,"chitin bow":20,"large breaker":25,"salamander staff":27,"elixir staff":30,"windforce":32,"lightning staff":25,"hell blood":33,"raptor +1":28,"hepa's exceptional raptor":38,"hepa's raptor":32,"hepa's exceptional elixir staff":36,"hepa's elixir staff":31,"hepa's exceptional totemic spear":36,"hepa's totemic spear":31,"hepa's vortex bow":34,"codex gigas":35,"smite hammer":32,"hero mace":29,"hero bow":31,"enion bow":33,"buju long spear":38};
  if(weapon[n])return{attack:weapon[n],defense:0};
  if(n==="high class weapon")return{attack:27,defense:0};
  if(n==="high class armor")return{attack:0,defense:23};
- let tier=n.includes("mythril")?34:n.includes("krowaz")?30:n.includes("shell")?25:n.includes("chitin")?18:10;
+ let tier=n.includes("holy knight")?38:n.includes("krowaz")?34:n.includes("rosetta")?31:n.includes("chitin shell")?28:n.includes("mythril")?30:n.includes("chitin")?23:20;
  let slot=slotFor({name});
+ if(slot==="ring"||slot==="earring"||slot==="necklace"||slot==="belt")return{attack:0,defense:0};
  return{attack:0,defense:tier+(slot==="helmet"?2:slot==="gauntlets"?-2:slot==="boots"?-1:0)};
+}
+function itemBonuses(name){
+ const n=name.toLowerCase();
+ if(n.includes("warrior pendant"))return{str:7,hp:50};
+ if(n.includes("warrior earring"))return{str:5,hp:30};
+ if(n.includes("rogue earring"))return{dex:7,hp:30};
+ if(n.includes("mage earring")||n.includes("magician earring"))return{int:7,mana:40};
+ if(n.includes("priest earring"))return{hp:50,wis:7};
+ if(n.includes("iron necklace"))return{str:7,hp:50};
+ if(n.includes("glass belt"))return{hp:50,defBonus:5};
+ if(n.includes("skeleton belt"))return{hp:30,defBonus:8};
+ if(n.includes("lillime"))return{int:5,wis:5,mana:40};
+ if(n.includes("kekuri"))return{dex:5,hp:20};
+ if(n.includes("rol"))return{int:5,mana:30};
+ if(n.includes("judicious"))return{wis:5,hp:40};
+ if(n.includes("holy knight"))return{hp:80,wis:4};
+ return{};
 }
 function upgradeTier(plus){
  if(plus>=9)return {name:"Mitik",cls:"mythic"};
@@ -208,14 +243,14 @@ function upgradeTier(plus){
  return {name:"Standart",cls:""};
 }
 function logUpgrade(text,ok){state.upgradeLog.push({text,ok});state.upgradeLog=state.upgradeLog.slice(-10);}
-function stats(){let worn=equippedIds().map(findItem).filter(Boolean);let attack=10+worn.reduce((n,x)=>n+x.attack,0),defense=10+worn.reduce((n,x)=>n+x.defense,0);return{attack,defense,power:attack+defense}}
+function stats(){let worn=equippedIds().map(findItem).filter(Boolean);let attack=10+worn.reduce((n,x)=>n+x.attack,0),defense=10+worn.reduce((n,x)=>n+x.defense+(Number(x.defBonus)||0),0),bonuses={str:0,dex:0,int:0,wis:0,hp:0,mana:0};for(const x of worn){const b=itemBonuses(x.name);for(const k of Object.keys(bonuses))bonuses[k]+=Number(x[k]??b[k]??0)||0;}return{attack,defense,power:attack+defense+Object.values(bonuses).reduce((a,b)=>a+b,0),bonuses}}
 function render(){
  $("level").textContent=state.level;$("silver").textContent=state.silver;$("gold").textContent=state.gold;$("mines").textContent=state.mines;
  $("xptext").textContent=`${state.xp} / ${state.level*100} XP`;$("xpbar").style.width=Math.min(100,state.xp/(state.level*100)*100)+"%";
  $("power").textContent=stats().power;$("attempts").textContent=state.attempts;$("successes").textContent=state.successes;$("failures").textContent=state.failures;$("bestPlus").textContent="+"+state.bestPlus;$("bestItem").textContent=state.bestItem;
  document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===currentTab));
  const v=$("view");v.innerHTML="";
- if(currentTab==="character")renderCharacter(v);if(currentTab==="mine")renderMine(v);if(currentTab==="inventory")renderCharacter(v);if(currentTab==="anvil")renderAnvil(v);if(currentTab==="shop")renderShop(v);if(currentTab==="premium")renderPremium(v);if(currentTab==="inn")renderInn(v);if(currentTab==="generator")renderGenerator(v);
+ if(currentTab==="character")renderCharacter(v);if(currentTab==="catalog")renderCatalog(v);if(currentTab==="mine")renderMine(v);if(currentTab==="inventory")renderCharacter(v);if(currentTab==="anvil")renderAnvil(v);if(currentTab==="shop")renderShop(v);if(currentTab==="premium")renderPremium(v);if(currentTab==="inn")renderInn(v);if(currentTab==="generator")renderGenerator(v);
  save();
 }
 function hero(title,desc){return `<div class="hero"><h2>${title}</h2><p>${desc}</p></div>`}
@@ -223,18 +258,43 @@ function renderCharacter(v){
  let st=stats(),b=bag(),x=selectedItem();
  const left=['helmet','earringL','weaponL','pauldron','pads','gauntlets','boots'];
  const right=['weaponR','earringR','necklace','belt','ringR','ringL'];
- const slotCard=k=>{let a=findItem(state.equipment[k]);return `<button class="equip paper-slot ${a?'equipped':''}" data-equip-slot="${k}"><b>${slotNames[k]}</b><span class="paper-icon">${a?icon(a):'＋'}</span><span>${a?`${esc(a.name)} +${a.plus}`:'Boş yuva'}</span></button>`};
- v.innerHTML=hero("Karakter ve Envanter","Karakterini kuşandır, eşyalarını yönet ve savaş gücünü yükselt.")+
- `<div class="paperdoll panel"><div class="paper-head"><div><b>Karakter</b><div class="small muted">Seviye ${state.level} · Knight</div></div><div class="paper-power">GÜÇ <strong>${st.power}</strong></div></div>
- <div class="paper-stage"><div class="paper-side">${left.map(slotCard).join('')}</div>
- <div class="paper-figure"><svg viewBox="0 0 180 300" role="img" aria-label="Zırhlı şövalye silüeti"><defs><linearGradient id="knArmor" x1="0" x2="1"><stop stop-color="#5c5548"/><stop offset=".5" stop-color="#c2a878"/><stop offset="1" stop-color="#494238"/></linearGradient></defs><ellipse cx="90" cy="286" rx="64" ry="9" fill="#0008"/><path d="M68 45 Q90 20 112 45 L108 78 L72 78Z" fill="url(#knArmor)" stroke="#e0c58e" stroke-width="3"/><path d="M73 58 L107 58 L103 72 L77 72Z" fill="#171719"/><path d="M62 82 L118 82 L135 160 L45 160Z" fill="url(#knArmor)" stroke="#d8bd86" stroke-width="3"/><path d="M62 88 L34 104 L24 176 L43 180 L62 130 M118 88 L146 104 L156 176 L137 180 L118 130" fill="url(#knArmor)" stroke="#d8bd86" stroke-width="3"/><path d="M57 158 L123 158 L116 238 L64 238Z" fill="#4c4438" stroke="#d8bd86" stroke-width="3"/><path d="M64 235 L87 235 L82 282 L55 282Z M93 235 L116 235 L125 282 L98 282Z" fill="url(#knArmor)" stroke="#d8bd86" stroke-width="3"/><path d="M90 83 L90 158 M48 121 L132 121" stroke="#f0d29a" stroke-width="3"/><path d="M20 95 L8 270 L17 278 L31 268 L40 104Z" fill="#8d9ba5" stroke="#e2d5b5" stroke-width="2"/><path d="M8 270 L2 288 L20 282 L17 278Z" fill="#c49b52"/></svg><div class="paper-name">${esc(state.characterName||'Şövalye')}</div></div>
- <div class="paper-side">${right.map(slotCard).join('')}</div></div>
- <div class="paper-stats"><div><small>Saldırı</small><b>${st.attack}</b></div><div><small>Savunma</small><b>${st.defense}</b></div><div><small>Toplam kazı</small><b>${state.mines}</b></div></div></div>
- <div class="panel bag-panel"><div class="row"><h3 style="margin:0">Envanter</h3><span class="muted small">${b.length}/48 yuva dolu</span></div><div class="inventory paper-inventory" style="margin-top:10px">${Array.from({length:48},(_,i)=>{let a=b[i];return `<button class="slot ${a&&a.id===state.selected?'selected':''} ${a&&a.type==='gear'?upgradeTier(a.plus).cls:''}" data-item="${a?a.id:0}" aria-label="${a?esc(a.name):'Boş yuva'}">${a?`<span class="ico">${icon(a)}</span><span class="qty">${a.stack?a.qty:'+'+a.plus}</span><span class="nm">${esc(a.name)}</span>`:"<span class='muted'>·</span>"}</button>`}).join('')}</div>${x&&!equippedIds().includes(x.id)?detailHTML(x):x?`<div class="item-detail">Bu eşya karakter üzerinde takılı. <button data-unequip-selected>Çıkart</button></div>`:`<div class="item-detail muted">Eşya ayrıntıları ve kuşanma seçenekleri için envanterden bir eşya seç.</div>`}</div>`;
+ const slotCard=k=>{let a=findItem(state.equipment[k]);return `<button class="usko-equip ${a?'equipped':''}" data-equip-slot="${k}" data-drop-slot="${k}"><b>${slotNames[k]}</b><span class="paper-icon">${a?icon(a):'＋'}</span><small>${a?`${esc(a.name)} +${a.plus}`:'Boş'}</small></button>`};
+ v.innerHTML=hero("Karakter ve Envanter","USKO tarzı karakter ekipman görünümü ve çanta yönetimi.")+
+ `<div class="usko-window"><div class="usko-title"><span>♙ KARAKTER / INVENTORY</span><span>LEVEL ${state.level}</span></div><div class="usko-layout"><div class="usko-paper"><div class="usko-equip-grid">${slotCard('helmet')}<div class="usko-figure"><svg viewBox="0 0 180 300" role="img" aria-label="Knight War şövalye karakteri"><defs><linearGradient id="knArmor" x1="0" x2="1"><stop stop-color="#5c5548"/><stop offset=".5" stop-color="#c2a878"/><stop offset="1" stop-color="#494238"/></linearGradient></defs><ellipse cx="90" cy="286" rx="64" ry="9" fill="#0008"/><path d="M68 45 Q90 20 112 45 L108 78 L72 78Z" fill="url(#knArmor)" stroke="#e0c58e" stroke-width="3"/><path d="M73 58 L107 58 L103 72 L77 72Z" fill="#171719"/><path d="M62 82 L118 82 L135 160 L45 160Z" fill="url(#knArmor)" stroke="#d8bd86" stroke-width="3"/><path d="M62 88 L34 104 L24 176 L43 180 L62 130 M118 88 L146 104 L156 176 L137 180 L118 130" fill="url(#knArmor)" stroke="#d8bd86" stroke-width="3"/><path d="M57 158 L123 158 L116 238 L64 238Z" fill="#4c4438" stroke="#d8bd86" stroke-width="3"/><path d="M64 235 L87 235 L82 282 L55 282Z M93 235 L116 235 L125 282 L98 282Z" fill="url(#knArmor)" stroke="#d8bd86" stroke-width="3"/><path d="M90 83 L90 158 M48 121 L132 121" stroke="#f0d29a" stroke-width="3"/><path d="M20 95 L8 270 L17 278 L31 268 L40 104Z" fill="#8d9ba5" stroke="#e2d5b5" stroke-width="2"/><path d="M8 270 L2 288 L20 282 L17 278Z" fill="#c49b52"/></svg></div>${slotCard('earringR')}${slotCard('weaponR')}${slotCard('necklace')}${slotCard('pauldron')}${slotCard('belt')}${slotCard('pads')}${slotCard('ringR')}${slotCard('gauntlets')}${slotCard('ringL')}${slotCard('boots')}${slotCard('earringL')}${slotCard('weaponL')}</div><div class="usko-coinbar"><span>Gümüş: <b>${state.silver.toLocaleString('tr-TR')}</b></span><span>Altın: <b>${state.gold.toLocaleString('tr-TR')}</b></span><span>Güç: <b>${st.power}</b></span></div><div class="paper-stats" style="margin-top:7px"><div><small>Saldırı</small><b>${st.attack}</b></div><div><small>Savunma</small><b>${st.defense}</b></div><div><small>Toplam kazı</small><b>${state.mines}</b></div></div></div>
+ <div class="usko-bag"><div class="usko-bag-head"><b>🎒 INVENTORY</b><span>${b.length}/48</span></div><div class="inventory paper-inventory">${Array.from({length:48},(_,i)=>{let a=b[i];return `<button class="slot ${a&&a.id===state.selected?'selected':''} ${a&&a.type==='gear'?upgradeTier(a.plus).cls:''}" data-item="${a?a.id:0}" draggable="${!!a}" aria-label="${a?esc(a.name):'Boş yuva'}">${a?`<span class="ico">${icon(a)}</span><span class="qty">${a.stack?a.qty:'+'+a.plus}</span><span class="nm">${esc(a.name)}</span>`:"<span class='muted'>·</span>"}</button>`}).join('')}</div><div class="usko-detail">${x&&!equippedIds().includes(x.id)?detailHTML(x):x?`<b>${esc(x.name)}</b><p class="small muted">Bu eşya üzerinde takılı.</p><button data-unequip-selected>Çıkart</button>`:`<span class="small muted">Eşyayı seç. Takmak için çift tıkla veya ekipman yuvasına sürükle.</span>`}</div><div class="row" style="margin-top:8px"><button onclick="switchTab('catalog')" class="subtle">⚔ Eşya kataloğu</button><span class="small muted">48 yuva · 6 × 8</span></div></div></div></div>`;
  v.querySelectorAll('[data-equip-slot]').forEach(el=>el.onclick=()=>{let k=el.dataset.equipSlot,id=state.equipment[k];if(id){state.selected=id;render()}else{msg(`${slotNames[k]} yuvası için envanterden uygun eşya seç.`);}});
- v.querySelectorAll('[data-item]').forEach(el=>el.onclick=()=>{state.selected=Number(el.dataset.item);render()});
+ v.querySelectorAll('[data-item]').forEach(el=>{el.onclick=()=>{state.selected=Number(el.dataset.item);render()};el.ondblclick=()=>{state.selected=Number(el.dataset.item);equipSelected()};el.ondragstart=e=>{if(!el.dataset.item||el.dataset.item==='0'){e.preventDefault();return}e.dataTransfer.setData('text/plain',el.dataset.item)};});
+ v.querySelectorAll('[data-drop-slot]').forEach(el=>{el.ondragover=e=>{e.preventDefault();el.classList.add('drag-over')};el.ondragleave=()=>el.classList.remove('drag-over');el.ondrop=e=>{e.preventDefault();el.classList.remove('drag-over');const id=Number(e.dataTransfer.getData('text/plain'));if(!id)return;state.selected=id;equipToSlot(id,el.dataset.dropSlot)}});
  v.querySelectorAll('[data-unequip-selected]').forEach(el=>el.onclick=()=>{let k=Object.keys(state.equipment).find(k=>state.equipment[k]===state.selected);if(k)unequip(k)});
  bindDetail(v,x);
+}
+const USKO_CATALOG=[
+ // Weapons — USKO High Class pool examples and related class weapons
+ ...[["Raptor","weapon","Warrior",38,0,520],["Hepa's Exceptional Raptor","weapon","Warrior",44,0,980],["Iron Impact","weapon","Warrior",35,0,460],["Hell Breaker","weapon","Warrior",43,0,850],["Totamic Spear","weapon","Warrior",34,0,390],["Hepa's Exceptional Totemic Spear","weapon","Warrior",42,0,900],["Glave","weapon","Warrior",31,0,340],["Shard","weapon","Rogue",32,0,420],["Mirage Dagger","weapon","Rogue",28,0,330],["Dark Vane","weapon","Rogue",40,0,760],["Iron Bow","weapon","Rogue",34,0,390],["Hepa's Vortex Bow","weapon","Rogue",41,0,820],["Elixir Staff","weapon","Mage",36,0,420],["Hepa's Exceptional Elixir Staff","weapon","Mage",43,0,920],["Salamander Staff","weapon","Mage",32,0,350],["Codex Gigas","weapon","Mage",42,0,850],["Smite Hammer","weapon","Priest",38,0,590],["Hero Mace","weapon","Priest",34,0,480],["Impact","weapon","Priest",31,0,360],["Scorpion Scythe","weapon","Rogue",36,0,520],["Windforce","weapon","Rogue",40,0,700],["Hell Blood","weapon","Mage",42,0,820]].map(a=>({name:a[0],type:a[1],class:a[2],attack:a[3],defense:a[4],price:a[5],grade:"High Class"})),
+ // More High Class weapon variants confirmed in the USKO item database
+ ...[["Buju","weapon","Warrior",43,0,900],["Hepa's Exceptional Iron Impact","weapon","Warrior",43,0,900],["Hepa's Iron Impact","weapon","Warrior",40,0,760],["Exceptional Iron Impact","weapon","Warrior",39,0,700],["Hepa's Exceptional Blade Axe","weapon","Warrior",42,0,880],["Hepa's Blade Axe","weapon","Warrior",39,0,730],["Blade Axe","weapon","Warrior",35,0,500],["Hepa's Glave","weapon","Warrior",38,0,680],["Hepa's Exceptional Mirage","weapon","Warrior",43,0,920],["Hepa's Mirage","weapon","Warrior",40,0,800],["Exceptional Mirage","weapon","Warrior",38,0,720],["Mirage","weapon","Warrior",34,0,480],["Hepa's Totemic Club","weapon","Warrior",38,0,670],["Totemic Club","weapon","Warrior",34,0,480],["Durandal","weapon","Warrior",36,0,520],["Hepa's Bone Cleaver","weapon","Warrior",38,0,680],["Azagai Bow","weapon","Rogue",36,0,590],["Ruahue","weapon","Priest",37,0,620]].map(a=>({name:a[0],type:a[1],class:a[2],attack:a[3],defense:a[4],price:a[5],grade:"High Class"})),
+ // Class armor sets — five equipment slots per class
+ ...["Warrior","Rogue","Magician","Priest"].flatMap((cl)=>["Helmet","Pauldron","Pads","Gauntlets","Boots"].map((part)=>({name:`${cl} Chitin Shell ${part}`,type:"gear",class:cl,attack:0,defense:cl==="Warrior"?30:cl==="Rogue"?27:cl==="Magician"?23:29,price:250,grade:"High Class"}))),
+ ...["Warrior","Rogue","Magician","Priest"].flatMap((cl)=>["Helmet","Pauldron","Pads","Gauntlets","Boots"].map((part)=>({name:`${cl} Krowaz ${part}`,type:"gear",class:cl,attack:0,defense:cl==="Warrior"?38:cl==="Rogue"?35:cl==="Magician"?31:37,price:520,grade:"High Class"}))),
+ // Accessories / jewelry from the USKO ecosystem; values tuned for Knight War balance
+ ...[["Warrior Earring","earring","Warrior",0,0,210],["Rogue Earring","earring","Rogue",0,0,210],["Magician Earring","earring","Magician",0,0,210],["Priest Earring","earring","Priest",0,0,210],["Lillime's Earrings","earring","All Classes",0,0,420],["Warrior Pendant","necklace","Warrior",0,0,260],["Iron Necklace","necklace","Warrior",0,0,420],["Crystal Necklace","necklace","All Classes",0,0,180],["Glass Belt","belt","All Classes",0,0,390],["Skeleton Belt","belt","All Classes",0,0,460],["Warrior Ring","ring","Warrior",0,0,220],["Kekuri Ring","ring","Rogue",0,0,190],["Ring of Life","ring","All Classes",0,0,390],["Ring of Courage","ring","Warrior",0,0,410],["Ring of Magic","ring","Magician",0,0,410],["Judicious Ring","ring","Priest",0,0,410]].map(a=>({name:a[0],type:"gear",class:a[2],attack:a[3],defense:a[4],price:a[5],grade:"USKO Takı"}))
+];
+function catalogIcon(x){let s=slotFor({name:x.name});return s==="weapon"?"⚔️":s==="earring"?"💠":s==="necklace"?"📿":s==="ring"?"💍":s==="belt"?"🛡️":x.name.toLowerCase().includes("helmet")?"⛑️":"🛡️"}
+function renderCatalog(v){
+ const cat=window.kwCatalogFilter||"Tümü",q=window.kwCatalogSearch||"";
+ const filtered=USKO_CATALOG.filter(x=>(cat==="Tümü"||x.type===cat)&&(x.name+" "+x.class).toLowerCase().includes(q.toLowerCase()));
+ v.innerHTML=hero("USKO Eşya Kataloğu","USKO High Class silah, zırh ve takı havuzundan seçili eşyalar. Eşyaları gümüş karşılığında koleksiyonuna ekle.")+
+ `<div class="usko-window"><div class="usko-title"><span>⚔ USKO ITEM DATABASE</span><span>${USKO_CATALOG.length} EŞYA</span></div><div class="usko-catalog-tools"><input id="catalogSearch" placeholder="Eşya ara…" value="${esc(q)}"><select id="catalogFilter"><option ${cat==="Tümü"?"selected":""}>Tümü</option><option value="weapon" ${cat==="weapon"?"selected":""}>Silahlar</option><option value="gear" ${cat==="gear"?"selected":""}>Zırh ve Takılar</option></select></div><div class="small muted" style="margin-bottom:8px">Takılar da zırh kategorisinde listelenir. Satın alınan eşyalar envantere eklenir; fiyatlar oyun dengesi için uyarlanmıştır.</div><div class="usko-catalog">${filtered.map((x,i)=>{let owned=state.items.some(z=>z.name===x.name);let cost=x.price;return `<div class="usko-item"><span class="usko-item-icon">${catalogIcon(x)}</span><div class="usko-item-info"><b>${esc(x.name)} <span class="usko-tag">${esc(x.grade)}</span></b><small>${esc(x.class)} · ${x.attack?`Saldırı ${x.attack}`:`Savunma ${x.defense||0}`} · ${cost} Gümüş</small></div><button data-catalog-buy="${i}" ${owned||state.silver<cost||bag().length>=48?"disabled":""}>${owned?"Sahip":"Al"}</button></div>`}).join("")||'<p class="small muted">Aramana uygun eşya bulunamadı.</p>'}</div></div>`;
+ const inp=$("catalogSearch"),sel=$("catalogFilter");if(inp)inp.oninput=()=>{window.kwCatalogSearch=inp.value;renderCatalog(v);const el=$("catalogSearch");el.focus();el.setSelectionRange(el.value.length,el.value.length)};if(sel)sel.onchange=()=>{window.kwCatalogFilter=sel.value;renderCatalog(v)};
+ v.querySelectorAll("[data-catalog-buy]").forEach(b=>b.onclick=()=>{let x=filtered[Number(b.dataset.catalogBuy)];if(!x)return;buyCatalogItem(x);});
+}
+function buyCatalogItem(x){
+ if(state.silver<x.price){msg("Bu eşya için yeterli gümüşün yok.","bad");return}
+ if(bag().length>=48){msg("Envanter dolu. Önce yer açmalısın.","bad");return}
+ if(state.items.some(z=>z.name===x.name)){msg("Bu eşyaya zaten sahipsin.","bad");return}
+ const gs=gearStats(x.name),id=state.nextId++;
+ state.items.push({id,name:x.name,type:"gear",qty:1,stack:false,plus:0,attack:x.attack||gs.attack,defense:x.defense||gs.defense,...itemBonuses(x.name)});
+ state.silver-=x.price;state.selected=id;msg(`${x.name} envanterine eklendi.`,"good");render();
 }
 const pools={
  "Crystal Cave":[...[
@@ -258,6 +318,8 @@ const pools={
   ["High Class Weapon","gear",5,1,{}],["High Class Armor","gear",5,1,{}],["Mythril Pants","gear",4,1,{}],["Mythril Gloves","gear",4,1,{}],["Mythril Boots","gear",4,1,{}],["Dark Vane","gear",4,1,{}],["Deep Scar","gear",4,1,{}],["Totamic Spear","gear",4,1,{}],["Glave","gear",4,1,{}],["Gold Coin","material",5,1,{}],["Gold Bar","material",4,1,{}],["Silver Bar","material",4,1,{}],["Upgrade Scroll","scroll",5,1,{}]
  ]]
 };
+// USKO High Class items can also be discovered as rare mining rewards.
+for(const it of USKO_CATALOG){const w=it.type==="weapon"?0.22:it.name.toLowerCase().includes("earring")||it.name.toLowerCase().includes("ring")||it.name.toLowerCase().includes("belt")||it.name.toLowerCase().includes("pendant")||it.name.toLowerCase().includes("necklace")?0.16:0.18;pools["Crystal Cave"].push([it.name,"gear",w,1,{attack:it.attack||gearStats(it.name).attack,defense:it.defense||gearStats(it.name).defense}]);}
 function renderMine(v){
  const afkLimit=afkHours(),running=!!state.afk;
  v.innerHTML=hero("Madencilik","Tek maden alanında kazı yap, oyun kapalıyken de ganimet biriktir.")+
@@ -385,8 +447,9 @@ function icon(x){
  else if(x.type==="box"){g="📦";tone="box"}else if(x.type==="tool"){g="⛏️";tone="tool"}else if(n.includes("kaba maden taşı")){g="🪨";tone="silver"}else if(n.includes("gold")){g="🟡";tone="gold"}else if(n.includes("gem")){g="💎";tone="gem"}else if(n.includes("silver")){g="🥈";tone="silver"}
  return `<span class="ico ${tone}" title="${esc(x.name)}">${g}</span>`;
 }
-function detailHTML(x){let tier=x.type==="gear"?upgradeTier(x.plus):null;return `<div class="item-detail"><div class="item-heading">${icon(x)}<h3>${esc(x.name)}</h3></div>${x.type==="gear"?`<span class="tier-tag ${tier.cls}">${tier.name}</span><b>+${x.plus}</b><p class="muted small">Saldırı: ${x.attack} · Savunma: ${x.defense}</p><button class="primary" data-equip>Karaktere tak</button> <button data-anvil>Örs'e götür</button>`:`<p class="muted small">Miktar: ${x.qty}</p>${x.type==="box"?`<button class="primary" data-openbox>Kutuyu aç</button>`:x.type==="tool"?`<p class="small good">Madencilik ganimet ihtimalini %35’ten %40’a çıkarır.</p>`:""}`} <button class="danger" data-sell>NPC'ye sat</button></div>`}
+function detailHTML(x){let tier=x.type==="gear"?upgradeTier(x.plus):null;return `<div class="item-detail"><div class="item-heading">${icon(x)}<h3>${esc(x.name)}</h3></div>${x.type==="gear"?`<span class="tier-tag ${tier.cls}">${tier.name}</span><b>+${x.plus}</b><p class="muted small">Saldırı: ${x.attack} · Savunma: ${x.defense}${Object.entries(itemBonuses(x.name)).map(([k,val])=>` · ${k.toUpperCase()} +${val}`).join("")}</p><button class="primary" data-equip>Karaktere tak</button> <button data-anvil>Örs'e götür</button>`:`<p class="muted small">Miktar: ${x.qty}</p>${x.type==="box"?`<button class="primary" data-openbox>Kutuyu aç</button>`:x.type==="tool"?`<p class="small good">Madencilik ganimet ihtimalini %35’ten %40’a çıkarır.</p>`:""}`} <button class="danger" data-sell>NPC'ye sat</button></div>`}
 function bindDetail(v,x){if(!x)return;let e=v.querySelector("[data-equip]");if(e)e.onclick=equipSelected;let a=v.querySelector("[data-anvil]");if(a)a.onclick=()=>switchTab("anvil");let s=v.querySelector("[data-sell]");if(s)s.onclick=sellSelected;let o=v.querySelector("[data-openbox]");if(o)o.onclick=openBox;}
+function equipToSlot(id,slot){let x=findItem(id);if(!x||x.type!=="gear")return;let group=slotFor(x),ok=(group==="weapon"&&slot.startsWith("weapon"))||(group==="ring"&&slot.startsWith("ring"))||(group==="earring"&&slot.startsWith("earring"))||group===slot;if(!ok){msg(`${x.name} bu ekipman yuvasına takılamaz.`,"bad");return;}let old=state.equipment[slot];state.equipment[slot]=x.id;state.selected=old||0;msg(`${x.name}, ${slotNames[slot]} yuvasına takıldı.`,"good");render();}
 function equipSelected(){
  let x=selectedItem();if(!x||x.type!=="gear"){msg("Takmak için ekipman seçmelisin.","bad");return}
  let group=slotFor(x);if(!group){msg("Bu eşyanın ekipman yuvası tanımlanmamış.","bad");return}
