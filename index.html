@@ -30,7 +30,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
 </head>
 <body>
 <div class="wrap">
-<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 2.4</span></header>
+<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 2.5</span></header>
 <section class="stats">
  <div class="stat"><small>Seviye</small><strong id="level">4</strong><div class="xpbar"><span id="xpbar"></span></div><small id="xptext">155 / 400 XP</small></div>
  <div class="stat"><small>Gümüş</small><strong id="silver">3</strong></div>
@@ -46,15 +46,15 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
  <div class="panel"><b>Geliştirme istatistikleri</b><div class="row small" style="margin-top:10px"><span class="muted">Deneme</span><b id="attempts">2</b></div><div class="row small"><span class="muted">Başarı</span><b id="successes">1</b></div><div class="row small"><span class="muted">Başarısızlık</span><b id="failures">0</b></div><div class="row small"><span class="muted">En yüksek geliştirme</span><b id="bestPlus">+0</b></div><div class="row small"><span class="muted">Rekor eşya</span><b id="bestItem" style="text-align:right">Henüz yok</b></div></div>
  <div class="panel"><b>Oyun kaydı</b><p class="small muted">İlerlemen bu tarayıcıda otomatik saklanır. Ayrıca yedek dosyası indirebilir veya önceki yedeği yükleyebilirsin.</p><div class="two"><button id="exportSave">Yedeği indir</button><button id="importBtn">Yedek yükle</button></div><input id="importFile" type="file" accept="application/json" hidden><button class="subtle" style="width:100%;margin-top:8px" id="resetBtn">Yeni oyun başlat</button></div>
  </aside></main>
-<footer>Knight War v2.4 · Tek oyunculu yerel oyun · Kayıtlar bu tarayıcıda tutulur</footer>
+<footer>Knight War v2.5 · Tek oyunculu yerel oyun · Kayıtlar bu tarayıcıda tutulur</footer>
 </div>
 <script>
 "use strict";
 const SAVE_KEY="darkmine_save_v1";
-const SAVE_VERSION=13;
+const SAVE_VERSION=14;
 const initialState={
  level:1,xp:0,silver:20,gold:0,mines:0,region:"Crystal Cave",tab:"character",selected:1,nextId:5,
- attempts:0,successes:0,failures:0,dryStreak:0,premiumUntil:0,lastDrop:"Henüz kazı yapılmadı",upgradeLog:[],bestPlus:0,bestItem:"Henüz yok",
+ attempts:0,successes:0,failures:0,dryStreak:0,premiumUntil:0,premiumTier:"",afk:null,lastDrop:"Henüz kazı yapılmadı",upgradeLog:[],bestPlus:0,bestItem:"Henüz yok",
  equipment:{weapon:1,armor:2,helmet:0,gloves:0,boots:0,ring:0,necklace:0},
  items:[
  {id:1,name:"Mirage Dagger",type:"gear",qty:1,stack:false,plus:0,attack:18,defense:0},
@@ -101,6 +101,8 @@ function normalize(s){
  for(let k of Object.keys(slotNames)){let id=s.equipment[k],x=s.items.find(a=>a.id===id);if(!x||x.type!=="gear"||slotFor(x)!==k)s.equipment[k]=0;}
  const worn=new Set();for(let k of Object.keys(slotNames)){let id=s.equipment[k];if(id){if(worn.has(id))s.equipment[k]=0;else worn.add(id);}}
  s.premiumUntil=Math.max(0,Number(s.premiumUntil)||0);
+ s.premiumTier=["bronze","silver","gold"].includes(s.premiumTier)?s.premiumTier:(s.premiumUntil>Date.now()?"gold":"");
+ if(s.afk&&(!Number.isFinite(Number(s.afk.startedAt))||! ["Crystal Cave","Forgotten Mine","Abyss Mine"].includes(s.afk.region)))s.afk=null;
  s.upgradeLog=Array.isArray(s.upgradeLog)?s.upgradeLog.slice(-10).filter(z=>z&&typeof z.text==="string").map(z=>({text:z.text,ok:!!z.ok})):[];s.bestPlus=Math.max(0,Math.min(10,Math.floor(Number(s.bestPlus)||0)));s.bestItem=typeof s.bestItem==="string"?s.bestItem:"Henüz yok";
  s.level=Math.max(1,Math.floor(Number(s.level)||1));s.xp=Math.max(0,Math.floor(Number(s.xp)||0));
  while(s.xp>=s.level*100){s.xp-=s.level*100;s.level++;}
@@ -186,10 +188,11 @@ const pools={
  ]
 };
 function renderMine(v){
- v.innerHTML=hero("Madencilik","Her tıklama bir kazı girişimidir. Madenci Kazması başlangıç ekipmanındadır ve ganimet ihtimalini %40’a çıkarır.")+
- `<div class="panel"><label class="small muted" for="region">Maden bölgesi</label><select id="region"><option ${state.region==="Crystal Cave"?"selected":""} value="Crystal Cave">Crystal Cave · Seviye 1</option><option ${state.region==="Forgotten Mine"?"selected":""} value="Forgotten Mine">Forgotten Mine · Seviye 5</option><option ${state.region==="Abyss Mine"?"selected":""} value="Abyss Mine">Abyss Mine · Seviye 10</option></select><p class="muted small">Her kazı 5 XP kazandırır. Şu anki ganimet şansın %${currentDropChance()}’tır. Arka arkaya 8 kazıda eşya çıkmazsa sonraki kazı garantili ganimet verir. Silver Bar bozdurulduğunda 8 gümüş verir.</p><div class="row small" style="margin:10px 0 6px"><span class="muted">Şans birikimi</span><b>${Math.min(8,state.dryStreak)}/8</b></div><div class="bar" style="height:10px;margin-bottom:12px"><i style="width:${Math.min(100,state.dryStreak/8*100)}%;background:var(--green)"></i></div><button class="primary" id="mineBtn" style="width:100%;padding:14px">⛏ Kazmayı Vur</button><div class="notice">Son bulunan: ${esc(state.lastDrop||"Henüz yok")}</div><details class="loot-guide"><summary>Bu madendeki ganimet oranlarını göster</summary><p class="small muted">Oranlar, normal bir kazıdaki yaklaşık eşya bulma ihtimalidir. Kazma varsa normal ganimet şansı %40, yoksa %35’tir. Premium üyelik +%15 ekler. 8 başarısız kazıdan sonraki deneme garantilidir.</p><div class="loot-list">${pools[state.region].map(d=>{let total=pools[state.region].reduce((n,z)=>n+z[2],0),chance=currentDropChance()*d[2]/total;return `<div class="loot-entry"><span>${esc(d[0])}</span><b>${chance<0.1?chance.toFixed(2):chance.toFixed(1)}%</b></div>`}).join("")}</div></details></div>`;
+ const afkLimit=afkHours(),running=!!state.afk,elapsed=running?Math.min(afkLimit*3600000,Math.max(0,Date.now()-state.afk.startedAt)):0;
+ v.innerHTML=hero("Madencilik","Manuel kazı yap veya AFK madenciliğini başlat. Oyun kapalıyken geçen süre, geri döndüğünde hesaplanır.")+
+ `<div class="panel"><label class="small muted" for="region">Maden bölgesi</label><select id="region" ${running?"disabled":""}><option ${state.region==="Crystal Cave"?"selected":""} value="Crystal Cave">Crystal Cave · Seviye 1</option><option ${state.region==="Forgotten Mine"?"selected":""} value="Forgotten Mine">Forgotten Mine · Seviye 5</option><option ${state.region==="Abyss Mine"?"selected":""} value="Abyss Mine">Abyss Mine · Seviye 10</option></select><p class="muted small">Her kazı 5 XP kazandırır. Şu anki ganimet şansın %${currentDropChance()}’tır. Arka arkaya 8 kazıda eşya çıkmazsa sonraki kazı garantili ganimet verir.</p><div class="row small" style="margin:10px 0 6px"><span class="muted">Şans birikimi</span><b>${Math.min(8,state.dryStreak)}/8</b></div><div class="bar" style="height:10px;margin-bottom:12px"><i style="width:${Math.min(100,state.dryStreak/8*100)}%;background:var(--green)"></i></div><button class="primary" id="mineBtn" style="width:100%;padding:14px" ${running?"disabled":""}>⛏ Kazmayı Vur</button><hr style="border-color:var(--line);margin:16px 0"><div class="row"><b>⏳ AFK Madencilik</b><span class="tier-tag">${afkLimit} saat limit</span></div><p class="small muted">${running?`Madencilik başladı: ${new Date(state.afk.startedAt).toLocaleString("tr-TR")}. Geri döndüğünde ganimetlerini toplayabilirsin.`:`${afkLimit} saate kadar otomatik kazı yap. Oyunu kapatabilirsin; dönüşünde sonuçlar hesaplanır.`}</p><button class="primary" id="afkBtn" style="width:100%" ${running?"":""}>${running?"🎒 AFK Ganimetlerini Topla":"▶ AFK Madenciliği Başlat"}</button><div class="notice">Son bulunan: ${esc(state.lastDrop||"Henüz yok")}</div><details class="loot-guide"><summary>Bu madendeki ganimet oranlarını göster</summary><p class="small muted">Normal ganimet ihtimali kazma ile %40, kazmasız %35’tir. Premium seviyesine göre ayrıca +%5, +%10 veya +%15 eklenir. 8 başarısız kazıdan sonraki deneme garantilidir.</p><div class="loot-list">${pools[state.region].map(d=>{let total=pools[state.region].reduce((n,z)=>n+z[2],0),chance=currentDropChance()*d[2]/total;return `<div class="loot-entry"><span>${esc(d[0])}</span><b>${chance<0.1?chance.toFixed(2):chance.toFixed(1)}%</b></div>`}).join("")}</div></details></div>`;
  $("region").onchange=e=>{state.region=e.target.value;save()};
- $("mineBtn").onclick=mine;
+ $("mineBtn").onclick=mine;$("afkBtn").onclick=running?collectAfk:startAfk;
 }
 function addLoot(name,type,qty=1,stats={}){
  let arr=clone(state.items),left=qty,next=state.nextId,eq=new Set(equippedIds());
@@ -312,11 +315,13 @@ function convertBars(){
 
 
 const PREMIUM_PACKAGES=[
- {id:"day",name:"Premium 24 Saat",duration:24*60*60*1000,price:150,bonus:15,tag:"Başlangıç paketi"},
- {id:"week",name:"Premium 7 Gün",duration:7*24*60*60*1000,price:700,bonus:15,tag:"Avantajlı paket"},
- {id:"month",name:"Premium 30 Gün",duration:30*24*60*60*1000,price:2000,bonus:15,tag:"Uzun süreli paket"}
+ {id:"bronze",name:"Bronze Premium",duration:30*86400000,price:150,bonus:5,hours:4,tag:"Bronze"},
+ {id:"silver",name:"Silver Premium",duration:30*86400000,price:700,bonus:10,hours:6,tag:"Silver"},
+ {id:"gold",name:"Gold Premium",duration:30*86400000,price:2000,bonus:15,hours:8,tag:"Gold"}
 ];
 function premiumActive(){return Number(state.premiumUntil)>Date.now()}
+function premiumTier(){return premiumActive()?(state.premiumTier||"gold"):""}
+function afkHours(){return ({bronze:4,silver:6,gold:8}[premiumTier()]||2)}
 function premiumRemaining(){
  const ms=Math.max(0,Number(state.premiumUntil||0)-Date.now());
  const days=Math.floor(ms/86400000),hours=Math.floor(ms%86400000/3600000),mins=Math.floor(ms%3600000/60000);
@@ -324,24 +329,42 @@ function premiumRemaining(){
 }
 function currentDropChance(){
  const base=state.items.some(x=>x.name==="Mining Pickaxe")?40:35;
- return Math.min(75,base+(premiumActive()?15:0));
+ const bonus=({bronze:5,silver:10,gold:15}[premiumTier()]||0);
+ return Math.min(75,base+bonus);
 }
 function renderPremium(v){
- const active=premiumActive(),chance=currentDropChance();
- v.innerHTML=hero("Premium Üyelik","Madencilikte daha fazla ganimet bul. Premium, her kazıda eşya düşme ihtimalini artırır; nadir eşyaların havuz içindeki ağırlıklarını değiştirmez.")+
- `<div class="panel premium-status ${active?"premium-active":""}"><div class="row"><div><span class="tier-tag mythic">✦ PREMIUM</span><h3 style="margin:8px 0 3px;color:var(--gold2)">${active?"Premium aktif":"Premium üyeliğin yok"}</h3><div class="small muted">${active?`Kalan süre: ${premiumRemaining()}`:"Bir paket seçerek premium avantajlarını etkinleştirebilirsin."}</div></div><div class="premium-emblem">✦</div></div><div class="premium-rate"><div><small class="muted">Normal ganimet ihtimali</small><b>${state.items.some(x=>x.name==="Mining Pickaxe")?"%40":"%35"}</b></div><div class="premium-plus">＋</div><div><small class="muted">Premium bonusu</small><b class="${active?"good":"muted"}">${active?"+%15":"Kapalı"}</b></div><div class="premium-equals">＝</div><div><small class="muted">Şu anki ihtimal</small><b class="good">%${chance}</b></div></div><p class="small muted" style="margin:12px 0 0">8 kez üst üste ganimet bulamazsan 9. kazı yine garantilidir. Premium bu güvenceyi değiştirmez.</p></div>`+
- `<h3 style="color:var(--gold2)">Premium paketleri</h3><div class="premium-packages">${PREMIUM_PACKAGES.map(p=>`<div class="panel premium-package"><span class="tier-tag">${p.tag}</span><h3>${p.name}</h3><div class="premium-price">${p.price.toLocaleString("tr-TR")} <small>Gümüş</small></div><p class="small muted">Her kazıda +%15 ganimet şansı</p><button class="primary" data-premium="${p.id}" style="width:100%" ${state.silver<p.price?"disabled":""}>${active?"Süreyi uzat":"Satın al"}</button></div>`).join("")}</div>`+
- `<div class="notice"><b>Bilgi:</b> Premium oyun içi gümüşle alınır; gerçek para veya internet bağlantısı gerektirmez. Paket süresi gerçek zamanlı işler. Yeni paket, mevcut üyeliğin varsa kalan sürenin üzerine eklenir.</div>`;
+ const active=premiumActive(),chance=currentDropChance(),tier=premiumTier();
+ v.innerHTML=hero("Premium Üyelik","Premium üyelik hem AFK madencilik süresini hem de her kazıdaki ganimet şansını artırır.")+
+ `<div class="panel premium-status ${active?"premium-active":""}"><div class="row"><div><span class="tier-tag">${active?esc(tier.toUpperCase())+" PREMIUM":"PREMIUM YOK"}</span><h3 style="margin:8px 0 3px;color:var(--gold2)">${active?esc(tier[0].toUpperCase()+tier.slice(1))+" Premium aktif":"Normal hesap"}</h3><div class="small muted">${active?`Kalan süre: ${premiumRemaining()}`:"Premium olmadan da 2 saat AFK madencilik yapabilirsin."}</div></div><div class="premium-emblem">✦</div></div><div class="premium-rate"><div><small class="muted">Ganimet şansı</small><b>%${chance}</b></div><div><small class="muted">AFK süresi</small><b>${afkHours()} saat</b></div><div><small class="muted">Premium bonusu</small><b>+%${({bronze:5,silver:10,gold:15}[tier]||0)}</b></div></div></div>`+
+ `<h3 style="color:var(--gold2)">Premium seviyeleri</h3><div class="premium-packages">${PREMIUM_PACKAGES.map(p=>`<div class="panel premium-package"><span class="tier-tag">${p.tag}</span><h3>${p.name}</h3><div class="premium-price">${p.price.toLocaleString("tr-TR")} <small>Gümüş / 30 gün</small></div><p class="small muted">AFK madencilik: ${p.hours} saat<br>Ganimet şansı: +%${p.bonus}</p><button class="primary" data-premium="${p.id}" style="width:100%" ${state.silver<p.price?"disabled":""}>${active?"Satın al / Süre ekle":"Satın al"}</button></div>`).join("")}</div>`+
+ `<div class="notice"><b>Bilgi:</b> Premium oyun içi gümüşle alınır. Her üyelik 30 gün sürer. Daha üst veya farklı bir seviye satın aldığında yeni seviye ve süresi etkinleşir; mevcut kalan süre korunarak eklenir.</div>`;
  v.querySelectorAll("[data-premium]").forEach(b=>b.onclick=()=>purchasePremium(b.dataset.premium));
 }
 function purchasePremium(id){
  const p=PREMIUM_PACKAGES.find(x=>x.id===id);if(!p)return;
  if(state.silver<p.price){msg("Premium paketi için yeterli gümüşün yok.","bad");return}
- if(!confirm(`${p.name} satın alınsın mı?\\nBedel: ${p.price} Gümüş\\nBonus: +%15 ganimet şansı`))return;
- state.silver-=p.price;
- state.premiumUntil=Math.max(Date.now(),Number(state.premiumUntil)||0)+p.duration;
- msg(`${p.name} etkinleştirildi! Madencilik ganimet şansın +%15 arttı.`,"good");
+ if(!confirm(`${p.name} satın alınsın mı?\nBedel: ${p.price} Gümüş\nAFK: ${p.hours} saat · Ganimet bonusu: +%${p.bonus}\nSüre: 30 gün`))return;
+ state.silver-=p.price;state.premiumTier=p.id;state.premiumUntil=Math.max(Date.now(),Number(state.premiumUntil)||0)+p.duration;
+ msg(`${p.name} etkinleştirildi! AFK süren ${p.hours} saat, ganimet bonusun +%${p.bonus} oldu.`,"good");
  currentTab="premium";state.tab="premium";render();
+}
+function startAfk(){
+ const req={"Crystal Cave":1,"Forgotten Mine":5,"Abyss Mine":10}[state.region];
+ if(state.level<req){msg(`${state.region} için ${req}. seviye gerekli.`,"bad");return}
+ if(state.afk){msg("AFK madenciliği zaten çalışıyor.");return}
+ state.afk={startedAt:Date.now(),region:state.region};msg(`${state.region} bölgesinde AFK madenciliği başladı. En fazla ${afkHours()} saat sürecek.`,"good");render();
+}
+function collectAfk(){
+ if(!state.afk)return;
+ const started=state.afk.startedAt,region=state.afk.region,limit=afkHours()*3600000,elapsed=Math.min(limit,Math.max(0,Date.now()-started));
+ const attempts=Math.min(500,Math.floor(elapsed/60000));
+ if(attempts<1){msg("En az 1 dakika geçtikten sonra ganimetlerini toplayabilirsin.","bad");return}
+ const oldRegion=state.region;state.region=region;let found=0,missed=0,full=false;
+ for(let i=0;i<attempts;i++){state.mines++;state.xp+=5;while(state.xp>=state.level*100){state.xp-=state.level*100;state.level++;}
+  const pity=state.dryStreak>=8,got=pity||Math.random()<currentDropChance()/100;
+  if(got){const pool=pools[region];let r=Math.random()*pool.reduce((n,d)=>n+d[2],0),drop=pool.find(d=>{r-=d[2];return r<0;});if(addLoot(drop[0],drop[1],drop[3],drop[4])){state.dryStreak=0;found++;state.lastDrop=drop[0]+" x"+drop[3];}else{full=true;break;}}else{state.dryStreak++;missed++;}
+ }
+ state.region=oldRegion;state.afk=null;msg(`AFK tamamlandı: ${attempts} kazı, ${found} ganimet, ${missed} boş kazı.${full?" Envanter dolduğu için erken durdu.":""}`,found?"good":"");render();
 }
 
 function switchTab(t){currentTab=t;state.tab=t;render()}
