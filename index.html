@@ -15,7 +15,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 .xpbar{height:8px;background:#393027;border-radius:99px;overflow:hidden;margin-top:8px}.xpbar span{display:block;height:100%;background:linear-gradient(90deg,#92703e,#e1bd77);width:0}
 .tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 12px}.tabs button{white-space:nowrap}.tabs button.active{background:#806035;border-color:var(--gold);color:white}
 main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.8fr);gap:14px}.view{min-width:0}.side{display:flex;flex-direction:column;gap:12px}.hero{min-height:190px;border-radius:13px;border:1px solid #5a4327;background:linear-gradient(90deg,rgba(13,10,8,.88),rgba(13,10,8,.2)),radial-gradient(circle at 75% 40%,#55718a 0,#29313a 18%,#292017 43%,#100d0b 78%);display:flex;flex-direction:column;justify-content:end;padding:20px;margin-bottom:13px;position:relative;overflow:hidden}.hero:after{content:"✧  ◆  ✧";position:absolute;right:8%;top:25%;font-size:48px;color:#9bc4d5;opacity:.4;text-shadow:0 0 24px #7bc6ef}.hero h2{margin:0;color:var(--gold2);font-size:25px;position:relative;z-index:1}.hero p{margin:5px 0 0;color:#d2c3ad;max-width:470px;position:relative;z-index:1}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.small{font-size:12px}.miner-scene{margin:12px 0 14px;border:1px solid #51402c;border-radius:12px;background:radial-gradient(ellipse at 70% 45%,#31404a 0,#1b211f 35%,#17130f 78%);overflow:hidden;padding:8px}.miner-scene svg{display:block;width:100%;height:auto;max-height:190px}.miner-caption{font-size:11px;color:#b9aa94;text-align:center;margin-top:2px}.notice{border:1px solid var(--line);background:#211b15;border-radius:10px;padding:11px;margin-top:12px;min-height:44px}.good{color:var(--green)}.bad{color:var(--red)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.small{font-size:12px}.miner-scene{margin:12px 0 14px;border:1px solid #51402c;border-radius:12px;background:radial-gradient(ellipse at 70% 45%,#31404a 0,#1b211f 35%,#17130f 78%);overflow:hidden;padding:8px}.miner-scene svg{display:block;width:100%;height:auto;max-height:190px}.miner-scene.mining-active .miner-body{animation:minerBob .75s ease-in-out infinite}.miner-scene.mining-active .miner-pick{animation:pickStrike .75s ease-in-out infinite;transform-box:view-box;transform-origin:245px 105px}.miner-scene.mining-active .miner-spark{animation:mineSpark .75s ease-out infinite;opacity:0}@keyframes minerBob{0%,100%{transform:translateY(0)}45%{transform:translateY(3px)}60%{transform:translateY(1px)}}@keyframes pickStrike{0%,100%{transform:rotate(0deg)}38%{transform:rotate(-8deg)}58%{transform:rotate(38deg)}72%{transform:rotate(8deg)}}@keyframes mineSpark{0%,48%,100%{opacity:0;transform:scale(.5)}58%{opacity:1;transform:scale(1.35)}72%{opacity:0;transform:scale(.8)} }.miner-caption{font-size:11px;color:#b9aa94;text-align:center;margin-top:2px}.notice{border:1px solid var(--line);background:#211b15;border-radius:10px;padding:11px;margin-top:12px;min-height:44px}.good{color:var(--green)}.bad{color:var(--red)}
 select{background:#211b15;color:var(--text);border:1px solid var(--line);padding:10px;border-radius:9px;width:100%}
 .inventory{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}.slot{aspect-ratio:1;border:1px solid #493a2a;background:linear-gradient(145deg,#29231c,#1a1612);border-radius:8px;padding:4px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;min-width:0;color:var(--text)}.slot.selected{outline:2px solid var(--gold);background:#49361f}.slot.refined{border-color:#9b8050;box-shadow:inset 0 0 12px #b78b3b22}.slot.legendary{border-color:#c59a50;box-shadow:0 0 10px #c59a5040,inset 0 0 14px #c59a5022}.slot.mythic{border-color:#bd83d2;box-shadow:0 0 13px #bd83d266,inset 0 0 15px #8b50a033}.tier-tag{display:inline-block;font-size:10px;padding:3px 7px;border:1px solid var(--line);border-radius:99px;color:var(--gold2);margin:2px 4px 2px 0}.tier-tag.legendary{border-color:#b88b42;color:#f4ca75}.tier-tag.mythic{border-color:#a66bbd;color:#e5b4f6}.anvil-stage{position:relative;display:grid;grid-template-columns:1fr 72px 1fr;align-items:center;gap:10px;padding:16px;border:1px solid #70512d;border-radius:15px;background:radial-gradient(ellipse at center,#47301b 0,#21170f 52%,#15100c 100%);box-shadow:inset 0 0 30px #0009,0 0 18px #d39b3a18;margin:12px 0}.anvil-slot{min-height:132px;border:1px dashed #9a794b;border-radius:12px;background:linear-gradient(145deg,#211a13,#120f0c);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;gap:7px}.anvil-slot .ico{transform:scale(1.25);margin:8px}.anvil-slot strong{color:var(--gold2);font-size:13px}.anvil-slot small{color:var(--muted)}.anvil-arrow{font-size:32px;text-align:center;color:#e1b45f;text-shadow:0 0 16px #e5a33d}.anvil-core{grid-column:1/-1;text-align:center;color:#f1c879;font-size:12px;letter-spacing:2px;text-shadow:0 0 12px #e99c36}.anvil-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.anvil-choice{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;border:1px solid #453526;background:#1b1611;border-radius:9px;margin:5px 0}.anvil-choice button{padding:6px 9px;font-size:12px}.anvil-choice.active{border-color:var(--gold);background:#352719}.forge-button{font-size:17px;padding:15px;background:linear-gradient(135deg,#b7833e,#5c351b);border:1px solid #e2b96d;box-shadow:0 0 18px #d78d3333}.forge-log{display:grid;gap:6px;margin-top:10px}.forge-entry{display:flex;justify-content:space-between;gap:8px;padding:7px 9px;border:1px solid #3a3026;border-radius:8px;background:#1a1511;font-size:12px}.forge-entry.good{border-color:#42634c}.forge-entry.bad{border-color:#784036}.forge-entry span{color:var(--muted)}.risk-note{border:1px solid #80503d;background:#352019;border-radius:9px;padding:9px;color:#e5b09d;font-size:12px;margin:10px 0}.slot.equipped{border-color:#6c9875}.slot .ico{font-size:19px;display:grid;place-items:center;width:34px;height:34px;margin:2px auto 0;border:1px solid #776044;border-radius:9px;background:radial-gradient(circle at 35% 25%,#51412d,#211a13 72%);box-shadow:inset 0 0 12px #0008}.slot .ico svg{width:25px;height:25px;filter:drop-shadow(0 2px 2px #000)}.ico.chitin{border-color:#78936d;background:radial-gradient(circle at 35% 25%,#536344,#211a13 75%)}.ico.shell{border-color:#6b9c9d;background:radial-gradient(circle at 35% 25%,#416c70,#1b1a17 75%)}.ico.krowaz{border-color:#9c6f9d;background:radial-gradient(circle at 35% 25%,#68416d,#1b141d 75%)}.ico.mythril{border-color:#b2a6d7;background:radial-gradient(circle at 35% 25%,#77749e,#1b1825 75%)}.ico.weapon{border-color:#bd8c4f}.ico.scroll{border-color:#8b7048}.ico.gold{border-color:#d9b34f}.ico.gem{border-color:#65a8c6}.ico.silver{border-color:#9ba9b5}.ico.tool{border-color:#8d795e}.ico.box{border-color:#98774b}.item-art{display:inline-grid;place-items:center;vertical-align:middle;width:52px;height:52px;margin-right:9px;border:1px solid #80633b;border-radius:12px;background:radial-gradient(circle at 35% 25%,#5a472e,#211911 72%);font-size:29px;box-shadow:inset 0 0 14px #0009}.equip-line{display:flex;align-items:center;gap:8px}.equip-line .ico{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border:1px solid #6a5538;border-radius:8px;background:#302519;font-size:20px}.equip-line .equip-name{min-width:0;overflow-wrap:anywhere}.item-heading{display:flex;align-items:center;margin-bottom:8px}.item-heading h3{margin:0}.slot .qty{font-size:11px;color:var(--gold2)}.slot .nm{font-size:9px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .item-detail{margin-top:12px;background:#211b15;border:1px solid var(--line);border-radius:12px;padding:13px}.item-detail h3{margin:0 0 5px;color:var(--gold2)}
@@ -75,7 +75,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
  <div class="panel"><b>Geliştirme istatistikleri</b><div class="row small" style="margin-top:10px"><span class="muted">Deneme</span><b id="attempts">2</b></div><div class="row small"><span class="muted">Başarı</span><b id="successes">1</b></div><div class="row small"><span class="muted">Başarısızlık</span><b id="failures">0</b></div><div class="row small"><span class="muted">En yüksek geliştirme</span><b id="bestPlus">+0</b></div><div class="row small"><span class="muted">Rekor eşya</span><b id="bestItem" style="text-align:right">Henüz yok</b></div></div>
  <div class="panel"><b>Oyun kaydı</b><p class="small muted">İlerlemen bu tarayıcıda otomatik saklanır. Ayrıca yedek dosyası indirebilir veya önceki yedeği yükleyebilirsin.</p><div class="two"><button id="exportSave">Yedeği indir</button><button id="importBtn">Yedek yükle</button></div><input id="importFile" type="file" accept="application/json" hidden><button class="subtle" style="width:100%;margin-top:8px" id="resetBtn">Yeni oyun başlat</button></div>
  </aside></main>
-<footer>Knight War v3.5 · Tek oyunculu yerel oyun · Kayıtlar bu tarayıcıda tutulur</footer>
+<footer>Knight War v3.7 · Tek oyunculu yerel oyun · Kayıtlar bu tarayıcıda tutulur</footer>
 </div>
 <script>
 "use strict";
@@ -240,7 +240,7 @@ const pools={
 function renderMine(v){
  const afkLimit=afkHours(),running=!!state.afk;
  v.innerHTML=hero("Madencilik","Tek maden alanında kazı yap, oyun kapalıyken de ganimet biriktir.")+
- `<div class="panel"><div class="row"><div><b>⛏️ Knight War Madeni</b><div class="small muted">Tüm seviyeler için tek ve ortak maden alanı</div></div><span class="tier-tag">${afkLimit} saat kapasite</span></div><div class="miner-scene" role="img" aria-label="Kristal damarında kazma ile çalışan zırhlı madenci">
+ `<div class="panel"><div class="row"><div><b>⛏️ Knight War Madeni</b><div class="small muted">Tüm seviyeler için tek ve ortak maden alanı</div></div><span class="tier-tag">${afkLimit} saat kapasite</span></div><div class="miner-scene ${running?"mining-active":""}" role="img" aria-label="Madencilik sırasında kazmasını kristale vuran zırhlı madenci">
 <svg viewBox="0 0 520 190" xmlns="http://www.w3.org/2000/svg">
 <defs>
  <linearGradient id="cave" x2="0" y2="1"><stop stop-color="#354653"/><stop offset="1" stop-color="#17130f"/></linearGradient>
@@ -253,19 +253,23 @@ function renderMine(v){
 <path d="M373 144l-9-25 10-17 11 20-2 22z" fill="#477d9d" stroke="#9dd8ed"/>
 <!-- armored miner -->
 <ellipse cx="210" cy="165" rx="70" ry="10" fill="#080706" opacity=".55"/>
+<g class="miner-body">
 <path d="M178 70q28-27 55 0l10 42-17 28h-48l-16-29z" fill="url(#armorM)" stroke="#d6bd86" stroke-width="3"/>
 <path d="M181 74q23-25 47 0l-4 20h-39z" fill="#27343a" stroke="#d6bd86" stroke-width="3"/>
 <path d="M186 51q4-25 25-25t27 25l-5 22h-43z" fill="url(#armorM)" stroke="#e2c98f" stroke-width="3"/>
 <path d="M190 51h39l-4 12h-31z" fill="#18232b"/>
 <path d="M174 112l-20 36 15 8 29-34z M228 113l18 30-14 8-24-28z" fill="#526b68" stroke="#c6ae7e" stroke-width="3"/>
 <path d="M184 137l-7 29h18l8-29z M216 137l7 29h18l-8-29z" fill="#29383a" stroke="#c6ae7e" stroke-width="3"/>
+</g>
 <!-- pickaxe -->
+<g class="miner-pick">
 <path d="M245 105l68-54" stroke="#a77a45" stroke-width="8" stroke-linecap="round"/>
 <path d="M293 42q28-8 43 8l-6 10q-17-7-34 0l-12 10-7-8z" fill="#bac9ce" stroke="#e2e8e8" stroke-width="3"/>
 <path d="M330 50l-12 8" stroke="#718b9c" stroke-width="3"/>
+</g>
 <path d="M350 83l8-13m-1 27l15-3m-32-24l-5-14" stroke="#a7dff2" stroke-width="3" stroke-linecap="round"/>
-<circle cx="361" cy="78" r="3" fill="#d9f6ff"/><circle cx="344" cy="59" r="2.5" fill="#d9f6ff"/>
-</svg><div class="miner-caption">Knight War Madeni · Kazı devam ediyor</div></div><p class="muted small">Ganimet şansın şu anda %${currentDropChance()}’tır. Arka arkaya 8 başarısız kazıdan sonra sonraki kazı garantili ganimet verir.</p><p class="small muted">${running?`Madencilik otomatik sürüyor: ${new Date(state.afk.startedAt).toLocaleString("tr-TR")}. Bulunan tüm ganimetler doğrudan envanterine eklenir.`:`${afkLimit} saate kadar otomatik madencilik yapabilirsin. Oyunu kapatsan da süre işlemeye devam eder.`}</p><button class="primary" id="afkBtn" style="width:100%;padding:14px">${running?"⛏️ Madencilik Sürüyor":"▶ Maden Başlat"}</button><div class="notice">Son bulunan: ${esc(state.lastDrop||"Henüz yok")}</div><details class="loot-guide"><summary>Maden ganimetlerini göster</summary><p class="small muted">Kazma ile temel ganimet ihtimali %40, kazmasız %35’tir. Premium bonusu Bronze +%5, Silver +%10, Gold +%15’tir. 8 başarısız kazıdan sonraki deneme garantilidir.</p><div class="loot-list">${(()=>{const pool=pools["Crystal Cave"],groups=[{name:"Chitin Set",test:n=>/^Chitin (?!Shell)/i.test(n)},{name:"Chitin Shell Set",test:n=>/^Chitin Shell/i.test(n)},{name:"Krowaz Set",test:n=>/^Krowaz/i.test(n)},{name:"Mythril Set",test:n=>/^Mythril/i.test(n)},{name:"Silahlar",test:n=>["Mirage Dagger","Shard","Raptor","Deep Scar","Dark Vane","Iron Impact","Totamic Spear","Glave"].includes(n)},{name:"High Class Ekipman",test:n=>n.startsWith("High Class")},{name:"Upgrade Parşömenleri",test:n=>/Scroll|^BUS$/.test(n)},{name:"Gemler",test:n=>/^(Silver|Red|Blue|Green|Yellow) Gem$/.test(n)},{name:"Fragmentler",test:n=>/^(Rage|Sloth|Passion|Gluttony) Fragment$/.test(n)},{name:"Maden Malzemeleri",test:n=>["Silver Bar","Magic Hammer","Gold Bar","Gold Coin"].includes(n)}];const total=pool.reduce((a,d)=>a+d[2],0);return groups.map(g=>{const weight=pool.filter(d=>g.test(d[0])).reduce((a,d)=>a+d[2],0);if(!weight)return "";const chance=currentDropChance()*weight/total;return `<div class="loot-entry"><span>${g.name}</span><b>${chance<0.1?chance.toFixed(2):chance.toFixed(1)}%</b></div>`}).join("")})()}</div></details></div>`;
+<g class="miner-spark"><path d="M361 78l8-9m-7 18l12 2m-24-30l-5-11" stroke="#fff1a8" stroke-width="3" stroke-linecap="round"/><circle cx="361" cy="78" r="3" fill="#fff"/></g><circle cx="344" cy="59" r="2.5" fill="#d9f6ff"/>
+</svg><div class="miner-caption">Knight War Madeni · ${running?"Kazma kristale vuruyor!":"Kazıya hazır"}</div></div><p class="muted small">Kaba Maden Taşı bulma şansın her kazıda %60. Diğer ganimetler için temel şansın %${currentDropChance()}’tır. Arka arkaya 8 kazıda değerli ganimet çıkmazsa sonraki kazı garantilidir.</p><p class="small muted">${running?`Madencilik otomatik sürüyor: ${new Date(state.afk.startedAt).toLocaleString("tr-TR")}. Bulunan tüm ganimetler doğrudan envanterine eklenir.`:`${afkLimit} saate kadar otomatik madencilik yapabilirsin. Oyunu kapatsan da süre işlemeye devam eder.`}</p><button class="primary" id="afkBtn" style="width:100%;padding:14px">${running?"⛏️ Madencilik Sürüyor":"▶ Maden Başlat"}</button><div class="notice">Son bulunan: ${esc(state.lastDrop||"Henüz yok")}</div><details class="loot-guide"><summary>Maden ganimetlerini göster</summary><p class="small muted">Kaba Maden Taşı her kazıda %60 ihtimalle bulunur ve 10 Gümüşe satılır. Diğer ganimetlerin temel ihtimali kazma ile %40, kazmasız %35’tir. Premium bonusu Bronze +%5, Silver +%10, Gold +%15’tir. 8 kazıda değerli ganimet çıkmazsa sonraki kazı garantilidir.</p><div class="loot-list">${(()=>{const pool=pools["Crystal Cave"],groups=[{name:"Chitin Set",test:n=>/^Chitin (?!Shell)/i.test(n)},{name:"Chitin Shell Set",test:n=>/^Chitin Shell/i.test(n)},{name:"Krowaz Set",test:n=>/^Krowaz/i.test(n)},{name:"Mythril Set",test:n=>/^Mythril/i.test(n)},{name:"Silahlar",test:n=>["Mirage Dagger","Shard","Raptor","Deep Scar","Dark Vane","Iron Impact","Totamic Spear","Glave"].includes(n)},{name:"High Class Ekipman",test:n=>n.startsWith("High Class")},{name:"Upgrade Parşömenleri",test:n=>/Scroll|^BUS$/.test(n)},{name:"Gemler",test:n=>/^(Silver|Red|Blue|Green|Yellow) Gem$/.test(n)},{name:"Fragmentler",test:n=>/^(Rage|Sloth|Passion|Gluttony) Fragment$/.test(n)},{name:"Maden Malzemeleri",test:n=>["Silver Bar","Magic Hammer","Gold Bar","Gold Coin"].includes(n)}];const total=pool.reduce((a,d)=>a+d[2],0);return `<div class="loot-entry"><span>Kaba Maden Taşı</span><b>60.0%</b></div>`+groups.map(g=>{const weight=pool.filter(d=>g.test(d[0])).reduce((a,d)=>a+d[2],0);if(!weight)return "";const chance=currentDropChance()*0.4*weight/total;return `<div class="loot-entry"><span>${g.name}</span><b>${chance<0.1?chance.toFixed(2):chance.toFixed(1)}%</b></div>`}).join("")})()}</div></details></div>`;
  $("afkBtn").onclick=running?null:startAfk;if(running){$("afkBtn").disabled=true;$("afkBtn").classList.add("subtle");}
 }
 function addLoot(name,type,qty=1,stats={}){
@@ -276,17 +280,31 @@ function addLoot(name,type,qty=1,stats={}){
  while(left>0&&bagCount()<48){let n=stackable?Math.min(99,left):1;arr.push({id:next++,name,type,qty:n,stack:stackable,plus:0,attack:stats.attack||gearStats(name).attack||0,defense:stats.defense||gearStats(name).defense||0});left-=n;}
  if(left>0)return false;state.items=arr;state.nextId=next;return true;
 }
+function rollMiningReward(){
+ const pityReady=state.dryStreak>=8;
+ if(pityReady){
+  const pool=pools["Crystal Cave"];let r=Math.random()*pool.reduce((n,d)=>n+d[2],0);
+  const drop=pool.find(d=>{r-=d[2];return r<0;});state.dryStreak=0;return {drop,pity:true};
+ }
+ // Frequent low-value stone makes every mining session feel rewarding.
+ if(Math.random()<0.60){state.dryStreak++;return {drop:["Kaba Maden Taşı","material",1,1,{}],pity:false};}
+ // Preserve the original valuable-loot probability after the common-stone roll.
+ if(Math.random()<currentDropChance()/100){
+  const pool=pools["Crystal Cave"];let r=Math.random()*pool.reduce((n,d)=>n+d[2],0);
+  const drop=pool.find(d=>{r-=d[2];return r<0;});state.dryStreak=0;return {drop,pity:false};
+ }
+ state.dryStreak++;return {drop:null,pity:false};
+}
 function mine(){
  let req=1;
  if(state.level<req){msg(`${state.region} için ${req}. seviye gerekli.`,"bad");return}
  state.mines++;state.xp+=5;while(state.xp>=state.level*100){state.xp-=state.level*100;state.level++;}
- const dropChance=currentDropChance()/100;
- const pityReady=state.dryStreak>=8;
- const gotDrop=pityReady||Math.random()<dropChance;
- if(gotDrop){let pool=pools["Crystal Cave"],r=Math.random()*pool.reduce((n,d)=>n+d[2],0),drop=pool.find(d=>{r-=d[2];return r<0;});
-  if(addLoot(drop[0],drop[1],drop[3],drop[4])){state.dryStreak=0;state.lastDrop=`${drop[0]} x${drop[3]}`;msg(`${pityReady?"Şansın döndü! ":premiumActive()?"Premium şansı! ":""}Madenden ${drop[0]} buldun!`,"good");}
-  else{state.lastDrop="Envanter dolu — ödül alınamadı";msg("Envanter dolu. Önce yer açmalısın.","bad");}}
- else{state.dryStreak++;state.lastDrop="Eşya çıkmadı";msg(`Kazı tamamlandı. 5 XP kazandın. Şans birikimi: ${state.dryStreak}/8`);}render();
+ const result=rollMiningReward(),drop=result.drop;
+ if(drop){
+  if(addLoot(drop[0],drop[1],drop[3],drop[4])){state.lastDrop=`${drop[0]} x${drop[3]}`;msg(`${result.pity?"Şansın döndü! ":""}Madenden ${drop[0]} buldun!`,"good");}
+  else{state.lastDrop="Envanter dolu — ödül alınamadı";msg("Envanter dolu. Önce yer açmalısın.","bad");}
+ }else{state.lastDrop="Eşya çıkmadı";msg(`Kazı tamamlandı. 5 XP kazandın. Değerli ganimet şansı birikimi: ${state.dryStreak}/8`);}
+ render();
 }
 function renderInventory(v){
  let b=bag(),x=selectedItem();v.innerHTML=hero("Envanter","48 yuvalı çanta. Malzemeler 99 adede kadar istiflenir; her ekipman kendi kimliğini korur.")+
@@ -320,7 +338,7 @@ function icon(x){
   tone=n.includes("mythril")?"mythril":n.includes("krowaz")?"krowaz":n.includes("shell")?"shell":n.includes("chitin")?"chitin":"weapon";
   return `<span class="ico ${tone}" title="${esc(x.name)}">${gearArt(x)}</span>`;
  }else if(x.type==="scroll"){g="📜";tone=n==="bus"?"mythril":n.includes("blessed")?"krowaz":"scroll"}
- else if(x.type==="box"){g="📦";tone="box"}else if(x.type==="tool"){g="⛏️";tone="tool"}else if(n.includes("gold")){g="🟡";tone="gold"}else if(n.includes("gem")){g="💎";tone="gem"}else if(n.includes("silver")){g="🥈";tone="silver"}
+ else if(x.type==="box"){g="📦";tone="box"}else if(x.type==="tool"){g="⛏️";tone="tool"}else if(n.includes("kaba maden taşı")){g="🪨";tone="silver"}else if(n.includes("gold")){g="🟡";tone="gold"}else if(n.includes("gem")){g="💎";tone="gem"}else if(n.includes("silver")){g="🥈";tone="silver"}
  return `<span class="ico ${tone}" title="${esc(x.name)}">${g}</span>`;
 }
 function detailHTML(x){let tier=x.type==="gear"?upgradeTier(x.plus):null;return `<div class="item-detail"><div class="item-heading">${icon(x)}<h3>${esc(x.name)}</h3></div>${x.type==="gear"?`<span class="tier-tag ${tier.cls}">${tier.name}</span><b>+${x.plus}</b><p class="muted small">Saldırı: ${x.attack} · Savunma: ${x.defense}</p><button class="primary" data-equip>Karaktere tak</button> <button data-anvil>Örs'e götür</button>`:`<p class="muted small">Miktar: ${x.qty}</p>${x.type==="box"?`<button class="primary" data-openbox>Kutuyu aç</button>`:x.type==="tool"?`<p class="small good">Madencilik ganimet ihtimalini %35’ten %40’a çıkarır.</p>`:""}`} <button class="danger" data-sell>NPC'ye sat</button></div>`}
@@ -335,7 +353,7 @@ function equipSelected(){
 function unequip(slot){let id=state.equipment[slot];if(!id)return;state.equipment[slot]=0;state.selected=id;msg(`${slotNames[slot]} çıkartıldı.`);render()}
 function sellSelected(){
  let x=selectedItem();if(!x)return;if(equippedIds().includes(x.id)){msg("Takılı eşyayı önce çıkartmalısın.","bad");return;}
- let prices={"Gold Coin":15,"Rage Fragment":2,"Sloth Fragment":2,"Passion Fragment":2,"Gluttony Fragment":2,"Silver Gem":8,"Red Gem":8,"Blue Gem":8,"Green Gem":8,"Yellow Gem":8,"Silver Bar":8,"Upgrade Scroll":6,"Blessed Upgrade Scroll":20,"BUS":45,"Magic Hammer":8,"Gold Bar":50,"Mining Pickaxe":20};
+ let prices={"Kaba Maden Taşı":10,"Gold Coin":15,"Rage Fragment":2,"Sloth Fragment":2,"Passion Fragment":2,"Gluttony Fragment":2,"Silver Gem":8,"Red Gem":8,"Blue Gem":8,"Green Gem":8,"Yellow Gem":8,"Silver Bar":8,"Upgrade Scroll":6,"Blessed Upgrade Scroll":20,"BUS":45,"Magic Hammer":8,"Gold Bar":50,"Mining Pickaxe":20};
  let unit=x.type==="gear"?4+x.plus*3:(prices[x.name]||3),qty=1;
  if(x.stack){let entered=prompt(`Kaç adet ${x.name} satılsın? (1-${x.qty})`,String(x.qty));if(entered===null)return;qty=Math.floor(Number(entered));if(!Number.isFinite(qty)||qty<1||qty>x.qty){msg("Geçerli bir satış miktarı gir.","bad");return;}}
  let total=unit*qty;state.silver+=total;
@@ -457,9 +475,9 @@ function processAfk(silent=false){
  const oldRegion=state.region;state.region=afk.region;let found=0,missed=0,full=false;
  for(let i=0;i<due;i++){
   state.mines++;state.xp+=5;while(state.xp>=state.level*100){state.xp-=state.level*100;state.level++;}
-  const pity=state.dryStreak>=8,got=pity||Math.random()<currentDropChance()/100;
-  if(got){const pool=pools[afk.region];let r=Math.random()*pool.reduce((n,d)=>n+d[2],0),drop=pool.find(d=>{r-=d[2];return r<0;});if(addLoot(drop[0],drop[1],drop[3],drop[4])){state.dryStreak=0;found++;state.lastDrop=drop[0]+" x"+drop[3];}else{full=true;break;}}
-  else{state.dryStreak++;missed++;}
+  const result=rollMiningReward(),drop=result.drop;
+  if(drop){if(addLoot(drop[0],drop[1],drop[3],drop[4])){found++;state.lastDrop=drop[0]+" x"+drop[3];}else{full=true;break;}}
+  else{missed++;}
   afk.processedMinutes++;
  }
  state.region=oldRegion;
