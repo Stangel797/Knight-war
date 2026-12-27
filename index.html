@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17130f">
+<title>Knight War — Madencilik ve Büyülü Örs</title>
+<style>
+:root{--bg:#100e0c;--panel:#1d1915;--panel2:#28221b;--line:#493a2a;--gold:#d4a85e;--gold2:#f0d29a;--text:#eee4d4;--muted:#a99b88;--green:#75b58b;--red:#c97868;--blue:#83a9ce}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#302417 0,#15110e 48%,#0d0b09 100%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:10px;background:#34291e;color:var(--text);padding:10px 14px;transition:.15s}button:hover{filter:brightness(1.18)}button:disabled{opacity:.4;cursor:not-allowed}
+.primary{background:linear-gradient(135deg,#98713a,#604522);border-color:#bd9657;color:#fff4df;font-weight:700}.danger{background:#48251f;border-color:#784036}.subtle{background:#241f19}.wrap{max-width:1100px;margin:auto;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}h1{font-size:clamp(24px,4vw,34px);letter-spacing:2px;margin:0;color:var(--gold2)}.subtitle{color:var(--muted);font-size:12px;letter-spacing:1px}.version{font-size:12px;color:var(--green);border:1px solid #42634c;border-radius:99px;padding:5px 10px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:14px 0}.stat,.panel{background:linear-gradient(145deg,#251f18,#191511);border:1px solid var(--line);border-radius:14px;padding:13px}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:22px;color:var(--gold2);font-variant-numeric:tabular-nums}
+.xpbar{height:8px;background:#393027;border-radius:99px;overflow:hidden;margin-top:8px}.xpbar span{display:block;height:100%;background:linear-gradient(90deg,#92703e,#e1bd77);width:0}
+.tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 12px}.tabs button{white-space:nowrap}.tabs button.active{background:#806035;border-color:var(--gold);color:white}
+main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.8fr);gap:14px}.view{min-width:0}.side{display:flex;flex-direction:column;gap:12px}.hero{min-height:190px;border-radius:13px;border:1px solid #5a4327;background:linear-gradient(90deg,rgba(13,10,8,.88),rgba(13,10,8,.2)),radial-gradient(circle at 75% 40%,#55718a 0,#29313a 18%,#292017 43%,#100d0b 78%);display:flex;flex-direction:column;justify-content:end;padding:20px;margin-bottom:13px;position:relative;overflow:hidden}.hero:after{content:"✧  ◆  ✧";position:absolute;right:8%;top:25%;font-size:48px;color:#9bc4d5;opacity:.4;text-shadow:0 0 24px #7bc6ef}.hero h2{margin:0;color:var(--gold2);font-size:25px;position:relative;z-index:1}.hero p{margin:5px 0 0;color:#d2c3ad;max-width:470px;position:relative;z-index:1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.small{font-size:12px}.notice{border:1px solid var(--line);background:#211b15;border-radius:10px;padding:11px;margin-top:12px;min-height:44px}.good{color:var(--green)}.bad{color:var(--red)}
+select{background:#211b15;color:var(--text);border:1px solid var(--line);padding:10px;border-radius:9px;width:100%}
+.inventory{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}.slot{aspect-ratio:1;border:1px solid #493a2a;background:linear-gradient(145deg,#29231c,#1a1612);border-radius:8px;padding:4px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;min-width:0;color:var(--text)}.slot.selected{outline:2px solid var(--gold);background:#49361f}.slot.refined{border-color:#9b8050;box-shadow:inset 0 0 12px #b78b3b22}.slot.legendary{border-color:#c59a50;box-shadow:0 0 10px #c59a5040,inset 0 0 14px #c59a5022}.slot.mythic{border-color:#bd83d2;box-shadow:0 0 13px #bd83d266,inset 0 0 15px #8b50a033}.tier-tag{display:inline-block;font-size:10px;padding:3px 7px;border:1px solid var(--line);border-radius:99px;color:var(--gold2);margin:2px 4px 2px 0}.tier-tag.legendary{border-color:#b88b42;color:#f4ca75}.tier-tag.mythic{border-color:#a66bbd;color:#e5b4f6}.forge-log{display:grid;gap:6px;margin-top:10px}.forge-entry{display:flex;justify-content:space-between;gap:8px;padding:7px 9px;border:1px solid #3a3026;border-radius:8px;background:#1a1511;font-size:12px}.forge-entry.good{border-color:#42634c}.forge-entry.bad{border-color:#784036}.forge-entry span{color:var(--muted)}.risk-note{border:1px solid #80503d;background:#352019;border-radius:9px;padding:9px;color:#e5b09d;font-size:12px;margin:10px 0}.slot.equipped{border-color:#6c9875}.slot .ico{font-size:19px;display:grid;place-items:center;width:34px;height:34px;margin:2px auto 0;border:1px solid #776044;border-radius:9px;background:radial-gradient(circle at 35% 25%,#51412d,#211a13 72%);box-shadow:inset 0 0 12px #0008}.slot .ico svg{width:25px;height:25px;filter:drop-shadow(0 2px 2px #000)}.ico.chitin{border-color:#78936d;background:radial-gradient(circle at 35% 25%,#536344,#211a13 75%)}.ico.shell{border-color:#6b9c9d;background:radial-gradient(circle at 35% 25%,#416c70,#1b1a17 75%)}.ico.krowaz{border-color:#9c6f9d;background:radial-gradient(circle at 35% 25%,#68416d,#1b141d 75%)}.ico.mythril{border-color:#b2a6d7;background:radial-gradient(circle at 35% 25%,#77749e,#1b1825 75%)}.ico.weapon{border-color:#bd8c4f}.ico.scroll{border-color:#8b7048}.ico.gold{border-color:#d9b34f}.ico.gem{border-color:#65a8c6}.ico.silver{border-color:#9ba9b5}.ico.tool{border-color:#8d795e}.ico.box{border-color:#98774b}.item-art{display:inline-grid;place-items:center;vertical-align:middle;width:52px;height:52px;margin-right:9px;border:1px solid #80633b;border-radius:12px;background:radial-gradient(circle at 35% 25%,#5a472e,#211911 72%);font-size:29px;box-shadow:inset 0 0 14px #0009}.equip-line{display:flex;align-items:center;gap:8px}.equip-line .ico{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border:1px solid #6a5538;border-radius:8px;background:#302519;font-size:20px}.equip-line .equip-name{min-width:0;overflow-wrap:anywhere}.item-heading{display:flex;align-items:center;margin-bottom:8px}.item-heading h3{margin:0}.slot .qty{font-size:11px;color:var(--gold2)}.slot .nm{font-size:9px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item-detail{margin-top:12px;background:#211b15;border:1px solid var(--line);border-radius:12px;padding:13px}.item-detail h3{margin:0 0 5px;color:var(--gold2)}
+.equip-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.equip{background:#211b15;border:1px solid var(--line);border-radius:10px;padding:10px}.equip b{display:block;color:var(--gold2);font-size:12px}.equip span{display:block;min-height:22px;margin:4px 0;color:var(--muted);font-size:13px}
+.two{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.bar{height:8px;border-radius:99px;background:#3a3026;overflow:hidden;flex:1}.bar i{display:block;height:100%;background:var(--gold);}.rate-row{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:12px}
+.shoprow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #3a3026}.shoprow:last-child{border:0}
+.premium-status{border-color:#80633b;background:linear-gradient(145deg,#2b2118,#171310)}.premium-active{box-shadow:0 0 18px #c59a5030;border-color:#b88b42}.premium-emblem{display:grid;place-items:center;width:54px;height:54px;border:1px solid #b88b42;border-radius:50%;font-size:30px;color:#f0d29a;background:radial-gradient(circle,#604522,#21170f);text-shadow:0 0 14px #e4bd70}.premium-rate{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px;padding:12px;background:#17120e;border:1px solid #493a2a;border-radius:10px}.premium-rate>div{display:flex;flex-direction:column;gap:3px;text-align:center;min-width:0}.premium-rate small{font-size:10px}.premium-rate b{font-size:18px;color:var(--gold2)}.premium-plus,.premium-equals{color:var(--gold);font-size:18px}.premium-packages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.premium-package h3{font-size:16px;color:var(--gold2);margin:10px 0}.premium-price{font-size:22px;font-weight:800;color:var(--gold2)}.premium-price small{font-size:11px;color:var(--muted);font-weight:500}@media(max-width:620px){.premium-packages{grid-template-columns:1fr}.premium-rate{gap:4px;padding:8px}.premium-rate b{font-size:15px}.premium-rate small{font-size:9px}}.loot-guide{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:#1a1511;padding:10px}.loot-guide summary{cursor:pointer;color:var(--gold2);font-weight:700}.loot-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px}.loot-entry{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #33291f;font-size:12px}.loot-entry b{color:var(--gold2);white-space:nowrap}@media(max-width:420px){.loot-list{grid-template-columns:1fr}}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
+@media(max-width:760px){.wrap{padding:12px}.stats{grid-template-columns:repeat(3,1fr)}main{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.side .panel:first-child{grid-column:1/-1}.hero{min-height:165px}.inventory{gap:4px}.slot .ico{font-size:16px}.slot .nm{font-size:8px}}
+@media(max-width:420px){.stats{grid-template-columns:repeat(2,1fr)}.side{display:flex}.equip-grid{grid-template-columns:1fr 1fr}.slot{padding:3px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 2.4</span></header>
+<section class="stats">
+ <div class="stat"><small>Seviye</small><strong id="level">4</strong><div class="xpbar"><span id="xpbar"></span></div><small id="xptext">155 / 400 XP</small></div>
+ <div class="stat"><small>Gümüş</small><strong id="silver">3</strong></div>
+ <div class="stat"><small>Altın</small><strong id="gold">0</strong></div>
+ <div class="stat"><small>Toplam Kazı</small><strong id="mines">106</strong></div>
+ <div class="stat"><small>Karakter Gücü</small><strong id="power">20</strong></div>
+</section>
+<nav class="tabs" id="tabs">
+ <button data-tab="character" class="active">♙ Karakter</button><button data-tab="mine">⛏ Madencilik</button><button data-tab="inventory">▦ Envanter</button><button data-tab="anvil">⚒ Büyülü Örs</button><button data-tab="shop">♜ NPC</button><button data-tab="premium">✦ Premium</button>
+</nav>
+<main><section class="view" id="view"></section><aside class="side">
+ <div class="panel"><div class="row"><b>Son işlem</b><span class="small muted" id="saveState">Otomatik kayıt açık</span></div><div class="notice" id="notice" aria-live="polite">Madene hoş geldin.</div></div>
+ <div class="panel"><b>Geliştirme istatistikleri</b><div class="row small" style="margin-top:10px"><span class="muted">Deneme</span><b id="attempts">2</b></div><div class="row small"><span class="muted">Başarı</span><b id="successes">1</b></div><div class="row small"><span class="muted">Başarısızlık</span><b id="failures">0</b></div><div class="row small"><span class="muted">En yüksek geliştirme</span><b id="bestPlus">+0</b></div><div class="row small"><span class="muted">Rekor eşya</span><b id="bestItem" style="text-align:right">Henüz yok</b></div></div>
+ <div class="panel"><b>Oyun kaydı</b><p class="small muted">İlerlemen bu tarayıcıda otomatik saklanır. Ayrıca yedek dosyası indirebilir veya önceki yedeği yükleyebilirsin.</p><div class="two"><button id="exportSave">Yedeği indir</button><button id="importBtn">Yedek yükle</button></div><input id="importFile" type="file" accept="application/json" hidden><button class="subtle" style="width:100%;margin-top:8px" id="resetBtn">Yeni oyun başlat</button></div>
+ </aside></main>
+<footer>Knight War v2.4 · Tek oyunculu yerel oyun · Kayıtlar bu tarayıcıda tutulur</footer>
+</div>
+<script>
+"use strict";
+const SAVE_KEY="darkmine_save_v1";
+const SAVE_VERSION=13;
+const initialState={
+ level:1,xp:0,silver:20,gold:0,mines:0,region:"Crystal Cave",tab:"character",selected:1,nextId:5,
+ attempts:0,successes:0,failures:0,dryStreak:0,premiumUntil:0,lastDrop:"Henüz kazı yapılmadı",upgradeLog:[],bestPlus:0,bestItem:"Henüz yok",
+ equipment:{weapon:1,armor:2,helmet:0,gloves:0,boots:0,ring:0,necklace:0},
+ items:[
+ {id:1,name:"Mirage Dagger",type:"gear",qty:1,stack:false,plus:0,attack:18,defense:0},
+ {id:2,name:"Chitin Armor",type:"gear",qty:1,stack:false,plus:0,attack:0,defense:18},
+ {id:3,name:"Mining Pickaxe",type:"tool",qty:1,stack:false,plus:0,attack:0,defense:0},
+ {id:4,name:"Upgrade Scroll",type:"scroll",qty:2,stack:true,plus:0,attack:0,defense:0}
+ ]};
+let state=loadState();let currentTab=state.tab||"character";
+const rates=[100,100,100,90,75,50,20,5,1,0.1];
+const slotNames={weapon:"Silah",armor:"Zırh",helmet:"Kask",gloves:"Eldiven",boots:"Bot",ring:"Yüzük",necklace:"Kolye"};
+const $=id=>document.getElementById(id);
+function clone(x){return JSON.parse(JSON.stringify(x))}
+function loadState(){
+ try{let raw=localStorage.getItem(SAVE_KEY);if(!raw)return clone(initialState);let saved=JSON.parse(raw);return normalize({...clone(initialState),...saved});}
+ catch(e){return clone(initialState)}
+}
+function normalize(s){
+ s.items=Array.isArray(s.items)?s.items:[];
+ s.equipment={...clone(initialState.equipment),...(s.equipment||{})};
+ for(let k of Object.keys(slotNames))if(!Number.isInteger(s.equipment[k]))s.equipment[k]=0;
+ const clean=[];let usedIds=new Set();let next=Math.max(1,Number(s.nextId)||1);
+ for(let raw of s.items){
+  if(!raw||typeof raw.name!=="string"||!raw.name.trim())continue;
+  let x={...raw};
+  if(!Number.isInteger(x.id)||x.id<1||usedIds.has(x.id)){while(usedIds.has(next))next++;x.id=next++;}
+  usedIds.add(x.id);next=Math.max(next,x.id+1);
+  if(x.name==="Mining Pickaxe")x.type="tool";
+  if(x.name==="BUS")x.type="scroll";
+  if(x.name==="Novice Weapon"||x.name==="High Class Weapon")x.name="Mirage Dagger";
+  if(x.name==="Novice Armor"||x.name==="High Class Armor")x.name="Chitin Armor";
+  if(x.type==="gear"){let gs=gearStats(x.name);x.attack=gs.attack;x.defense=gs.defense;}
+  if(!["material","scroll","gear","box","tool"].includes(x.type))x.type="material";
+  x.qty=Math.max(1,Math.floor(Number(x.qty)||1));x.plus=Math.max(0,Math.min(10,Math.floor(Number(x.plus)||0)));
+  x.attack=Number.isFinite(Number(x.attack))?Number(x.attack):0;
+  x.defense=Number.isFinite(Number(x.defense))?Number(x.defense):0;
+  x.stack=x.type==="gear"||x.type==="tool"?false:(x.type==="box"?true:!!x.stack);
+  if(!x.stack)x.qty=1;
+  while(x.qty>99){clean.push({...x,id:next++,qty:99});x.qty-=99;}
+  clean.push(x);
+ }
+ s.items=clean;
+ const historicBest=s.items.filter(x=>x.type==="gear").reduce((best,x)=>x.plus>best.plus?{plus:x.plus,name:x.name}:best,{plus:0,name:"Henüz yok"});
+ if(historicBest.plus>s.bestPlus){s.bestPlus=historicBest.plus;s.bestItem=historicBest.name;}
+ for(let k of Object.keys(slotNames)){let id=s.equipment[k],x=s.items.find(a=>a.id===id);if(!x||x.type!=="gear"||slotFor(x)!==k)s.equipment[k]=0;}
+ const worn=new Set();for(let k of Object.keys(slotNames)){let id=s.equipment[k];if(id){if(worn.has(id))s.equipment[k]=0;else worn.add(id);}}
+ s.premiumUntil=Math.max(0,Number(s.premiumUntil)||0);
+ s.upgradeLog=Array.isArray(s.upgradeLog)?s.upgradeLog.slice(-10).filter(z=>z&&typeof z.text==="string").map(z=>({text:z.text,ok:!!z.ok})):[];s.bestPlus=Math.max(0,Math.min(10,Math.floor(Number(s.bestPlus)||0)));s.bestItem=typeof s.bestItem==="string"?s.bestItem:"Henüz yok";
+ s.level=Math.max(1,Math.floor(Number(s.level)||1));s.xp=Math.max(0,Math.floor(Number(s.xp)||0));
+ while(s.xp>=s.level*100){s.xp-=s.level*100;s.level++;}
+ for(let key of ["silver","gold","mines","attempts","successes","failures","dryStreak"])s[key]=Math.max(0,Math.floor(Number(s[key])||0));
+ if(!["Crystal Cave","Forgotten Mine","Abyss Mine"].includes(s.region))s.region="Crystal Cave";
+ if(!["character","mine","inventory","anvil","shop","premium"].includes(s.tab))s.tab="character";
+ if(!s.items.some(x=>x.id===Number(s.selected)))s.selected=0;else s.selected=Number(s.selected);
+ s.nextId=Math.max(next,...s.items.map(x=>x.id+1),1);s.saveVersion=SAVE_VERSION;
+ return s;
+}
+function save(){try{state.saveVersion=SAVE_VERSION;localStorage.setItem(SAVE_KEY,JSON.stringify(state));$("saveState").textContent="Kaydedildi ✓";}catch(e){$("saveState").textContent="Kayıt yapılamadı";}}
+function msg(t,kind=""){ $("notice").innerHTML=`<span class="${kind}">${esc(t)}</span>`;save();}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function equippedIds(){return Object.values(state.equipment).filter(Boolean)}
+function bag(){let eq=new Set(equippedIds());return state.items.filter(x=>!eq.has(x.id))}
+function findItem(id){return state.items.find(x=>x.id===id)}
+function selectedItem(){return findItem(state.selected)}
+function slotFor(x){
+ let n=x.name.toLowerCase();
+ if(["mirage dagger","shard","raptor","dark vane","iron impact","deep scar","totamic spear","glave"].includes(n))return"weapon";
+ if(n.includes("helmet"))return"helmet";
+ if(n.includes("glove")||n.includes("gauntlet"))return"gloves";
+ if(n.includes("boot"))return"boots";
+ if(n.includes("ring"))return"ring";
+ if(n.includes("necklace")||n.includes("pendant"))return"necklace";
+ if(n.includes("armor")||n.includes("pauldron")||n.includes("pads"))return"armor";
+ return"";
+}
+function gearStats(name){
+ const n=name.toLowerCase();
+ const weapon={"mirage dagger":18,"shard":22,"raptor":26,"dark vane":30,"iron impact":24,"deep scar":25,"totamic spear":23,"glave":20};
+ if(weapon[n])return{attack:weapon[n],defense:0};
+ let tier=n.includes("mythril")?34:n.includes("krowaz")?30:n.includes("shell")?25:n.includes("chitin")?18:10;
+ let slot=slotFor({name});
+ return{attack:0,defense:tier+(slot==="helmet"?2:slot==="gloves"?-2:slot==="boots"?-1:0)};
+}
+function upgradeTier(plus){
+ if(plus>=9)return {name:"Mitik",cls:"mythic"};
+ if(plus>=8)return {name:"Efsanevi",cls:"mythic"};
+ if(plus>=7)return {name:"Destansı",cls:"legendary"};
+ if(plus>=4)return {name:"Gelişmiş",cls:"refined"};
+ return {name:"Standart",cls:""};
+}
+function logUpgrade(text,ok){state.upgradeLog.push({text,ok});state.upgradeLog=state.upgradeLog.slice(-10);}
+function stats(){let worn=equippedIds().map(findItem).filter(Boolean);let attack=10+worn.reduce((n,x)=>n+x.attack,0),defense=10+worn.reduce((n,x)=>n+x.defense,0);return{attack,defense,power:attack+defense}}
+function render(){
+ $("level").textContent=state.level;$("silver").textContent=state.silver;$("gold").textContent=state.gold;$("mines").textContent=state.mines;
+ $("xptext").textContent=`${state.xp} / ${state.level*100} XP`;$("xpbar").style.width=Math.min(100,state.xp/(state.level*100)*100)+"%";
+ $("power").textContent=stats().power;$("attempts").textContent=state.attempts;$("successes").textContent=state.successes;$("failures").textContent=state.failures;$("bestPlus").textContent="+"+state.bestPlus;$("bestItem").textContent=state.bestItem;
+ document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===currentTab));
+ const v=$("view");v.innerHTML="";
+ if(currentTab==="character")renderCharacter(v);if(currentTab==="mine")renderMine(v);if(currentTab==="inventory")renderInventory(v);if(currentTab==="anvil")renderAnvil(v);if(currentTab==="shop")renderShop(v);if(currentTab==="premium")renderPremium(v);
+ save();
+}
+function hero(title,desc){return `<div class="hero"><h2>${title}</h2><p>${desc}</p></div>`}
+function renderCharacter(v){
+ let st=stats();v.innerHTML=hero("Karakter","Mirage Dagger, Shard, Raptor ve Dark Vane gibi silahları; Chitin, Chitin Shell, Krowaz ve Mythril zırhlarını bulup geliştir.")+
+ `<div class="panel" style="margin-bottom:12px"><h3 style="margin:0 0 6px;color:var(--gold2)">Başlangıç rehberi</h3><p class="small muted" style="margin:0 0 8px">Silahın ve zırhın başlangıçta kuşanılmıştır. Crystal Cave’de kazı yaparak gümüş ve malzeme biriktir; envanterden ekipman seçip Büyülü Örs’te geliştir. Seviye 5’te Forgotten Mine, seviye 10’da Abyss Mine açılır.</p><div class="row small"><span class="muted">Başlangıç desteği</span><b>Kuşanılmış silah/zırh · 20 Gümüş · 2 Scroll · Kazma</b></div></div>`+
+ `<div class="two"><div class="stat"><small>Saldırı</small><strong>${st.attack}</strong></div><div class="stat"><small>Savunma</small><strong>${st.defense}</strong></div></div><div class="two" style="margin-top:9px"><div class="stat"><small>Toplam kazı</small><strong>${state.mines}</strong></div><div class="stat"><small>Aralıksız ganimetsiz kazı</small><strong>${state.dryStreak}/8</strong></div></div><h3>Ekipman yuvaları</h3><div class="equip-grid">`+
+ Object.keys(slotNames).map(k=>{let x=findItem(state.equipment[k]);return `<div class="equip"><b>${slotNames[k]}</b><div class="equip-line"><span class="ico">${x?icon(x).replace(/<\/?span[^>]*>/g,""):"·"}</span><span class="equip-name">${x?`${esc(x.name)} +${x.plus} · ${upgradeTier(x.plus).name}`:"Boş yuva"}</span></div>${x?`<button data-unequip="${k}">Çıkart</button>`:`<span class="small muted">Envanterden ekipman seç</span>`}</div>`}).join("")+
+ `</div><div class="notice">Temel saldırı ve savunma 10'ar puandır. Takılı ekipmanların özellikleri toplam güce eklenir.</div>`;
+ v.querySelectorAll("[data-unequip]").forEach(b=>b.onclick=()=>unequip(b.dataset.unequip));
+}
+const pools={
+ "Crystal Cave":[
+  ["Gem Fragment","material",18,1,{}],["Silver Bar","material",18,1,{}],["Upgrade Scroll","scroll",17,1,{}],["Gem","material",10,1,{}],
+  ["Chitin Armor","gear",5,1,{}],["Chitin Helmet","gear",4,1,{}],["Chitin Gauntlets","gear",4,1,{}],["Chitin Boots","gear",4,1,{}],
+  ["Mirage Dagger","gear",4,1,{}],["Shard","gear",3,1,{}],["Blessed Upgrade Scroll","scroll",5,1,{}],["BUS","scroll",2,1,{}],
+  ["Magic Hammer","material",3,1,{}],["Gold Bar","material",1,1,{}],["Mystery Box","box",2,1,{}]
+ ],
+ "Forgotten Mine":[
+  ["Gem Fragment","material",12,2,{}],["Silver Bar","material",14,2,{}],["Upgrade Scroll","scroll",14,1,{}],["Gem","material",12,1,{}],
+  ["Chitin Shell Armor","gear",5,1,{}],["Chitin Shell Helmet","gear",4,1,{}],["Chitin Shell Gauntlets","gear",4,1,{}],["Chitin Shell Boots","gear",4,1,{}],
+  ["Shard","gear",5,1,{}],["Raptor","gear",4,1,{}],["Deep Scar","gear",3,1,{}],["Blessed Upgrade Scroll","scroll",8,1,{}],
+  ["BUS","scroll",4,1,{}],["Magic Hammer","material",4,1,{}],["Gold Bar","material",2,1,{}],["Mystery Box","box",3,1,{}]
+ ],
+ "Abyss Mine":[
+  ["Gem Fragment","material",8,2,{}],["Silver Bar","material",10,2,{}],["Upgrade Scroll","scroll",10,1,{}],["Gem","material",13,1,{}],
+  ["Krowaz Armor","gear",5,1,{}],["Krowaz Helmet","gear",4,1,{}],["Krowaz Gauntlets","gear",4,1,{}],["Krowaz Boots","gear",4,1,{}],
+  ["Mythril Armor","gear",3,1,{}],["Mythril Helmet","gear",3,1,{}],["Mythril Gauntlets","gear",3,1,{}],["Mythril Boots","gear",3,1,{}],
+  ["Raptor","gear",5,1,{}],["Dark Vane","gear",4,1,{}],["Iron Impact","gear",4,1,{}],["Blessed Upgrade Scroll","scroll",8,1,{}],
+  ["BUS","scroll",6,1,{}],["Magic Hammer","material",5,1,{}],["Gold Bar","material",3,1,{}],["Mystery Box","box",4,1,{}]
+ ]
+};
+function renderMine(v){
+ v.innerHTML=hero("Madencilik","Her tıklama bir kazı girişimidir. Madenci Kazması başlangıç ekipmanındadır ve ganimet ihtimalini %40’a çıkarır.")+
+ `<div class="panel"><label class="small muted" for="region">Maden bölgesi</label><select id="region"><option ${state.region==="Crystal Cave"?"selected":""} value="Crystal Cave">Crystal Cave · Seviye 1</option><option ${state.region==="Forgotten Mine"?"selected":""} value="Forgotten Mine">Forgotten Mine · Seviye 5</option><option ${state.region==="Abyss Mine"?"selected":""} value="Abyss Mine">Abyss Mine · Seviye 10</option></select><p class="muted small">Her kazı 5 XP kazandırır. Şu anki ganimet şansın %${currentDropChance()}’tır. Arka arkaya 8 kazıda eşya çıkmazsa sonraki kazı garantili ganimet verir. Silver Bar bozdurulduğunda 8 gümüş verir.</p><div class="row small" style="margin:10px 0 6px"><span class="muted">Şans birikimi</span><b>${Math.min(8,state.dryStreak)}/8</b></div><div class="bar" style="height:10px;margin-bottom:12px"><i style="width:${Math.min(100,state.dryStreak/8*100)}%;background:var(--green)"></i></div><button class="primary" id="mineBtn" style="width:100%;padding:14px">⛏ Kazmayı Vur</button><div class="notice">Son bulunan: ${esc(state.lastDrop||"Henüz yok")}</div><details class="loot-guide"><summary>Bu madendeki ganimet oranlarını göster</summary><p class="small muted">Oranlar, normal bir kazıdaki yaklaşık eşya bulma ihtimalidir. Kazma varsa normal ganimet şansı %40, yoksa %35’tir. Premium üyelik +%15 ekler. 8 başarısız kazıdan sonraki deneme garantilidir.</p><div class="loot-list">${pools[state.region].map(d=>{let total=pools[state.region].reduce((n,z)=>n+z[2],0),chance=currentDropChance()*d[2]/total;return `<div class="loot-entry"><span>${esc(d[0])}</span><b>${chance<0.1?chance.toFixed(2):chance.toFixed(1)}%</b></div>`}).join("")}</div></details></div>`;
+ $("region").onchange=e=>{state.region=e.target.value;save()};
+ $("mineBtn").onclick=mine;
+}
+function addLoot(name,type,qty=1,stats={}){
+ let arr=clone(state.items),left=qty,next=state.nextId,eq=new Set(equippedIds());
+ const stackable=type!=="gear"&&type!=="tool";
+ if(stackable){for(let x of arr){if(x.name===name&&x.stack&&x.qty<99&&left>0){let n=Math.min(99-x.qty,left);x.qty+=n;left-=n;}}}
+ const bagCount=()=>arr.filter(x=>!eq.has(x.id)).length;
+ while(left>0&&bagCount()<48){let n=stackable?Math.min(99,left):1;arr.push({id:next++,name,type,qty:n,stack:stackable,plus:0,attack:stats.attack||gearStats(name).attack||0,defense:stats.defense||gearStats(name).defense||0});left-=n;}
+ if(left>0)return false;state.items=arr;state.nextId=next;return true;
+}
+function mine(){
+ let req={"Crystal Cave":1,"Forgotten Mine":5,"Abyss Mine":10}[state.region];
+ if(state.level<req){msg(`${state.region} için ${req}. seviye gerekli.`,"bad");return}
+ state.mines++;state.xp+=5;while(state.xp>=state.level*100){state.xp-=state.level*100;state.level++;}
+ const dropChance=currentDropChance()/100;
+ const pityReady=state.dryStreak>=8;
+ const gotDrop=pityReady||Math.random()<dropChance;
+ if(gotDrop){let pool=pools[state.region],r=Math.random()*pool.reduce((n,d)=>n+d[2],0),drop=pool.find(d=>{r-=d[2];return r<0;});
+  if(addLoot(drop[0],drop[1],drop[3],drop[4])){state.dryStreak=0;state.lastDrop=`${drop[0]} x${drop[3]}`;msg(`${pityReady?"Şansın döndü! ":premiumActive()?"Premium şansı! ":""}Madenden ${drop[0]} buldun!`,"good");}
+  else{state.lastDrop="Envanter dolu — ödül alınamadı";msg("Envanter dolu. Önce yer açmalısın.","bad");}}
+ else{state.dryStreak++;state.lastDrop="Eşya çıkmadı";msg(`Kazı tamamlandı. 5 XP kazandın. Şans birikimi: ${state.dryStreak}/8`);}render();
+}
+function renderInventory(v){
+ let b=bag(),x=selectedItem();v.innerHTML=hero("Envanter","48 yuvalı çanta. Malzemeler 99 adede kadar istiflenir; her ekipman kendi kimliğini korur.")+
+ `<div class="row"><b>Çanta</b><span class="muted small">${b.length}/48 yuva dolu</span></div><div class="inventory" style="margin-top:10px">${Array.from({length:48},(_,i)=>{let a=b[i];return `<button class="slot ${a&&a.id===state.selected?"selected":""} ${a&&a.type==="gear"?upgradeTier(a.plus).cls:""}" data-item="${a?a.id:0}" aria-label="${a?esc(a.name):"Boş yuva"}">${a?`<span class="ico">${icon(a)}</span><span class="qty">${a.stack?a.qty:"+"+a.plus}</span><span class="nm">${esc(a.name)}</span>`:"<span class='muted'>·</span>"}</button>`}).join("")}</div>`+
+ (x&&!equippedIds().includes(x.id)?detailHTML(x):x?`<div class="item-detail">Bu eşya karakter üzerinde takılı. <button data-goto="character">Karaktere git</button></div>`:`<div class="item-detail muted">Detaylarını görmek için bir eşya seç.</div>`);
+ v.querySelectorAll("[data-item]").forEach(b=>b.onclick=()=>{state.selected=Number(b.dataset.item);render()});
+ v.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>switchTab(b.dataset.goto));
+ bindDetail(v,x);
+}
+function icon(x){
+ let n=x.name.toLowerCase(),g="◆",tone="common";
+ if(x.type==="gear"){
+  if(["mirage dagger","dark vane"].includes(n))g="🗡️";
+  else if(["shard","iron impact","deep scar"].includes(n))g="⚔️";
+  else if(["raptor","totamic spear","glave"].includes(n))g="🔱";
+  else if(n.includes("helmet"))g="🪖";
+  else if(n.includes("gauntlet")||n.includes("glove"))g="🧤";
+  else if(n.includes("boot"))g="🥾";
+  else if(n.includes("ring"))g="💍";
+  else if(n.includes("necklace")||n.includes("pendant"))g="📿";
+  else g="🛡️";
+  tone=n.includes("mythril")?"mythril":n.includes("krowaz")?"krowaz":n.includes("shell")?"shell":n.includes("chitin")?"chitin":"weapon";
+ }else if(x.type==="scroll"){g="📜";tone=n==="bus"?"mythril":n.includes("blessed")?"krowaz":"scroll"}
+ else if(x.type==="box"){g="📦";tone="box"}else if(x.type==="tool"){g="⛏️";tone="tool"}else if(n.includes("gold")){g="🟡";tone="gold"}else if(n.includes("gem")){g="💎";tone="gem"}else if(n.includes("silver")){g="🥈";tone="silver"}
+ return `<span class="ico ${tone}" title="${esc(x.name)}">${g}</span>`;
+}
+function detailHTML(x){let tier=x.type==="gear"?upgradeTier(x.plus):null;return `<div class="item-detail"><div class="item-heading">${icon(x)}<h3>${esc(x.name)}</h3></div>${x.type==="gear"?`<span class="tier-tag ${tier.cls}">${tier.name}</span><b>+${x.plus}</b><p class="muted small">Saldırı: ${x.attack} · Savunma: ${x.defense}</p><button class="primary" data-equip>Karaktere tak</button> <button data-anvil>Örs'e götür</button>`:`<p class="muted small">Miktar: ${x.qty}</p>${x.type==="box"?`<button class="primary" data-openbox>Kutuyu aç</button>`:x.type==="tool"?`<p class="small good">Madencilik ganimet ihtimalini %35’ten %40’a çıkarır.</p>`:""}`} <button class="danger" data-sell>NPC'ye sat</button></div>`}
+function bindDetail(v,x){if(!x)return;let e=v.querySelector("[data-equip]");if(e)e.onclick=equipSelected;let a=v.querySelector("[data-anvil]");if(a)a.onclick=()=>switchTab("anvil");let s=v.querySelector("[data-sell]");if(s)s.onclick=sellSelected;let o=v.querySelector("[data-openbox]");if(o)o.onclick=openBox;}
+function equipSelected(){
+ let x=selectedItem();if(!x||x.type!=="gear"){msg("Takmak için ekipman seçmelisin.","bad");return}
+ let slot=slotFor(x);if(!slot){msg("Bu eşyanın ekipman yuvası tanımlanmamış.","bad");return}
+ let old=state.equipment[slot];state.equipment[slot]=x.id;state.selected=old||0;msg(`${x.name} karakterine takıldı.`,"good");render();
+}
+function unequip(slot){let id=state.equipment[slot];if(!id)return;state.equipment[slot]=0;state.selected=id;msg(`${slotNames[slot]} çıkartıldı.`);render()}
+function sellSelected(){
+ let x=selectedItem();if(!x)return;if(equippedIds().includes(x.id)){msg("Takılı eşyayı önce çıkartmalısın.","bad");return;}
+ let prices={"Gem Fragment":2,"Gem":8,"Silver Bar":8,"Upgrade Scroll":6,"Blessed Upgrade Scroll":20,"BUS":45,"Magic Hammer":8,"Gold Bar":50,"Mystery Box":6,"Mining Pickaxe":20};
+ let unit=x.type==="gear"?4+x.plus*3:(prices[x.name]||3),qty=1;
+ if(x.stack){let entered=prompt(`Kaç adet ${x.name} satılsın? (1-${x.qty})`,String(x.qty));if(entered===null)return;qty=Math.floor(Number(entered));if(!Number.isFinite(qty)||qty<1||qty>x.qty){msg("Geçerli bir satış miktarı gir.","bad");return;}}
+ let total=unit*qty;state.silver+=total;
+ if(x.stack&&qty<x.qty)x.qty-=qty;else state.items=state.items.filter(a=>a.id!==x.id);
+ if(!findItem(state.selected))state.selected=0;msg(`${x.name} x${qty} satıldı. ${total} gümüş kazandın.`);render();
+}
+function renderAnvil(v){
+ let x=selectedItem(),eligible=x&&x.type==="gear",p=eligible?x.plus:0,target=p+1,scroll=p<=2?"Upgrade Scroll":p<=5?"Blessed Upgrade Scroll":"BUS",qty=state.items.find(a=>a.name===scroll)?.qty||0,cost=5+p*4,tier=eligible?upgradeTier(p):null;
+ v.innerHTML=hero("Büyülü Örs","Her geliştirme gerçek bir risk taşır. +7 ve üzeri eşyalar artık nadir ve prestijli ganimetlerdir.")+
+ (eligible?`<div class="panel"><div class="item-heading">${icon(x)}<div><h2 style="color:var(--gold2);margin:0">${esc(x.name)} +${x.plus}</h2><span class="tier-tag ${tier.cls}">${tier.name}</span></div></div><div class="row"><span class="muted small">Sonraki seviye</span><b>+${target} · ${upgradeTier(target).name}</b></div><div class="row"><span class="muted small">Başarı ihtimali</span><b>%${rates[p]}</b></div><div class="row"><span class="muted small">Maliyet</span><b>${cost} Gümüş</b></div><div class="row"><span class="muted small">Gerekli parşömen</span><b>${scroll}</b></div><div class="row"><span class="muted small">Stok</span><b>${qty}</b></div>${p>=6?`<div class="risk-note">⚠ Çok yüksek risk! Başarısızlıkta ${esc(x.name)} +${p} tamamen yok olacak. Başarı şansı yalnızca %${rates[p]}.</div>`:`<p class="small muted">Başarısızlıkta eşya tamamen yok olur. Geliştirme öncesinde yedek almayı unutma.</p>`}<button class="primary" id="upgradeBtn" style="width:100%" ${p>=10?"disabled":""}>⚒ +${target} geliştirmesini dene</button></div>`:`<div class="item-detail">Geliştirmek için envanterden bir silah veya zırh seç. <button data-goto="inventory">Envantere git</button></div>`)+
+ `<div class="panel" style="margin-top:12px"><b>Geliştirme oranları</b>${rates.map((r,i)=>`<div class="rate-row"><span style="width:45px">+${i} → +${i+1}</span><div class="bar"><i style="width:${r}%;background:${r>=60?"#75b58b":r>=25?"#d4a85e":"#c97868"}"></i></div><b style="width:35px;text-align:right">%${r}</b></div>`).join("")}<p class="small muted">Parşömen: +0–+2 Upgrade Scroll · +3–+5 Blessed Upgrade Scroll · +6–+9 BUS.</p></div>`+
+ `<div class="panel" style="margin-top:12px"><div class="row"><b>Örs günlüğü</b><span class="small muted">Son 10 işlem</span></div>${state.upgradeLog.length?`<div class="forge-log">${state.upgradeLog.slice().reverse().map(z=>`<div class="forge-entry ${z.ok?"good":"bad"}"><span>${esc(z.text)}</span><b>${z.ok?"BAŞARILI":"YANDI"}</b></div>`).join("")}</div>`:`<p class="small muted">Henüz geliştirme işlemi yapılmadı.</p>`}</div>`;
+ let btn=$("upgradeBtn");if(btn)btn.onclick=upgradeSelected;let go=v.querySelector("[data-goto]");if(go)go.onclick=()=>switchTab("inventory");
+}
+function upgradeSelected(){
+ let x=selectedItem();if(!x||x.type!=="gear"){msg("Önce ekipman seçmelisin.","bad");return}
+ let p=x.plus;if(p>=10){msg("Bu eşya +10 seviyesinde.");return}
+ let scrollName=p<=2?"Upgrade Scroll":p<=5?"Blessed Upgrade Scroll":"BUS",scroll=state.items.find(a=>a.name===scrollName&&a.qty>0),cost=5+p*4;
+ if(!scroll){msg(`Gerekli parşömen yok: ${scrollName}`,"bad");return}if(state.silver<cost){msg(`Yetersiz gümüş. Gerekli: ${cost}`,"bad");return}
+ if(p>=6&&!confirm(`${x.name} +${p} → +${p+1} denemesi. Başarı şansı %${rates[p]}. Başarısız olursa eşya tamamen yok olacak. Devam edilsin mi?`))return;
+ const success=Math.random()*100<rates[p];state.silver-=cost;scroll.qty--;if(scroll.qty===0)state.items=state.items.filter(a=>a.id!==scroll.id);state.attempts++;
+ if(success){x.plus++;if(x.attack>0)x.attack+=2;if(x.defense>0)x.defense+=2;state.successes++;logUpgrade(`${x.name} +${p} → +${x.plus}`,true);
+  let milestone=x.plus>=9?"MİTİK":x.plus===8?"EFSANEVİ":x.plus===7?"DESTANSI":"";
+  let record="";if(x.plus>state.bestPlus){state.bestPlus=x.plus;state.bestItem=x.name;record=" Yeni geliştirme rekorun!";}
+  msg(`BAŞARILI! ${x.name} artık +${x.plus}.${milestone?` ${milestone} eşya seviyesine ulaştın!`:""}${record}`,"good");
+ }else{state.items=state.items.filter(a=>a.id!==x.id);for(let k of Object.keys(state.equipment))if(state.equipment[k]===x.id)state.equipment[k]=0;state.failures++;logUpgrade(`${x.name} +${p} geliştirmesinde yok oldu`,false);state.selected=0;msg(`${x.name} +${p} geliştirme sırasında yandı. Örs acımasızdır!`,"bad")}
+ render();
+}
+function openBox(){
+ let x=selectedItem();if(!x||x.type!=="box"||x.qty<1)return;
+ let loot=[["Gem","material",22,{}],["Blessed Upgrade Scroll","scroll",22,{}],["BUS","scroll",18,{}],["Gold Bar","material",10,{}],["Shard","gear",8,{}],["Raptor","gear",7,{}],["Chitin Shell Armor","gear",7,{}],["Krowaz Armor","gear",4,{}],["Dark Vane","gear",2,{}]];
+ let r=Math.random()*100,drop=loot.find(d=>{r-=d[2];return r<0;})||loot[0];
+ const before=clone(state.items),oldNext=state.nextId;let box=state.items.find(a=>a.id===x.id);box.qty--;
+ if(box.qty<=0)state.items=state.items.filter(a=>a.id!==x.id);
+ if(addLoot(drop[0],drop[1],1,drop[3])){if(!findItem(state.selected))state.selected=0;msg(`Kutu açıldı! ${drop[0]} kazandın.`,"good");}
+ else{state.items=before;state.nextId=oldNext;msg("Envanterde ödüle yer yok. Kutu tüketilmedi.","bad");}
+ render();
+}
+const shop=[["Upgrade Scroll",12,"scroll"],["Blessed Upgrade Scroll",45,"scroll"],["BUS",100,"scroll"],["Magic Hammer",30,"material"],["Mining Pickaxe",50,"tool"],["Mystery Box",12,"box"]];
+function renderShop(v){
+ v.innerHTML=hero("NPC Tüccar","Madencilikte bulduğun ganimetleri sat veya geliştirme malzemeleri satın al.")+
+ `<div class="panel"><h3>Satın al</h3><p class="small muted">Tüccarın alış ve satış fiyatları farklıdır. Madenden bulduğun eşyaları envanterden seçerek satabilirsin.</p>${shop.map(([n,p,t])=>`<div class="shoprow"><div><b>${n}</b><div class="small muted">Alış: ${p} Gümüş · Satış: ${{"Upgrade Scroll":6,"Blessed Upgrade Scroll":20,"BUS":45,"Magic Hammer":8,"Mining Pickaxe":20,"Mystery Box":6}[n]} Gümüş</div>${n==="Mining Pickaxe"?`<div class="small good">Ganimet şansını %40’a çıkarır.</div>`:""}</div><button data-buy="${n}">Satın al</button></div>`).join("")}</div>`+
+ `<div class="panel" style="margin-top:12px"><h3>Külçe bozdurma</h3><p class="small muted">Silver Bar: 8 gümüş · Gold Bar: 1 altın. Külçeleri bozdurmak, envanterde yer açar.</p><button id="convertBtn">Külçeleri bozdur</button></div>`;
+ v.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>buy(b.dataset.buy));$("convertBtn").onclick=convertBars;
+}
+function buy(name){
+ let product=shop.find(x=>x[0]===name);if(!product)return;let p=product[1],t=product[2];
+ if(state.silver<p){msg("Yetersiz gümüş.","bad");return;}
+ if(t==="tool"&&state.items.some(x=>x.name===name)){msg("Bu madencilik ekipmanına zaten sahipsin.");return;}
+ let existing=(t!=="gear"&&t!=="tool")?state.items.find(x=>x.name===name&&x.stack&&x.qty<99):null;
+ if(!existing&&bag().length>=48){msg("Envanter dolu.","bad");return;}
+ state.silver-=p;
+ if(existing)existing.qty++;
+ else state.items.push({id:state.nextId++,name,type:t,qty:1,stack:t!=="gear"&&t!=="tool",plus:0,attack:0,defense:0});
+ msg(`${name} satın alındı.`,"good");render();
+}
+function convertBars(){
+ let silverBars=state.items.filter(x=>x.name==="Silver Bar").reduce((n,x)=>n+x.qty,0),goldBars=state.items.filter(x=>x.name==="Gold Bar").reduce((n,x)=>n+x.qty,0);
+ if(!silverBars&&!goldBars){msg("Bozdurulacak külçe bulunamadı.");return}
+ state.items=state.items.filter(x=>x.name!=="Silver Bar"&&x.name!=="Gold Bar");state.silver+=silverBars*8;state.gold+=goldBars;msg(`${silverBars} Silver Bar ve ${goldBars} Gold Bar bozduruldu.`,"good");render();
+}
+
+
+
+const PREMIUM_PACKAGES=[
+ {id:"day",name:"Premium 24 Saat",duration:24*60*60*1000,price:150,bonus:15,tag:"Başlangıç paketi"},
+ {id:"week",name:"Premium 7 Gün",duration:7*24*60*60*1000,price:700,bonus:15,tag:"Avantajlı paket"},
+ {id:"month",name:"Premium 30 Gün",duration:30*24*60*60*1000,price:2000,bonus:15,tag:"Uzun süreli paket"}
+];
+function premiumActive(){return Number(state.premiumUntil)>Date.now()}
+function premiumRemaining(){
+ const ms=Math.max(0,Number(state.premiumUntil||0)-Date.now());
+ const days=Math.floor(ms/86400000),hours=Math.floor(ms%86400000/3600000),mins=Math.floor(ms%3600000/60000);
+ return days?`${days} gün ${hours} saat`:hours?`${hours} saat ${mins} dk`:`${mins} dk`;
+}
+function currentDropChance(){
+ const base=state.items.some(x=>x.name==="Mining Pickaxe")?40:35;
+ return Math.min(75,base+(premiumActive()?15:0));
+}
+function renderPremium(v){
+ const active=premiumActive(),chance=currentDropChance();
+ v.innerHTML=hero("Premium Üyelik","Madencilikte daha fazla ganimet bul. Premium, her kazıda eşya düşme ihtimalini artırır; nadir eşyaların havuz içindeki ağırlıklarını değiştirmez.")+
+ `<div class="panel premium-status ${active?"premium-active":""}"><div class="row"><div><span class="tier-tag mythic">✦ PREMIUM</span><h3 style="margin:8px 0 3px;color:var(--gold2)">${active?"Premium aktif":"Premium üyeliğin yok"}</h3><div class="small muted">${active?`Kalan süre: ${premiumRemaining()}`:"Bir paket seçerek premium avantajlarını etkinleştirebilirsin."}</div></div><div class="premium-emblem">✦</div></div><div class="premium-rate"><div><small class="muted">Normal ganimet ihtimali</small><b>${state.items.some(x=>x.name==="Mining Pickaxe")?"%40":"%35"}</b></div><div class="premium-plus">＋</div><div><small class="muted">Premium bonusu</small><b class="${active?"good":"muted"}">${active?"+%15":"Kapalı"}</b></div><div class="premium-equals">＝</div><div><small class="muted">Şu anki ihtimal</small><b class="good">%${chance}</b></div></div><p class="small muted" style="margin:12px 0 0">8 kez üst üste ganimet bulamazsan 9. kazı yine garantilidir. Premium bu güvenceyi değiştirmez.</p></div>`+
+ `<h3 style="color:var(--gold2)">Premium paketleri</h3><div class="premium-packages">${PREMIUM_PACKAGES.map(p=>`<div class="panel premium-package"><span class="tier-tag">${p.tag}</span><h3>${p.name}</h3><div class="premium-price">${p.price.toLocaleString("tr-TR")} <small>Gümüş</small></div><p class="small muted">Her kazıda +%15 ganimet şansı</p><button class="primary" data-premium="${p.id}" style="width:100%" ${state.silver<p.price?"disabled":""}>${active?"Süreyi uzat":"Satın al"}</button></div>`).join("")}</div>`+
+ `<div class="notice"><b>Bilgi:</b> Premium oyun içi gümüşle alınır; gerçek para veya internet bağlantısı gerektirmez. Paket süresi gerçek zamanlı işler. Yeni paket, mevcut üyeliğin varsa kalan sürenin üzerine eklenir.</div>`;
+ v.querySelectorAll("[data-premium]").forEach(b=>b.onclick=()=>purchasePremium(b.dataset.premium));
+}
+function purchasePremium(id){
+ const p=PREMIUM_PACKAGES.find(x=>x.id===id);if(!p)return;
+ if(state.silver<p.price){msg("Premium paketi için yeterli gümüşün yok.","bad");return}
+ if(!confirm(`${p.name} satın alınsın mı?\\nBedel: ${p.price} Gümüş\\nBonus: +%15 ganimet şansı`))return;
+ state.silver-=p.price;
+ state.premiumUntil=Math.max(Date.now(),Number(state.premiumUntil)||0)+p.duration;
+ msg(`${p.name} etkinleştirildi! Madencilik ganimet şansın +%15 arttı.`,"good");
+ currentTab="premium";state.tab="premium";render();
+}
+
+function switchTab(t){currentTab=t;state.tab=t;render()}
+$("tabs").addEventListener("click",e=>{let b=e.target.closest("[data-tab]");if(b)switchTab(b.dataset.tab)});
+$("exportSave").onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="dark-mine-yedek.json";a.click();URL.revokeObjectURL(url);msg("Yedek dosyası indirildi.","good")};
+$("importBtn").onclick=()=>$("importFile").click();
+$("importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let raw=JSON.parse(await f.text());if(!raw||!Array.isArray(raw.items)||typeof raw!=="object")throw Error("Geçersiz kayıt");state=normalize({...clone(initialState),...raw});currentTab=state.tab||"character";msg("Yedek başarıyla yüklendi.","good");render()}catch(err){msg("Yedek dosyası okunamadı veya biçimi geçersiz.","bad")}e.target.value=""};
+$("resetBtn").onclick=()=>{if(confirm("Mevcut oyun kaydın silinip yeni oyun başlatılsın mı?")){state=clone(initialState);currentTab="character";state.tab="character";localStorage.removeItem(SAVE_KEY);msg("Yeni macera başladı. Başlangıç ekipmanlarını kuşanmayı unutma.","good");render()}};
+render();
+</script>
+</body>
+</html>
