@@ -34,11 +34,16 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
 .gear-art{width:30px;height:34px;display:block;filter:drop-shadow(0 2px 2px #000b)}.gear-art path,.gear-art polygon,.gear-art rect,.gear-art circle{stroke:#ead5a7;stroke-width:1.35;stroke-linejoin:round;stroke-linecap:round}.gear-art.weapon path,.gear-art.weapon polygon{fill:url(#steel)}.gear-art.armor path,.gear-art.armor polygon{fill:url(#armor)}.gear-art.jewel path,.gear-art.jewel polygon,.gear-art.jewel circle{fill:url(#gem)}.item-detail .ico{width:48px;height:48px}.item-detail .gear-art{width:38px;height:42px}.anvil-stage{overflow:hidden;isolation:isolate}.anvil-stage:before{content:"";position:absolute;z-index:-1;inset:-50%;opacity:0;background:conic-gradient(from 0deg,transparent,#f8c66a55,transparent,#f8e6b655,transparent);}.anvil-stage.forging:before{opacity:1;animation:forgeSpin 1.1s linear infinite}.anvil-stage.forging{animation:forgeShake .16s linear 5;box-shadow:inset 0 0 38px #e9a53c66,0 0 28px #e9a53c55}.anvil-stage.forging .anvil-core{animation:forgePulse .45s ease-in-out infinite alternate}.anvil-stage.forging .anvil-arrow{animation:forgeStrike .55s ease-in-out infinite alternate}.forge-flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 60%,#fff2bbaa,transparent 48%)}.anvil-stage.forging .forge-flash{animation:forgeFlash 1.1s ease-out}.forge-result{animation:resultPop .42s ease-out}.forge-result.good{box-shadow:0 0 22px #70d99588;border-color:#70d995}.forge-result.bad{box-shadow:0 0 22px #e36c5c88;border-color:#e36c5c}
 @keyframes forgeSpin{to{transform:rotate(360deg)}}@keyframes forgeShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}@keyframes forgePulse{to{color:#fff2b0;text-shadow:0 0 22px #ffb43d}}@keyframes forgeStrike{to{transform:scale(1.18) rotate(-8deg);text-shadow:0 0 25px #ffd47a}}@keyframes forgeFlash{0%{opacity:0}35%{opacity:1}100%{opacity:0}}@keyframes resultPop{0%{transform:scale(.96);filter:brightness(1)}50%{transform:scale(1.025);filter:brightness(1.7)}100%{transform:scale(1);filter:brightness(1)}}
 @media(max-width:420px){.stats{grid-template-columns:repeat(2,1fr)}.side{display:flex}.equip-grid{grid-template-columns:1fr 1fr}.slot{padding:3px}}
+
+/* v3.2 unified Knight Online character + inventory layout */
+.paperdoll{padding:14px;margin-bottom:12px;background:radial-gradient(ellipse at 50% 45%,#3a2b1b,#1b1712 68%);border-color:#80633b}.paper-head{display:flex;justify-content:space-between;align-items:center}.paper-power{font-size:11px;color:var(--muted);text-align:right}.paper-power strong{display:block;color:var(--gold2);font-size:22px}.paper-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,1.15fr) minmax(0,1fr);gap:8px;align-items:center;margin:14px 0}.paper-side{display:grid;grid-template-columns:1fr;gap:6px}.paper-slot{min-width:0;min-height:66px;padding:5px 3px;text-align:center;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;background:linear-gradient(145deg,#30271c,#17130f);border:1px solid #665039;border-radius:8px;color:var(--text);font-size:10px}.paper-slot b{font-size:10px;color:var(--gold2)}.paper-slot>span:last-child{font-size:9px;color:var(--muted);max-width:100%;overflow-wrap:anywhere}.paper-slot .paper-icon{display:grid;place-items:center;width:35px;height:34px;font-size:20px;color:#d9c08f}.paper-slot.equipped{border-color:#719879;box-shadow:inset 0 0 12px #71987922}.paper-figure{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}.paper-figure svg{width:100%;max-width:180px;max-height:300px;filter:drop-shadow(0 8px 8px #0009)}.paper-name{color:var(--gold2);font-weight:700;font-size:12px;margin-top:4px}.paper-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.paper-stats>div{padding:8px;background:#17120f;border:1px solid #493a2a;border-radius:8px;text-align:center}.paper-stats small,.paper-stats b{display:block}.paper-stats small{color:var(--muted);font-size:10px}.paper-stats b{color:var(--gold2);font-size:17px}.bag-panel{padding:13px}.paper-inventory{grid-template-columns:repeat(8,minmax(0,1fr))}.paper-inventory .slot{min-height:68px}
+@media(max-width:520px){.paper-stage{grid-template-columns:minmax(0,1fr) minmax(105px,1.05fr) minmax(0,1fr);gap:5px}.paper-slot{min-height:59px}.paper-slot b{font-size:9px}.paper-slot .paper-icon{width:28px;height:28px}.paper-figure svg{max-height:245px}.paper-inventory{gap:4px}.paper-inventory .slot{min-height:54px}.paper-inventory .slot .ico{width:28px;height:28px}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 3.0</span></header>
+<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 3.4</span></header>
 <section class="stats">
  <div class="stat"><small>Seviye</small><strong id="level">4</strong><div class="xpbar"><span id="xpbar"></span></div><small id="xptext">155 / 400 XP</small></div>
  <div class="stat"><small>Gümüş</small><strong id="silver">3</strong></div>
@@ -47,14 +52,14 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
  <div class="stat"><small>Karakter Gücü</small><strong id="power">20</strong></div>
 </section>
 <nav class="tabs" id="tabs">
- <button data-tab="character" class="active">♙ Karakter</button><button data-tab="mine">⛏ Madencilik</button><button data-tab="inventory">▦ Envanter</button><button data-tab="anvil">⚒ Büyülü Örs</button><button data-tab="shop">♜ NPC</button><button data-tab="inn">🏨 Inn Hostes</button><button data-tab="premium">✦ Premium</button>
+ <button data-tab="character" class="active">♙ Karakter</button><button data-tab="mine">⛏ Madencilik</button><button data-tab="anvil">⚒ Büyülü Örs</button><button data-tab="shop">♜ NPC</button><button data-tab="inn">🏨 Inn Hostes</button><button data-tab="generator">💎 Chaotic Generator</button><button data-tab="premium">✦ Premium</button>
 </nav>
 <main><section class="view" id="view"></section><aside class="side">
  <div class="panel"><div class="row"><b>Son işlem</b><span class="small muted" id="saveState">Otomatik kayıt açık</span></div><div class="notice" id="notice" aria-live="polite">Madene hoş geldin.</div></div>
  <div class="panel"><b>Geliştirme istatistikleri</b><div class="row small" style="margin-top:10px"><span class="muted">Deneme</span><b id="attempts">2</b></div><div class="row small"><span class="muted">Başarı</span><b id="successes">1</b></div><div class="row small"><span class="muted">Başarısızlık</span><b id="failures">0</b></div><div class="row small"><span class="muted">En yüksek geliştirme</span><b id="bestPlus">+0</b></div><div class="row small"><span class="muted">Rekor eşya</span><b id="bestItem" style="text-align:right">Henüz yok</b></div></div>
  <div class="panel"><b>Oyun kaydı</b><p class="small muted">İlerlemen bu tarayıcıda otomatik saklanır. Ayrıca yedek dosyası indirebilir veya önceki yedeği yükleyebilirsin.</p><div class="two"><button id="exportSave">Yedeği indir</button><button id="importBtn">Yedek yükle</button></div><input id="importFile" type="file" accept="application/json" hidden><button class="subtle" style="width:100%;margin-top:8px" id="resetBtn">Yeni oyun başlat</button></div>
  </aside></main>
-<footer>Knight War v3.0 · Tek oyunculu yerel oyun · Kayıtlar bu tarayıcıda tutulur</footer>
+<footer>Knight War v3.4 · Tek oyunculu yerel oyun · Kayıtlar bu tarayıcıda tutulur</footer>
 </div>
 <script>
 "use strict";
@@ -92,6 +97,7 @@ function normalize(s){
  for(let raw of s.items){
   if(!raw||typeof raw.name!=="string"||!raw.name.trim())continue;
   let x={...raw};
+  if(x.name==="Gem Fragment")x.name="Rage Fragment";if(x.name==="Gem")x.name="Silver Gem";
   if(!Number.isInteger(x.id)||x.id<1||usedIds.has(x.id)){while(usedIds.has(next))next++;x.id=next++;}
   usedIds.add(x.id);next=Math.max(next,x.id+1);
   if(x.name==="Mining Pickaxe")x.type="tool";
@@ -113,12 +119,12 @@ function normalize(s){
  const worn=new Set();for(let k of Object.keys(slotNames)){let id=s.equipment[k];if(id){if(worn.has(id))s.equipment[k]=0;else worn.add(id);}}
  s.premiumUntil=Math.max(0,Number(s.premiumUntil)||0);
  s.premiumTier=["bronze","silver","gold"].includes(s.premiumTier)?s.premiumTier:(s.premiumUntil>Date.now()?"gold":"");
- if(s.afk&&(!Number.isFinite(Number(s.afk.startedAt))||! ["Crystal Cave","Forgotten Mine","Abyss Mine"].includes(s.afk.region)))s.afk=null;
+ if(s.afk&&!Number.isFinite(Number(s.afk.startedAt)))s.afk=null;else if(s.afk)s.afk.region="Crystal Cave";
  s.upgradeLog=Array.isArray(s.upgradeLog)?s.upgradeLog.slice(-10).filter(z=>z&&typeof z.text==="string").map(z=>({text:z.text,ok:!!z.ok})):[];s.bestPlus=Math.max(0,Math.min(10,Math.floor(Number(s.bestPlus)||0)));s.bestItem=typeof s.bestItem==="string"?s.bestItem:"Henüz yok";
  s.level=Math.max(1,Math.floor(Number(s.level)||1));s.xp=Math.max(0,Math.floor(Number(s.xp)||0));
  while(s.xp>=s.level*100){s.xp-=s.level*100;s.level++;}
  for(let key of ["silver","gold","mines","attempts","successes","failures","dryStreak"])s[key]=Math.max(0,Math.floor(Number(s[key])||0));
- if(!["Crystal Cave","Forgotten Mine","Abyss Mine"].includes(s.region))s.region="Crystal Cave";
+ s.region="Crystal Cave";
  if(!["character","mine","inventory","anvil","shop","inn","premium"].includes(s.tab))s.tab="character";
  if(!s.items.some(x=>x.id===Number(s.selected)))s.selected=0;else s.selected=Number(s.selected);
  s.nextId=Math.max(next,...s.items.map(x=>x.id+1),1);s.saveVersion=SAVE_VERSION;
@@ -172,47 +178,53 @@ function render(){
  $("power").textContent=stats().power;$("attempts").textContent=state.attempts;$("successes").textContent=state.successes;$("failures").textContent=state.failures;$("bestPlus").textContent="+"+state.bestPlus;$("bestItem").textContent=state.bestItem;
  document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===currentTab));
  const v=$("view");v.innerHTML="";
- if(currentTab==="character")renderCharacter(v);if(currentTab==="mine")renderMine(v);if(currentTab==="inventory")renderInventory(v);if(currentTab==="anvil")renderAnvil(v);if(currentTab==="shop")renderShop(v);if(currentTab==="premium")renderPremium(v);if(currentTab==="inn")renderInn(v);
+ if(currentTab==="character")renderCharacter(v);if(currentTab==="mine")renderMine(v);if(currentTab==="inventory")renderCharacter(v);if(currentTab==="anvil")renderAnvil(v);if(currentTab==="shop")renderShop(v);if(currentTab==="premium")renderPremium(v);if(currentTab==="inn")renderInn(v);if(currentTab==="generator")renderGenerator(v);
  save();
 }
 function hero(title,desc){return `<div class="hero"><h2>${title}</h2><p>${desc}</p></div>`}
 function renderCharacter(v){
- let st=stats();v.innerHTML=hero("Karakter","Mirage Dagger, Shard, Raptor ve Dark Vane gibi silahları; Chitin, Chitin Shell, Krowaz ve Mythril zırhlarını bulup geliştir.")+
- `<div class="panel" style="margin-bottom:12px"><h3 style="margin:0 0 6px;color:var(--gold2)">Knight Online ekipman düzeni</h3><p class="small muted" style="margin:0 0 8px">2 el silah, 5 parça zırh ve 6 takı yuvası. Envanterinden ekipman seçerek uygun yuvaya takabilir, Büyülü Örs’te geliştirebilirsin.</p><div class="row small"><span class="muted">Ekipman düzeni</span><b>13 yuva · 2 Silah · 5 Zırh · 6 Takı</b></div></div>`+
- `<div class="two"><div class="stat"><small>Saldırı</small><strong>${st.attack}</strong></div><div class="stat"><small>Savunma</small><strong>${st.defense}</strong></div></div><div class="two" style="margin-top:9px"><div class="stat"><small>Toplam kazı</small><strong>${state.mines}</strong></div><div class="stat"><small>Aralıksız ganimetsiz kazı</small><strong>${state.dryStreak}/8</strong></div></div><h3>Ekipman yuvaları</h3><div class="equip-grid">`+
- Object.keys(slotNames).map(k=>{let x=findItem(state.equipment[k]);return `<div class="equip"><b>${slotNames[k]}</b><div class="equip-line"><span class="ico">${x?icon(x).replace(/<\/?span[^>]*>/g,""):"·"}</span><span class="equip-name">${x?`${esc(x.name)} +${x.plus} · ${upgradeTier(x.plus).name}`:"Boş yuva"}</span></div>${x?`<button data-unequip="${k}">Çıkart</button>`:`<span class="small muted">Envanterden ekipman seç</span>`}</div>`}).join("")+
- `</div><div class="notice">Temel saldırı ve savunma 10'ar puandır. Takılı ekipmanların özellikleri toplam güce eklenir.</div>`;
- v.querySelectorAll("[data-unequip]").forEach(b=>b.onclick=()=>unequip(b.dataset.unequip));
+ let st=stats(),b=bag(),x=selectedItem();
+ const left=['helmet','earringL','weaponL','pauldron','pads','gauntlets','boots'];
+ const right=['weaponR','earringR','necklace','belt','ringR','ringL'];
+ const slotCard=k=>{let a=findItem(state.equipment[k]);return `<button class="equip paper-slot ${a?'equipped':''}" data-equip-slot="${k}"><b>${slotNames[k]}</b><span class="paper-icon">${a?icon(a):'＋'}</span><span>${a?`${esc(a.name)} +${a.plus}`:'Boş yuva'}</span></button>`};
+ v.innerHTML=hero("Karakter ve Envanter","Karakterini kuşandır, eşyalarını yönet ve savaş gücünü yükselt.")+
+ `<div class="paperdoll panel"><div class="paper-head"><div><b>Karakter</b><div class="small muted">Seviye ${state.level} · Knight</div></div><div class="paper-power">GÜÇ <strong>${st.power}</strong></div></div>
+ <div class="paper-stage"><div class="paper-side">${left.map(slotCard).join('')}</div>
+ <div class="paper-figure"><svg viewBox="0 0 180 300" role="img" aria-label="Zırhlı şövalye silüeti"><defs><linearGradient id="knArmor" x1="0" x2="1"><stop stop-color="#5c5548"/><stop offset=".5" stop-color="#c2a878"/><stop offset="1" stop-color="#494238"/></linearGradient></defs><ellipse cx="90" cy="286" rx="64" ry="9" fill="#0008"/><path d="M68 45 Q90 20 112 45 L108 78 L72 78Z" fill="url(#knArmor)" stroke="#e0c58e" stroke-width="3"/><path d="M73 58 L107 58 L103 72 L77 72Z" fill="#171719"/><path d="M62 82 L118 82 L135 160 L45 160Z" fill="url(#knArmor)" stroke="#d8bd86" stroke-width="3"/><path d="M62 88 L34 104 L24 176 L43 180 L62 130 M118 88 L146 104 L156 176 L137 180 L118 130" fill="url(#knArmor)" stroke="#d8bd86" stroke-width="3"/><path d="M57 158 L123 158 L116 238 L64 238Z" fill="#4c4438" stroke="#d8bd86" stroke-width="3"/><path d="M64 235 L87 235 L82 282 L55 282Z M93 235 L116 235 L125 282 L98 282Z" fill="url(#knArmor)" stroke="#d8bd86" stroke-width="3"/><path d="M90 83 L90 158 M48 121 L132 121" stroke="#f0d29a" stroke-width="3"/><path d="M20 95 L8 270 L17 278 L31 268 L40 104Z" fill="#8d9ba5" stroke="#e2d5b5" stroke-width="2"/><path d="M8 270 L2 288 L20 282 L17 278Z" fill="#c49b52"/></svg><div class="paper-name">${esc(state.characterName||'Şövalye')}</div></div>
+ <div class="paper-side">${right.map(slotCard).join('')}</div></div>
+ <div class="paper-stats"><div><small>Saldırı</small><b>${st.attack}</b></div><div><small>Savunma</small><b>${st.defense}</b></div><div><small>Toplam kazı</small><b>${state.mines}</b></div></div></div>
+ <div class="panel bag-panel"><div class="row"><h3 style="margin:0">Envanter</h3><span class="muted small">${b.length}/48 yuva dolu</span></div><div class="inventory paper-inventory" style="margin-top:10px">${Array.from({length:48},(_,i)=>{let a=b[i];return `<button class="slot ${a&&a.id===state.selected?'selected':''} ${a&&a.type==='gear'?upgradeTier(a.plus).cls:''}" data-item="${a?a.id:0}" aria-label="${a?esc(a.name):'Boş yuva'}">${a?`<span class="ico">${icon(a)}</span><span class="qty">${a.stack?a.qty:'+'+a.plus}</span><span class="nm">${esc(a.name)}</span>`:"<span class='muted'>·</span>"}</button>`}).join('')}</div>${x&&!equippedIds().includes(x.id)?detailHTML(x):x?`<div class="item-detail">Bu eşya karakter üzerinde takılı. <button data-unequip-selected>Çıkart</button></div>`:`<div class="item-detail muted">Eşya ayrıntıları ve kuşanma seçenekleri için envanterden bir eşya seç.</div>`}</div>`;
+ v.querySelectorAll('[data-equip-slot]').forEach(el=>el.onclick=()=>{let k=el.dataset.equipSlot,id=state.equipment[k];if(id){state.selected=id;render()}else{msg(`${slotNames[k]} yuvası için envanterden uygun eşya seç.`);}});
+ v.querySelectorAll('[data-item]').forEach(el=>el.onclick=()=>{state.selected=Number(el.dataset.item);render()});
+ v.querySelectorAll('[data-unequip-selected]').forEach(el=>el.onclick=()=>{let k=Object.keys(state.equipment).find(k=>state.equipment[k]===state.selected);if(k)unequip(k)});
+ bindDetail(v,x);
 }
 const pools={
- "Crystal Cave":[
-  ["Gem Fragment","material",18,1,{}],["Silver Bar","material",18,1,{}],["Upgrade Scroll","scroll",17,1,{}],["Gem","material",10,1,{}],
+ "Crystal Cave":[...[
+  ["Rage Fragment","material",5,1,{}],["Sloth Fragment","material",5,1,{}],["Passion Fragment","material",4,1,{}],["Gluttony Fragment","material",4,1,{}],["Silver Bar","material",18,1,{}],["Upgrade Scroll","scroll",17,1,{}],["Silver Gem","material",3,1,{}],["Red Gem","material",2,1,{}],["Blue Gem","material",2,1,{}],["Green Gem","material",2,1,{}],["Yellow Gem","material",1,1,{}],
   ["Chitin Armor","gear",9,1,{}],["Chitin Helmet","gear",7,1,{}],["Chitin Gauntlets","gear",7,1,{}],["Chitin Boots","gear",7,1,{}],
   ["Mirage Dagger","gear",8,1,{}],["Shard","gear",7,1,{}],["Blessed Upgrade Scroll","scroll",5,1,{}],["BUS","scroll",2,1,{}],
-  ["Magic Hammer","material",3,1,{}],["Gold Bar","material",1,1,{}],["Mystery Box","box",2,1,{}],
+  ["Magic Hammer","material",3,1,{}],["Gold Bar","material",1,1,{}],
   ["High Class Weapon","gear",3,1,{}],["High Class Armor","gear",3,1,{}],["Chitin Pants","gear",3,1,{}],["Chitin Gloves","gear",3,1,{}],["Gold Coin","material",3,1,{}],["Silver Bar","material",4,1,{}],["Upgrade Scroll","scroll",4,1,{}]
- ],
- "Forgotten Mine":[
-  ["Gem Fragment","material",12,2,{}],["Silver Bar","material",14,2,{}],["Upgrade Scroll","scroll",14,1,{}],["Gem","material",12,1,{}],
+ ],...[
+  ["Rage Fragment","material",3,2,{}],["Sloth Fragment","material",3,2,{}],["Passion Fragment","material",3,2,{}],["Gluttony Fragment","material",3,2,{}],["Silver Bar","material",14,2,{}],["Upgrade Scroll","scroll",14,1,{}],["Silver Gem","material",3,1,{}],["Red Gem","material",3,1,{}],["Blue Gem","material",2,1,{}],["Green Gem","material",2,1,{}],["Yellow Gem","material",2,1,{}],
   ["Chitin Shell Armor","gear",9,1,{}],["Chitin Shell Helmet","gear",7,1,{}],["Chitin Shell Gauntlets","gear",7,1,{}],["Chitin Shell Boots","gear",7,1,{}],
   ["Shard","gear",9,1,{}],["Raptor","gear",8,1,{}],["Deep Scar","gear",7,1,{}],["Blessed Upgrade Scroll","scroll",8,1,{}],
-  ["BUS","scroll",4,1,{}],["Magic Hammer","material",4,1,{}],["Gold Bar","material",2,1,{}],["Mystery Box","box",3,1,{}],
+  ["BUS","scroll",4,1,{}],["Magic Hammer","material",4,1,{}],["Gold Bar","material",2,1,{}],
   ["High Class Weapon","gear",4,1,{}],["High Class Armor","gear",4,1,{}],["Chitin Shell Pants","gear",3,1,{}],["Chitin Shell Gloves","gear",3,1,{}],["Chitin Shell Boots","gear",3,1,{}],["Totamic Spear","gear",3,1,{}],["Glave","gear",3,1,{}],["Iron Impact","gear",3,1,{}],["Gold Coin","material",4,1,{}],["Gold Bar","material",3,1,{}],["Upgrade Scroll","scroll",4,1,{}]
- ],
- "Abyss Mine":[
-  ["Gem Fragment","material",8,2,{}],["Silver Bar","material",10,2,{}],["Upgrade Scroll","scroll",10,1,{}],["Gem","material",13,1,{}],
+ ],...[
+  ["Rage Fragment","material",2,2,{}],["Sloth Fragment","material",2,2,{}],["Passion Fragment","material",2,2,{}],["Gluttony Fragment","material",2,2,{}],["Silver Bar","material",10,2,{}],["Upgrade Scroll","scroll",10,1,{}],["Silver Gem","material",3,1,{}],["Red Gem","material",3,1,{}],["Blue Gem","material",3,1,{}],["Green Gem","material",2,1,{}],["Yellow Gem","material",2,1,{}],
   ["Krowaz Armor","gear",9,1,{}],["Krowaz Helmet","gear",7,1,{}],["Krowaz Gauntlets","gear",7,1,{}],["Krowaz Boots","gear",7,1,{}],
   ["Mythril Armor","gear",7,1,{}],["Mythril Helmet","gear",6,1,{}],["Mythril Gauntlets","gear",6,1,{}],["Mythril Boots","gear",6,1,{}],
   ["Raptor","gear",9,1,{}],["Dark Vane","gear",8,1,{}],["Iron Impact","gear",8,1,{}],["Blessed Upgrade Scroll","scroll",8,1,{}],
-  ["BUS","scroll",6,1,{}],["Magic Hammer","material",5,1,{}],["Gold Bar","material",3,1,{}],["Mystery Box","box",4,1,{}],
+  ["BUS","scroll",6,1,{}],["Magic Hammer","material",5,1,{}],["Gold Bar","material",3,1,{}],
   ["High Class Weapon","gear",5,1,{}],["High Class Armor","gear",5,1,{}],["Mythril Pants","gear",4,1,{}],["Mythril Gloves","gear",4,1,{}],["Mythril Boots","gear",4,1,{}],["Dark Vane","gear",4,1,{}],["Deep Scar","gear",4,1,{}],["Totamic Spear","gear",4,1,{}],["Glave","gear",4,1,{}],["Gold Coin","material",5,1,{}],["Gold Bar","material",4,1,{}],["Silver Bar","material",4,1,{}],["Upgrade Scroll","scroll",5,1,{}]
- ]
+ ]]
 };
 function renderMine(v){
  const afkLimit=afkHours(),running=!!state.afk;
- v.innerHTML=hero("Madencilik","Madenini seç, madenciliği başlat; oyun kapalıyken de ganimet biriktir.")+
- `<div class="panel"><label class="small muted" for="region">Maden bölgesi</label><select id="region" ${running?"disabled":""}><option ${state.region==="Crystal Cave"?"selected":""} value="Crystal Cave">Crystal Cave · Seviye 1</option><option ${state.region==="Forgotten Mine"?"selected":""} value="Forgotten Mine">Forgotten Mine · Seviye 5</option><option ${state.region==="Abyss Mine"?"selected":""} value="Abyss Mine">Abyss Mine · Seviye 10</option></select><p class="muted small">Ganimet şansın şu anda %${currentDropChance()}’tır. Arka arkaya 8 başarısız kazıdan sonra sonraki kazı garantili ganimet verir.</p><div class="row"><b>⛏️ Maden durumu</b><span class="tier-tag">${afkLimit} saat kapasite</span></div><p class="small muted">${running?`Madencilik otomatik sürüyor: ${new Date(state.afk.startedAt).toLocaleString("tr-TR")}. Bulunan tüm ganimetler doğrudan envanterine eklenir.`:`${afkLimit} saate kadar otomatik madencilik yapabilirsin. Oyunu kapatsan da süre işlemeye devam eder.`}</p><button class="primary" id="afkBtn" style="width:100%;padding:14px">${running?"⛏️ Madencilik Sürüyor":"▶ Maden Başlat"}</button><div class="notice">Son bulunan: ${esc(state.lastDrop||"Henüz yok")}</div><details class="loot-guide"><summary>Bu madendeki ganimet oranlarını göster</summary><p class="small muted">Kazma ile temel ganimet ihtimali %40, kazmasız %35’tir. Premium bonusu Bronze +%5, Silver +%10, Gold +%15’tir. 8 başarısız kazıdan sonraki deneme garantilidir.</p><div class="loot-list">${pools[state.region].map(d=>{let total=pools[state.region].reduce((n,z)=>n+z[2],0),chance=currentDropChance()*d[2]/total;return `<div class="loot-entry"><span>${esc(d[0])}</span><b>${chance<0.1?chance.toFixed(2):chance.toFixed(1)}%</b></div>`}).join("")}</div></details></div>`;
- $("region").onchange=e=>{state.region=e.target.value;save()};
+ v.innerHTML=hero("Madencilik","Tek maden alanında kazı yap, oyun kapalıyken de ganimet biriktir.")+
+ `<div class="panel"><div class="row"><div><b>⛏️ Knight War Madeni</b><div class="small muted">Tüm seviyeler için tek ve ortak maden alanı</div></div><span class="tier-tag">${afkLimit} saat kapasite</span></div><p class="muted small">Ganimet şansın şu anda %${currentDropChance()}’tır. Arka arkaya 8 başarısız kazıdan sonra sonraki kazı garantili ganimet verir.</p><p class="small muted">${running?`Madencilik otomatik sürüyor: ${new Date(state.afk.startedAt).toLocaleString("tr-TR")}. Bulunan tüm ganimetler doğrudan envanterine eklenir.`:`${afkLimit} saate kadar otomatik madencilik yapabilirsin. Oyunu kapatsan da süre işlemeye devam eder.`}</p><button class="primary" id="afkBtn" style="width:100%;padding:14px">${running?"⛏️ Madencilik Sürüyor":"▶ Maden Başlat"}</button><div class="notice">Son bulunan: ${esc(state.lastDrop||"Henüz yok")}</div><details class="loot-guide"><summary>Maden ganimetlerini göster</summary><p class="small muted">Kazma ile temel ganimet ihtimali %40, kazmasız %35’tir. Premium bonusu Bronze +%5, Silver +%10, Gold +%15’tir. 8 başarısız kazıdan sonraki deneme garantilidir.</p><div class="loot-list">${(()=>{const pool=pools["Crystal Cave"],groups=[{name:"Chitin Set",test:n=>/^Chitin (?!Shell)/i.test(n)},{name:"Chitin Shell Set",test:n=>/^Chitin Shell/i.test(n)},{name:"Krowaz Set",test:n=>/^Krowaz/i.test(n)},{name:"Mythril Set",test:n=>/^Mythril/i.test(n)},{name:"Silahlar",test:n=>["Mirage Dagger","Shard","Raptor","Deep Scar","Dark Vane","Iron Impact","Totamic Spear","Glave"].includes(n)},{name:"High Class Ekipman",test:n=>n.startsWith("High Class")},{name:"Upgrade Parşömenleri",test:n=>/Scroll|^BUS$/.test(n)},{name:"Gemler",test:n=>/^(Silver|Red|Blue|Green|Yellow) Gem$/.test(n)},{name:"Fragmentler",test:n=>/^(Rage|Sloth|Passion|Gluttony) Fragment$/.test(n)},{name:"Maden Malzemeleri",test:n=>["Silver Bar","Magic Hammer","Gold Bar","Gold Coin"].includes(n)}];const total=pool.reduce((a,d)=>a+d[2],0);return groups.map(g=>{const weight=pool.filter(d=>g.test(d[0])).reduce((a,d)=>a+d[2],0);if(!weight)return "";const chance=currentDropChance()*weight/total;return `<div class="loot-entry"><span>${g.name}</span><b>${chance<0.1?chance.toFixed(2):chance.toFixed(1)}%</b></div>`}).join("")})()}</div></details></div>`;
  $("afkBtn").onclick=running?null:startAfk;if(running){$("afkBtn").disabled=true;$("afkBtn").classList.add("subtle");}
 }
 function addLoot(name,type,qty=1,stats={}){
@@ -224,13 +236,13 @@ function addLoot(name,type,qty=1,stats={}){
  if(left>0)return false;state.items=arr;state.nextId=next;return true;
 }
 function mine(){
- let req={"Crystal Cave":1,"Forgotten Mine":5,"Abyss Mine":10}[state.region];
+ let req=1;
  if(state.level<req){msg(`${state.region} için ${req}. seviye gerekli.`,"bad");return}
  state.mines++;state.xp+=5;while(state.xp>=state.level*100){state.xp-=state.level*100;state.level++;}
  const dropChance=currentDropChance()/100;
  const pityReady=state.dryStreak>=8;
  const gotDrop=pityReady||Math.random()<dropChance;
- if(gotDrop){let pool=pools[state.region],r=Math.random()*pool.reduce((n,d)=>n+d[2],0),drop=pool.find(d=>{r-=d[2];return r<0;});
+ if(gotDrop){let pool=pools["Crystal Cave"],r=Math.random()*pool.reduce((n,d)=>n+d[2],0),drop=pool.find(d=>{r-=d[2];return r<0;});
   if(addLoot(drop[0],drop[1],drop[3],drop[4])){state.dryStreak=0;state.lastDrop=`${drop[0]} x${drop[3]}`;msg(`${pityReady?"Şansın döndü! ":premiumActive()?"Premium şansı! ":""}Madenden ${drop[0]} buldun!`,"good");}
   else{state.lastDrop="Envanter dolu — ödül alınamadı";msg("Envanter dolu. Önce yer açmalısın.","bad");}}
  else{state.dryStreak++;state.lastDrop="Eşya çıkmadı";msg(`Kazı tamamlandı. 5 XP kazandın. Şans birikimi: ${state.dryStreak}/8`);}render();
@@ -282,7 +294,7 @@ function equipSelected(){
 function unequip(slot){let id=state.equipment[slot];if(!id)return;state.equipment[slot]=0;state.selected=id;msg(`${slotNames[slot]} çıkartıldı.`);render()}
 function sellSelected(){
  let x=selectedItem();if(!x)return;if(equippedIds().includes(x.id)){msg("Takılı eşyayı önce çıkartmalısın.","bad");return;}
- let prices={"Gold Coin":15,"Gem Fragment":2,"Gem":8,"Silver Bar":8,"Upgrade Scroll":6,"Blessed Upgrade Scroll":20,"BUS":45,"Magic Hammer":8,"Gold Bar":50,"Mystery Box":6,"Mining Pickaxe":20};
+ let prices={"Gold Coin":15,"Rage Fragment":2,"Sloth Fragment":2,"Passion Fragment":2,"Gluttony Fragment":2,"Silver Gem":8,"Red Gem":8,"Blue Gem":8,"Green Gem":8,"Yellow Gem":8,"Silver Bar":8,"Upgrade Scroll":6,"Blessed Upgrade Scroll":20,"BUS":45,"Magic Hammer":8,"Gold Bar":50,"Mining Pickaxe":20};
  let unit=x.type==="gear"?4+x.plus*3:(prices[x.name]||3),qty=1;
  if(x.stack){let entered=prompt(`Kaç adet ${x.name} satılsın? (1-${x.qty})`,String(x.qty));if(entered===null)return;qty=Math.floor(Number(entered));if(!Number.isFinite(qty)||qty<1||qty>x.qty){msg("Geçerli bir satış miktarı gir.","bad");return;}}
  let total=unit*qty;state.silver+=total;
@@ -330,10 +342,10 @@ function openBox(){
  else{state.items=before;state.nextId=oldNext;msg("Envanterde ödüle yer yok. Kutu tüketilmedi.","bad");}
  render();
 }
-const shop=[["Upgrade Scroll",12,"scroll"],["Blessed Upgrade Scroll",45,"scroll"],["BUS",100,"scroll"],["Magic Hammer",30,"material"],["Mining Pickaxe",50,"tool"],["Mystery Box",12,"box"]];
+const shop=[["Upgrade Scroll",12,"scroll"],["Blessed Upgrade Scroll",45,"scroll"],["BUS",100,"scroll"],["Magic Hammer",30,"material"],["Mining Pickaxe",50,"tool"]];
 function renderShop(v){
  v.innerHTML=hero("NPC Tüccar","Madencilikte bulduğun ganimetleri sat veya geliştirme malzemeleri satın al.")+
- `<div class="panel"><h3>Satın al</h3><p class="small muted">Tüccarın alış ve satış fiyatları farklıdır. Madenden bulduğun eşyaları envanterden seçerek satabilirsin.</p>${shop.map(([n,p,t])=>`<div class="shoprow"><div><b>${n}</b><div class="small muted">Alış: ${p} Gümüş · Satış: ${{"Upgrade Scroll":6,"Blessed Upgrade Scroll":20,"BUS":45,"Magic Hammer":8,"Mining Pickaxe":20,"Mystery Box":6}[n]} Gümüş</div>${n==="Mining Pickaxe"?`<div class="small good">Ganimet şansını %40’a çıkarır.</div>`:""}</div><button data-buy="${n}">Satın al</button></div>`).join("")}</div>`+
+ `<div class="panel"><h3>Satın al</h3><p class="small muted">Tüccarın alış ve satış fiyatları farklıdır. Madenden bulduğun eşyaları envanterden seçerek satabilirsin.</p>${shop.map(([n,p,t])=>`<div class="shoprow"><div><b>${n}</b><div class="small muted">Alış: ${p} Gümüş · Satış: ${{"Upgrade Scroll":6,"Blessed Upgrade Scroll":20,"BUS":45,"Magic Hammer":8,"Mining Pickaxe":20}[n]} Gümüş</div>${n==="Mining Pickaxe"?`<div class="small good">Ganimet şansını %40’a çıkarır.</div>`:""}</div><button data-buy="${n}">Satın al</button></div>`).join("")}</div>`+
  `<div class="panel" style="margin-top:12px"><h3>Külçe bozdurma</h3><p class="small muted">Silver Bar: 8 gümüş · Gold Bar: 1 altın. Külçeleri bozdurmak, envanterde yer açar.</p><button id="convertBtn">Külçeleri bozdur</button></div>`;
  v.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>buy(b.dataset.buy));$("convertBtn").onclick=convertBars;
 }
@@ -391,10 +403,10 @@ function purchasePremium(id){
  currentTab="premium";state.tab="premium";render();
 }
 function startAfk(){
- const req={"Crystal Cave":1,"Forgotten Mine":5,"Abyss Mine":10}[state.region];
+ const req=1;
  if(state.level<req){msg(`${state.region} için ${req}. seviye gerekli.`,"bad");return}
  if(state.afk){msg("Madencilik zaten devam ediyor.");return}
- state.afk={startedAt:Date.now(),region:state.region,processedMinutes:0};msg(`${state.region} bölgesinde otomatik madencilik başladı. Ganimetler doğrudan envanterine düşecek.` ,"good");render();
+ state.afk={startedAt:Date.now(),region:"Crystal Cave",processedMinutes:0};msg("Tek maden alanında otomatik madencilik başladı. Ganimetler doğrudan envanterine düşecek.","good");render();
 }
 function processAfk(silent=false){
  if(!state.afk)return;
@@ -419,16 +431,12 @@ function processAfk(silent=false){
 }
 
 function renderInn(v){
- const fragments=state.items.filter(x=>x.name==="Gem Fragment").reduce((n,x)=>n+x.qty,0);
- const gems=state.items.filter(x=>x.name==="Gem").reduce((n,x)=>n+x.qty,0);
  const bankCount=state.bank.reduce((n,x)=>n+(x.stack?1:1),0);
- v.innerHTML=hero("Inn Hostes","Eşyalarını depola, depodan geri al veya Gem Fragment parçalarını kırdırıp nadir ödüller ara.")+
+ v.innerHTML=hero("Inn Hostes","Eşyalarını kişisel depoya aktar veya depodan geri al.")+
  `<div class="panel"><div class="row"><h3>🏦 Kişisel depo</h3><span class="tier-tag">${bankCount}/48 yuva</span></div><p class="small muted">Depo, çantandan bağımsız 48 yuva sunar. Stack eşyalar birlikte saklanır.</p><div class="two"><div><b>Envanter</b><div class="small muted">${bag().length}/48 yuva</div>${bag().map(x=>`<div class="anvil-choice"><span>${icon(x)} <b>${esc(x.name)}${x.stack?` ×${x.qty}`:` +${x.plus}`}</b></span><button data-deposit="${x.id}">Depola</button></div>`).join("")||'<p class="small muted">Depolanacak eşya yok.</p>'}</div><div><b>Depo</b><div class="small muted">${state.bank.length}/48 yuva</div>${state.bank.map(x=>`<div class="anvil-choice"><span>${icon(x)} <b>${esc(x.name)}${x.stack?` ×${x.qty}`:` +${x.plus}`}</b></span><button data-withdraw="${x.id}">Çek</button></div>`).join("")||'<p class="small muted">Depo boş.</p>'}</div></div></div>`+
- `<div class="panel" style="margin-top:12px"><h3>💎 Gem Fragment kırdırma</h3><p class="small muted">Gem Fragment parçalarını Inn Hostes'e vererek rastgele ödül kazan. Nadir Unique silah ve takılar çok düşük ihtimalle çıkar.</p><div class="row"><b>Gem Fragment</b><strong>${fragments} adet</strong></div><div class="notice small">Fragment: %2 Unique · Gem: %5 Unique. Diğer ödüller arasında yüksek sınıf ekipman ve Upgrade Scroll bulunur.</div><div class="two"><button class="primary" id="crackGem" ${fragments<1?"disabled":""}>💎 Fragment Kırdır (${fragments})</button><button class="primary" id="crackPureGem" ${gems<1?"disabled":""}>💠 Gem Kırdır (${gems})</button></div><p class="small muted">Unique ödül havuzu: Exceptional Raptor, Exceptional Shard, Hell Breaker, Chaotic Generator, Shio Tears, Elemental Pendant, Warrior Earring, Ring of Courage, Iron Necklace.</p></div>`;
+ ``;
  v.querySelectorAll("[data-deposit]").forEach(b=>b.onclick=()=>depositItem(Number(b.dataset.deposit)));
  v.querySelectorAll("[data-withdraw]").forEach(b=>b.onclick=()=>withdrawItem(Number(b.dataset.withdraw)));
- $("crackGem").onclick=()=>crackGemFragment("Gem Fragment");
- $("crackPureGem").onclick=()=>crackGemFragment("Gem");
 }
 function depositItem(id){
  const x=findItem(id);if(!x||equippedIds().includes(id))return;
@@ -446,25 +454,23 @@ function withdrawItem(id){
  else{state.items.push({...clone(x),id:state.nextId++});state.bank=state.bank.filter(a=>a.id!==id);}
  msg(`${x.name} envantere aktarıldı.`,"good");render();
 }
-function crackGemFragment(kind="Gem Fragment"){
- const frag=state.items.find(x=>x.name===kind&&x.qty>0);if(!frag){msg(`${kind} bulunmuyor.`,"bad");return;}
- // Fragment: 2% Unique; Gem: 5% Unique. Other rewards favor scrolls and high-class gear.
+function renderGenerator(v){
+ const entries=state.items.filter(x=>/^(Silver|Red|Blue|Green|Yellow) Gem$/.test(x.name)||/^(Rage|Sloth|Passion|Gluttony) Fragment$/.test(x.name));
+ v.innerHTML=hero("Chaotic Generator","Gem ve Fragment eşyalarını burada kırdırarak rastgele ödüller kazan.")+
+ `<div class="panel"><div class="row"><h3>💎 Gem / Fragment Kırdırma</h3><span class="tier-tag">Chaotic Generator</span></div><p class="small muted">Silver Gem, Red Gem ve diğer Gem çeşitleri ile Rage, Sloth, Passion ve Gluttony Fragment parçalarını burada kırdırabilirsin.</p><div class="loot-list">${entries.map(x=>`<div class="loot-entry"><span>${icon(x)} ${esc(x.name)} · ${x.qty} adet</span><button data-crack="${esc(x.name)}">Kırdır</button></div>`).join("")||'<div class="notice">Henüz Gem veya Fragment bulunmuyor. Madencilik yaparak elde edebilirsin.</div>'}</div><div class="notice small">Gem kırdırmada Unique ödül ihtimali %5, Fragment kırdırmada %2’dir.</div><p class="small muted">Ödül havuzu: Exceptional Raptor, Exceptional Shard, Hell Breaker, Chaotic Generator, Shio Tears, Elemental Pendant ve takılar.</p></div>`;
+ v.querySelectorAll('[data-crack]').forEach(b=>b.onclick=()=>crackGeneratorItem(b.dataset.crack));
+}
+function crackGeneratorItem(kind){
+ const stone=state.items.find(x=>x.name===kind&&x.qty>0);if(!stone){msg(`${kind} bulunmuyor.`,'bad');return;}
  const unique=["Exceptional Raptor","Exceptional Shard","Hell Breaker","Chaotic Generator","Giga Axe","Sword of Madness","Chaos Nebiros","Shio Tears","Elemental Pendant","Warrior Earring","Ring of Courage","Iron Necklace","Judicious Belt"];
  const gear=["Shard","Raptor","Mirage Dagger","Chitin Shell Armor","Krowaz Armor","Mythril Armor","Dark Vane","Iron Impact","Deep Scar","Totamic Spear","Glave","Hell Breaker","Chaotic Generator","Chitin Helmet","Chitin Shell Helmet","Krowaz Helmet","Mythril Helmet"];
- const scrolls=["Upgrade Scroll","Blessed Upgrade Scroll","BUS"];
- const roll=Math.random()*100,uniqueRate=kind==="Gem"?5:2;let reward;
- if(roll<uniqueRate)reward=unique[Math.floor(Math.random()*unique.length)];
- else if(roll<uniqueRate+24)reward=scrolls[Math.floor(Math.random()*scrolls.length)];
- else if(roll<uniqueRate+54)reward=gear[Math.floor(Math.random()*gear.length)];
- else {const mats=["Gem","Silver Bar","Gold Bar","Gold Coin","Magic Hammer"];reward=mats[Math.floor(Math.random()*mats.length)];}
- const isGear=unique.includes(reward)||gear.includes(reward);
- const type=isGear?"gear":reward.includes("Scroll")||reward==="BUS"?"scroll":"material";
+ const scrolls=["Upgrade Scroll","Blessed Upgrade Scroll","BUS"],isGem=/ Gem$/.test(kind),roll=Math.random()*100,uniqueRate=isGem?5:2;let reward;
+ if(roll<uniqueRate)reward=unique[Math.floor(Math.random()*unique.length)];else if(roll<uniqueRate+24)reward=scrolls[Math.floor(Math.random()*scrolls.length)];else if(roll<uniqueRate+54)reward=gear[Math.floor(Math.random()*gear.length)];else{const mats=["Silver Bar","Gold Bar","Gold Coin","Magic Hammer"];reward=mats[Math.floor(Math.random()*mats.length)];}
+ const isGear=unique.includes(reward)||gear.includes(reward),type=isGear?"gear":reward.includes("Scroll")||reward==="BUS"?"scroll":"material";
  if(bag().length>=48&&!state.items.some(a=>a.name===reward&&a.stack&&a.qty<99)){msg("Envanterde ödüle yer yok. Taş tüketilmedi.","bad");return;}
- frag.qty--;if(frag.qty<=0)state.items=state.items.filter(a=>a.id!==frag.id);
- const gs=gearStats(reward);addLoot(reward,type,1,{attack:gs.attack,defense:gs.defense});
- msg(unique.includes(reward)?`🎉 UNIQUE! ${reward} kazandın!`: `${kind} kırıldı: ${reward} kazandın.`,unique.includes(reward)?"good":"");render();
+ stone.qty--;if(stone.qty<=0)state.items=state.items.filter(a=>a.id!==stone.id);const gs=gearStats(reward);addLoot(reward,type,1,{attack:gs.attack,defense:gs.defense});
+ msg(unique.includes(reward)?`🎉 UNIQUE! ${reward} kazandın!`:`${kind} kırıldı: ${reward} kazandın.`,unique.includes(reward)?"good":"");render();
 }
-
 
 function switchTab(t){currentTab=t;state.tab=t;render()}
 $("tabs").addEventListener("click",e=>{let b=e.target.closest("[data-tab]");if(b)switchTab(b.dataset.tab)});
