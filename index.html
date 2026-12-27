@@ -15,7 +15,27 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 .xpbar{height:8px;background:#393027;border-radius:99px;overflow:hidden;margin-top:8px}.xpbar span{display:block;height:100%;background:linear-gradient(90deg,#92703e,#e1bd77);width:0}
 .tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 12px}.tabs button{white-space:nowrap}.tabs button.active{background:#806035;border-color:var(--gold);color:white}
 main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.8fr);gap:14px}.view{min-width:0}.side{display:flex;flex-direction:column;gap:12px}.hero{min-height:190px;border-radius:13px;border:1px solid #5a4327;background:linear-gradient(90deg,rgba(13,10,8,.88),rgba(13,10,8,.2)),radial-gradient(circle at 75% 40%,#55718a 0,#29313a 18%,#292017 43%,#100d0b 78%);display:flex;flex-direction:column;justify-content:end;padding:20px;margin-bottom:13px;position:relative;overflow:hidden}.hero:after{content:"✧  ◆  ✧";position:absolute;right:8%;top:25%;font-size:48px;color:#9bc4d5;opacity:.4;text-shadow:0 0 24px #7bc6ef}.hero h2{margin:0;color:var(--gold2);font-size:25px;position:relative;z-index:1}.hero p{margin:5px 0 0;color:#d2c3ad;max-width:470px;position:relative;z-index:1}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.small{font-size:12px}.miner-scene{margin:12px 0 14px;border:1px solid #51402c;border-radius:12px;background:radial-gradient(ellipse at 70% 45%,#31404a 0,#1b211f 35%,#17130f 78%);overflow:hidden;padding:8px}.miner-scene svg{display:block;width:100%;height:auto;max-height:190px}.miner-scene.mining-active .miner-body{animation:minerBob .75s ease-in-out infinite}.miner-scene.mining-active .miner-pick{animation:pickStrike .75s ease-in-out infinite;transform-box:view-box;transform-origin:245px 105px}.miner-scene.mining-active .miner-spark{animation:mineSpark .75s ease-out infinite;opacity:0}@keyframes minerBob{0%,100%{transform:translateY(0)}45%{transform:translateY(3px)}60%{transform:translateY(1px)}}@keyframes pickStrike{0%,100%{transform:rotate(0deg)}38%{transform:rotate(-8deg)}58%{transform:rotate(38deg)}72%{transform:rotate(8deg)}}@keyframes mineSpark{0%,48%,100%{opacity:0;transform:scale(.5)}58%{opacity:1;transform:scale(1.35)}72%{opacity:0;transform:scale(.8)} }.miner-caption{font-size:11px;color:#b9aa94;text-align:center;margin-top:2px}.notice{border:1px solid var(--line);background:#211b15;border-radius:10px;padding:11px;margin-top:12px;min-height:44px}.good{color:var(--green)}.bad{color:var(--red)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.small{font-size:12px}.miner-scene{margin:12px 0 14px;border:1px solid #51402c;border-radius:12px;background:radial-gradient(ellipse at 70% 45%,#31404a 0,#1b211f 35%,#17130f 78%);overflow:hidden;padding:8px}.miner-scene svg{display:block;width:100%;height:auto;max-height:190px}.miner-scene.mining-active .miner-body{animation:minerBob .75s ease-in-out infinite}.miner-scene.mining-active .miner-pick{animation:pickStrike .75s ease-in-out infinite;transform-box:view-box;transform-origin:245px 105px}.miner-scene.mining-active .miner-spark{animation:mineSpark .75s ease-out infinite;opacity:0}@keyframes minerBob{0%,100%{transform:translateY(0)}45%{transform:translateY(3px)}60%{transform:translateY(1px)}}@keyframes pickStrike{0%,100%{transform:rotate(0deg)}38%{transform:rotate(-8deg)}58%{transform:rotate(38deg)}72%{transform:rotate(8deg)}}@keyframes mineSpark{0%,48%,100%{opacity:0;transform:scale(.5)}58%{opacity:1;transform:scale(1.35)}72%{opacity:0;transform:scale(.8)} }.miner-caption{font-size:11px;color:#b9aa94;text-align:center;margin-top:2px}
+.miner-scene{position:relative;box-shadow:inset 0 0 28px #0009,0 8px 22px #0005}
+.miner-scene.mining-active{border-color:#8a7049;box-shadow:inset 0 0 32px #000b,0 0 18px #6fb5d033}
+.miner-scene.mining-active .miner-body{transform-origin:210px 165px}
+.miner-scene.mining-active .miner-pick{animation:pickStrike 1.05s cubic-bezier(.4,0,.2,1) infinite;transform-box:view-box;transform-origin:245px 105px}
+.miner-scene.mining-active .miner-spark{animation:mineSpark 1.05s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.miner-scene.mining-active .miner-crystal{animation:crystalPulse 1.05s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.miner-scene.mining-active .miner-body{animation:minerBob 1.05s ease-in-out infinite}
+@keyframes minerBob{0%,100%{transform:translateY(0)}38%{transform:translateY(1px)}55%{transform:translateY(5px)}72%{transform:translateY(1px)}}
+@keyframes pickStrike{0%,12%{transform:rotate(-13deg)}35%{transform:rotate(-25deg)}54%{transform:rotate(39deg)}62%{transform:rotate(27deg)}76%,100%{transform:rotate(-13deg)}}
+@keyframes mineSpark{0%,48%,100%{opacity:0;transform:scale(.35)}54%{opacity:1;transform:scale(1.45)}68%{opacity:0;transform:scale(.8)}}
+@keyframes crystalPulse{0%,45%,100%{filter:brightness(1);opacity:1}54%{filter:brightness(1.9) drop-shadow(0 0 12px #8ee6ff);opacity:1}65%{filter:brightness(1.2);opacity:.9}}
+.mining-dashboard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+.mining-metric{padding:9px 8px;background:#17120f;border:1px solid #493a2a;border-radius:9px;text-align:center;min-width:0}
+.mining-metric small{display:block;color:var(--muted);font-size:10px}.mining-metric b{display:block;color:var(--gold2);font-size:17px;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
+.mining-progress{height:8px;border-radius:99px;background:#3a3026;overflow:hidden;margin:8px 0 4px}.mining-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6e9eae,#d5b16b);border-radius:99px;transition:width .3s}
+.mining-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.mining-actions button{min-height:46px}
+.mining-feed{display:grid;gap:5px;margin-top:8px}.mining-feed-row{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;background:#17120f;border:1px solid #3a3026;border-radius:7px;font-size:11px}.mining-feed-row b{color:var(--gold2);font-weight:600}
+@media(max-width:420px){.mining-dashboard{gap:5px}.mining-metric{padding:7px 4px}.mining-metric b{font-size:15px}.mining-actions{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.miner-scene.mining-active *{animation:none!important;transition:none!important}}
+.notice{border:1px solid var(--line);background:#211b15;border-radius:10px;padding:11px;margin-top:12px;min-height:44px}.good{color:var(--green)}.bad{color:var(--red)}
 select{background:#211b15;color:var(--text);border:1px solid var(--line);padding:10px;border-radius:9px;width:100%}
 .inventory{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}.slot{aspect-ratio:1;border:1px solid #493a2a;background:linear-gradient(145deg,#29231c,#1a1612);border-radius:8px;padding:4px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;min-width:0;color:var(--text)}.slot.selected{outline:2px solid var(--gold);background:#49361f}.slot.refined{border-color:#9b8050;box-shadow:inset 0 0 12px #b78b3b22}.slot.legendary{border-color:#c59a50;box-shadow:0 0 10px #c59a5040,inset 0 0 14px #c59a5022}.slot.mythic{border-color:#bd83d2;box-shadow:0 0 13px #bd83d266,inset 0 0 15px #8b50a033}.tier-tag{display:inline-block;font-size:10px;padding:3px 7px;border:1px solid var(--line);border-radius:99px;color:var(--gold2);margin:2px 4px 2px 0}.tier-tag.legendary{border-color:#b88b42;color:#f4ca75}.tier-tag.mythic{border-color:#a66bbd;color:#e5b4f6}.anvil-stage{position:relative;display:grid;grid-template-columns:1fr 72px 1fr;align-items:center;gap:10px;padding:16px;border:1px solid #70512d;border-radius:15px;background:radial-gradient(ellipse at center,#47301b 0,#21170f 52%,#15100c 100%);box-shadow:inset 0 0 30px #0009,0 0 18px #d39b3a18;margin:12px 0}.anvil-slot{min-height:132px;border:1px dashed #9a794b;border-radius:12px;background:linear-gradient(145deg,#211a13,#120f0c);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;gap:7px}.anvil-slot .ico{transform:scale(1.25);margin:8px}.anvil-slot strong{color:var(--gold2);font-size:13px}.anvil-slot small{color:var(--muted)}.anvil-arrow{font-size:32px;text-align:center;color:#e1b45f;text-shadow:0 0 16px #e5a33d}.anvil-core{grid-column:1/-1;text-align:center;color:#f1c879;font-size:12px;letter-spacing:2px;text-shadow:0 0 12px #e99c36}.anvil-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.anvil-choice{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;border:1px solid #453526;background:#1b1611;border-radius:9px;margin:5px 0}.anvil-choice button{padding:6px 9px;font-size:12px}.anvil-choice.active{border-color:var(--gold);background:#352719}.forge-button{font-size:17px;padding:15px;background:linear-gradient(135deg,#b7833e,#5c351b);border:1px solid #e2b96d;box-shadow:0 0 18px #d78d3333}.forge-log{display:grid;gap:6px;margin-top:10px}.forge-entry{display:flex;justify-content:space-between;gap:8px;padding:7px 9px;border:1px solid #3a3026;border-radius:8px;background:#1a1511;font-size:12px}.forge-entry.good{border-color:#42634c}.forge-entry.bad{border-color:#784036}.forge-entry span{color:var(--muted)}.risk-note{border:1px solid #80503d;background:#352019;border-radius:9px;padding:9px;color:#e5b09d;font-size:12px;margin:10px 0}.slot.equipped{border-color:#6c9875}.slot .ico{font-size:19px;display:grid;place-items:center;width:34px;height:34px;margin:2px auto 0;border:1px solid #776044;border-radius:9px;background:radial-gradient(circle at 35% 25%,#51412d,#211a13 72%);box-shadow:inset 0 0 12px #0008}.slot .ico svg{width:25px;height:25px;filter:drop-shadow(0 2px 2px #000)}.ico.chitin{border-color:#78936d;background:radial-gradient(circle at 35% 25%,#536344,#211a13 75%)}.ico.shell{border-color:#6b9c9d;background:radial-gradient(circle at 35% 25%,#416c70,#1b1a17 75%)}.ico.krowaz{border-color:#9c6f9d;background:radial-gradient(circle at 35% 25%,#68416d,#1b141d 75%)}.ico.mythril{border-color:#b2a6d7;background:radial-gradient(circle at 35% 25%,#77749e,#1b1825 75%)}.ico.weapon{border-color:#bd8c4f}.ico.scroll{border-color:#8b7048}.ico.gold{border-color:#d9b34f}.ico.gem{border-color:#65a8c6}.ico.silver{border-color:#9ba9b5}.ico.tool{border-color:#8d795e}.ico.box{border-color:#98774b}.item-art{display:inline-grid;place-items:center;vertical-align:middle;width:52px;height:52px;margin-right:9px;border:1px solid #80633b;border-radius:12px;background:radial-gradient(circle at 35% 25%,#5a472e,#211911 72%);font-size:29px;box-shadow:inset 0 0 14px #0009}.equip-line{display:flex;align-items:center;gap:8px}.equip-line .ico{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border:1px solid #6a5538;border-radius:8px;background:#302519;font-size:20px}.equip-line .equip-name{min-width:0;overflow-wrap:anywhere}.item-heading{display:flex;align-items:center;margin-bottom:8px}.item-heading h3{margin:0}.slot .qty{font-size:11px;color:var(--gold2)}.slot .nm{font-size:9px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .item-detail{margin-top:12px;background:#211b15;border:1px solid var(--line);border-radius:12px;padding:13px}.item-detail h3{margin:0 0 5px;color:var(--gold2)}
@@ -59,7 +79,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
 </head>
 <body>
 <div class="wrap">
-<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 3.5</span></header>
+<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 3.8</span></header>
 <section class="stats">
  <div class="stat"><small>Seviye</small><strong id="level">4</strong><div class="xpbar"><span id="xpbar"></span></div><small id="xptext">155 / 400 XP</small></div>
  <div class="stat"><small>Gümüş</small><strong id="silver">3</strong></div>
@@ -80,10 +100,10 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
 <script>
 "use strict";
 const SAVE_KEY="darkmine_save_v1";
-const SAVE_VERSION=16;
+const SAVE_VERSION=17;
 const initialState={
  level:1,xp:0,silver:20,gold:0,mines:0,region:"Crystal Cave",tab:"character",selected:1,nextId:5,
- attempts:0,successes:0,failures:0,dryStreak:0,premiumUntil:0,premiumTier:"",afk:null,lastDrop:"Henüz kazı yapılmadı",upgradeLog:[],bestPlus:0,bestItem:"Henüz yok",bank:[],
+ attempts:0,successes:0,failures:0,dryStreak:0,miningHistory:[],premiumUntil:0,premiumTier:"",afk:null,lastDrop:"Henüz kazı yapılmadı",upgradeLog:[],bestPlus:0,bestItem:"Henüz yok",bank:[],
  equipment:{weaponR:1,weaponL:0,helmet:0,pauldron:2,pads:0,gauntlets:0,boots:0,earringR:0,earringL:0,necklace:0,belt:0,ringR:0,ringL:0},
  items:[
  {id:1,name:"Mirage Dagger",type:"gear",qty:1,stack:false,plus:0,attack:18,defense:0},
@@ -140,6 +160,7 @@ function normalize(s){
  s.level=Math.max(1,Math.floor(Number(s.level)||1));s.xp=Math.max(0,Math.floor(Number(s.xp)||0));
  while(s.xp>=s.level*100){s.xp-=s.level*100;s.level++;}
  for(let key of ["silver","gold","mines","attempts","successes","failures","dryStreak"])s[key]=Math.max(0,Math.floor(Number(s[key])||0));
+ s.miningHistory=Array.isArray(s.miningHistory)?s.miningHistory.slice(-8).filter(z=>z&&typeof z.name==="string").map(z=>({name:z.name,at:Number(z.at)||Date.now(),qty:Math.max(1,Number(z.qty)||1)})):[];
  s.region="Crystal Cave";
  if(!["character","mine","inventory","anvil","shop","inn","premium"].includes(s.tab))s.tab="character";
  if(!s.items.some(x=>x.id===Number(s.selected)))s.selected=0;else s.selected=Number(s.selected);
@@ -249,8 +270,7 @@ function renderMine(v){
 </defs>
 <path d="M0 0H520V190H0Z" fill="url(#cave)"/>
 <path d="M0 145L65 115 105 142 155 105 205 145 260 118 310 150 365 112 420 143 470 110 520 140V190H0Z" fill="#17130f"/>
-<path d="M390 145l-22-48 22-38 20 39-5 47z M430 148l-12-28 15-22 13 24-4 26z" fill="url(#crystal)" stroke="#a6dff1" stroke-width="2"/>
-<path d="M373 144l-9-25 10-17 11 20-2 22z" fill="#477d9d" stroke="#9dd8ed"/>
+<g class="miner-crystal"><path d="M390 145l-22-48 22-38 20 39-5 47z M430 148l-12-28 15-22 13 24-4 26z" fill="url(#crystal)" stroke="#a6dff1" stroke-width="2"/><path d="M373 144l-9-25 10-17 11 20-2 22z" fill="#477d9d" stroke="#9dd8ed"/></g>
 <!-- armored miner -->
 <ellipse cx="210" cy="165" rx="70" ry="10" fill="#080706" opacity=".55"/>
 <g class="miner-body">
@@ -269,8 +289,15 @@ function renderMine(v){
 </g>
 <path d="M350 83l8-13m-1 27l15-3m-32-24l-5-14" stroke="#a7dff2" stroke-width="3" stroke-linecap="round"/>
 <g class="miner-spark"><path d="M361 78l8-9m-7 18l12 2m-24-30l-5-11" stroke="#fff1a8" stroke-width="3" stroke-linecap="round"/><circle cx="361" cy="78" r="3" fill="#fff"/></g><circle cx="344" cy="59" r="2.5" fill="#d9f6ff"/>
-</svg><div class="miner-caption">Knight War Madeni · ${running?"Kazma kristale vuruyor!":"Kazıya hazır"}</div></div><p class="muted small">Kaba Maden Taşı bulma şansın her kazıda %60. Diğer ganimetler için temel şansın %${currentDropChance()}’tır. Arka arkaya 8 kazıda değerli ganimet çıkmazsa sonraki kazı garantilidir.</p><p class="small muted">${running?`Madencilik otomatik sürüyor: ${new Date(state.afk.startedAt).toLocaleString("tr-TR")}. Bulunan tüm ganimetler doğrudan envanterine eklenir.`:`${afkLimit} saate kadar otomatik madencilik yapabilirsin. Oyunu kapatsan da süre işlemeye devam eder.`}</p><button class="primary" id="afkBtn" style="width:100%;padding:14px">${running?"⛏️ Madencilik Sürüyor":"▶ Maden Başlat"}</button><div class="notice">Son bulunan: ${esc(state.lastDrop||"Henüz yok")}</div><details class="loot-guide"><summary>Maden ganimetlerini göster</summary><p class="small muted">Kaba Maden Taşı her kazıda %60 ihtimalle bulunur ve 10 Gümüşe satılır. Diğer ganimetlerin temel ihtimali kazma ile %40, kazmasız %35’tir. Premium bonusu Bronze +%5, Silver +%10, Gold +%15’tir. 8 kazıda değerli ganimet çıkmazsa sonraki kazı garantilidir.</p><div class="loot-list">${(()=>{const pool=pools["Crystal Cave"],groups=[{name:"Chitin Set",test:n=>/^Chitin (?!Shell)/i.test(n)},{name:"Chitin Shell Set",test:n=>/^Chitin Shell/i.test(n)},{name:"Krowaz Set",test:n=>/^Krowaz/i.test(n)},{name:"Mythril Set",test:n=>/^Mythril/i.test(n)},{name:"Silahlar",test:n=>["Mirage Dagger","Shard","Raptor","Deep Scar","Dark Vane","Iron Impact","Totamic Spear","Glave"].includes(n)},{name:"High Class Ekipman",test:n=>n.startsWith("High Class")},{name:"Upgrade Parşömenleri",test:n=>/Scroll|^BUS$/.test(n)},{name:"Gemler",test:n=>/^(Silver|Red|Blue|Green|Yellow) Gem$/.test(n)},{name:"Fragmentler",test:n=>/^(Rage|Sloth|Passion|Gluttony) Fragment$/.test(n)},{name:"Maden Malzemeleri",test:n=>["Silver Bar","Magic Hammer","Gold Bar","Gold Coin"].includes(n)}];const total=pool.reduce((a,d)=>a+d[2],0);return `<div class="loot-entry"><span>Kaba Maden Taşı</span><b>60.0%</b></div>`+groups.map(g=>{const weight=pool.filter(d=>g.test(d[0])).reduce((a,d)=>a+d[2],0);if(!weight)return "";const chance=currentDropChance()*0.4*weight/total;return `<div class="loot-entry"><span>${g.name}</span><b>${chance<0.1?chance.toFixed(2):chance.toFixed(1)}%</b></div>`}).join("")})()}</div></details></div>`;
- $("afkBtn").onclick=running?null:startAfk;if(running){$("afkBtn").disabled=true;$("afkBtn").classList.add("subtle");}
+</svg><div class="miner-caption">Knight War Madeni · ${running?"Kazma kristale vuruyor!":"Kazıya hazır"}</div></div><div class="mining-dashboard"><div class="mining-metric"><small>Toplam kazı</small><b>${state.mines.toLocaleString("tr-TR")}</b></div><div class="mining-metric"><small>Son ganimet</small><b style="font-size:12px">${esc(state.lastDrop||"Henüz yok")}</b></div><div class="mining-metric"><small>Ganimetsiz seri</small><b>${state.dryStreak}/8</b></div></div>
+ ${running?`<div class="small muted row"><span>Otomatik madencilik ilerlemesi</span><b id="mineCountdown">Hesaplanıyor…</b></div><div class="mining-progress"><i id="mineProgress"></i></div><p class="small muted">Başlangıç: ${new Date(state.afk.startedAt).toLocaleString("tr-TR")} · Ganimetler doğrudan envanterine aktarılır.</p>`:`<p class="small muted">${afkLimit} saate kadar otomatik madencilik yapabilirsin. Oyunu kapatsan da süre işlemeye devam eder. İstersen tek tek kazı da yapabilirsin.</p>`}
+ <div class="mining-actions"><button class="primary" id="manualMineBtn" ${running?"disabled":""}>⛏️ Tek Kazı Yap</button><button class="${running?"danger":"primary"}" id="afkBtn" ${running?"":""}>${running?"■ Madenciliği Durdur":"▶ Otomatik Madencilik"}</button></div>
+ <div class="notice">${running?"Madenci çalışıyor. Her dakika yeni bir kazı yapılıyor.":"Madencilik hazır. Bir kazı yap veya otomatik madenciliği başlat."}</div>
+ <div class="small muted" style="margin-top:10px">Son bulunanlar</div><div class="mining-feed">${(state.miningHistory||[]).slice().reverse().map(z=>`<div class="mining-feed-row"><span>${esc(z.name)} ×${z.qty}</span><b>${new Date(z.at).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})}</b></div>`).join("")||'<div class="small muted">Henüz ganimet kaydı yok.</div>'}</div>
+ <details class="loot-guide"><summary>Maden ganimetlerini göster</summary><p class="small muted">Kaba Maden Taşı her kazıda %60 ihtimalle bulunur ve 10 Gümüşe satılır. Kalan %40 bölümde değerli ganimet kontrol edilir; bu kontrolün oranı kazma ve Premium bonusuna bağlıdır. 8 kazı boyunca değerli ganimet çıkmazsa sonraki kazı değerli ganimet garantilidir.</p><div class="loot-list">${(()=>{const pool=pools["Crystal Cave"],groups=[{name:"Chitin Set",test:n=>/^Chitin (?!Shell)/i.test(n)},{name:"Chitin Shell Set",test:n=>/^Chitin Shell/i.test(n)},{name:"Krowaz Set",test:n=>/^Krowaz/i.test(n)},{name:"Mythril Set",test:n=>/^Mythril/i.test(n)},{name:"Silahlar",test:n=>["Mirage Dagger","Shard","Raptor","Deep Scar","Dark Vane","Iron Impact","Totamic Spear","Glave"].includes(n)},{name:"High Class Ekipman",test:n=>n.startsWith("High Class")},{name:"Upgrade Parşömenleri",test:n=>/Scroll|^BUS$/.test(n)},{name:"Gemler",test:n=>/^(Silver|Red|Blue|Green|Yellow) Gem$/.test(n)},{name:"Fragmentler",test:n=>/^(Rage|Sloth|Passion|Gluttony) Fragment$/.test(n)},{name:"Maden Malzemeleri",test:n=>["Silver Bar","Magic Hammer","Gold Bar","Gold Coin"].includes(n)}];const total=pool.reduce((a,d)=>a+d[2],0);return `<div class="loot-entry"><span>Kaba Maden Taşı</span><b>60.0%</b></div>`+groups.map(g=>{const weight=pool.filter(d=>g.test(d[0])).reduce((a,d)=>a+d[2],0);if(!weight)return "";const chance=currentDropChance()*0.4*weight/total;return `<div class="loot-entry"><span>${g.name}</span><b>${chance<0.1?chance.toFixed(2):chance.toFixed(1)}%</b></div>`}).join("")})()}</div></details></div>`;
+ $("manualMineBtn").onclick=()=>{if(state.afk){msg("Otomatik madencilik sürerken manuel kazı yapılamaz.","bad");return;}mine();};
+ $("afkBtn").onclick=running?stopAfk:startAfk;
+ if(running)updateMiningProgress();
 }
 function addLoot(name,type,qty=1,stats={}){
  let arr=clone(state.items),left=qty,next=state.nextId,eq=new Set(equippedIds());
@@ -279,6 +306,23 @@ function addLoot(name,type,qty=1,stats={}){
  const bagCount=()=>arr.filter(x=>!eq.has(x.id)).length;
  while(left>0&&bagCount()<48){let n=stackable?Math.min(99,left):1;arr.push({id:next++,name,type,qty:n,stack:stackable,plus:0,attack:stats.attack||gearStats(name).attack||0,defense:stats.defense||gearStats(name).defense||0});left-=n;}
  if(left>0)return false;state.items=arr;state.nextId=next;return true;
+}
+function recordMiningLoot(name,qty=1){
+ state.miningHistory=Array.isArray(state.miningHistory)?state.miningHistory:[];
+ state.miningHistory.push({name,qty,at:Date.now()});
+ if(state.miningHistory.length>8)state.miningHistory=state.miningHistory.slice(-8);
+}
+function stopAfk(){
+ if(!state.afk)return;
+ const done=Number(state.afk.processedMinutes)||0;state.afk=null;save();msg(`Otomatik madencilik durduruldu. Bu oturumda ${done} kazı tamamlandı.`,"good");render();
+}
+function updateMiningProgress(){
+ if(!state.afk)return;
+ const elapsed=Math.max(0,Math.floor((Date.now()-state.afk.startedAt)/60000));
+ const done=Number(state.afk.processedMinutes)||0,limit=afkHours()*60;
+ const remaining=Math.max(0,limit-elapsed),pct=Math.min(100,Math.max(0,(Date.now()-state.afk.startedAt)%60000/600));
+ const bar=$("mineProgress"),label=$("mineCountdown");if(bar)bar.style.width=pct+"%";
+ if(label)label.textContent=remaining?`${Math.floor(remaining/60)} sa ${remaining%60} dk kaldı · ${done} kazı`:"Süre doldu";
 }
 function rollMiningReward(){
  const pityReady=state.dryStreak>=8;
@@ -301,7 +345,7 @@ function mine(){
  state.mines++;state.xp+=5;while(state.xp>=state.level*100){state.xp-=state.level*100;state.level++;}
  const result=rollMiningReward(),drop=result.drop;
  if(drop){
-  if(addLoot(drop[0],drop[1],drop[3],drop[4])){state.lastDrop=`${drop[0]} x${drop[3]}`;msg(`${result.pity?"Şansın döndü! ":""}Madenden ${drop[0]} buldun!`,"good");}
+  if(addLoot(drop[0],drop[1],drop[3],drop[4])){state.lastDrop=`${drop[0]} x${drop[3]}`;recordMiningLoot(drop[0],drop[3]);msg(`${result.pity?"Şansın döndü! ":""}Madenden ${drop[0]} buldun!`,"good");}
   else{state.lastDrop="Envanter dolu — ödül alınamadı";msg("Envanter dolu. Önce yer açmalısın.","bad");}
  }else{state.lastDrop="Eşya çıkmadı";msg(`Kazı tamamlandı. 5 XP kazandın. Değerli ganimet şansı birikimi: ${state.dryStreak}/8`);}
  render();
@@ -476,7 +520,7 @@ function processAfk(silent=false){
  for(let i=0;i<due;i++){
   state.mines++;state.xp+=5;while(state.xp>=state.level*100){state.xp-=state.level*100;state.level++;}
   const result=rollMiningReward(),drop=result.drop;
-  if(drop){if(addLoot(drop[0],drop[1],drop[3],drop[4])){found++;state.lastDrop=drop[0]+" x"+drop[3];}else{full=true;break;}}
+  if(drop){if(addLoot(drop[0],drop[1],drop[3],drop[4])){found++;state.lastDrop=drop[0]+" x"+drop[3];recordMiningLoot(drop[0],drop[3]);}else{full=true;break;}}
   else{missed++;}
   afk.processedMinutes++;
  }
@@ -551,7 +595,7 @@ $("importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let 
 $("resetBtn").onclick=()=>{if(confirm("Mevcut oyun kaydın silinip yeni oyun başlatılsın mı?")){state=clone(initialState);currentTab="character";state.tab="character";localStorage.removeItem(SAVE_KEY);msg("Yeni macera başladı. Başlangıç ekipmanlarını kuşanmayı unutma.","good");render()}};
 render();
 if(state.afk)processAfk(true);
-setInterval(()=>{if(state.afk)processAfk(true);},30000);
+setInterval(()=>{if(state.afk){processAfk(true);updateMiningProgress();}},1000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&state.afk)processAfk(true);});
 </script>
 </body>
