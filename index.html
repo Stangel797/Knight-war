@@ -100,7 +100,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
 </head>
 <body>
 <div class="wrap">
-<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 4.3</span></header>
+<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 4.4</span></header>
 <section class="stats">
  <div class="stat"><small>Seviye</small><strong id="level">4</strong><div class="xpbar"><span id="xpbar"></span></div><small id="xptext">155 / 400 XP</small></div>
  <div class="stat"><small>Gümüş</small><strong id="silver">3</strong></div>
@@ -121,12 +121,12 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
 <script>
 "use strict";
 const SAVE_KEY="darkmine_save_v1";
-const SAVE_VERSION=21;
+const SAVE_VERSION=22;
 const initialState={
  level:1,xp:0,silver:20,gold:0,mines:0,region:"Crystal Cave",tab:"character",selected:1,nextId:5,
  character:{race:"Human",job:"Warrior",gender:"Male",str:60,dex:50,int:50,wis:50,hp:60,mp:50,statPoints:0},
  attempts:0,successes:0,failures:0,dryStreak:0,miningHistory:[],premiumUntil:0,premiumTier:"",afk:null,lastDrop:"Henüz kazı yapılmadı",upgradeLog:[],bestPlus:0,bestItem:"Henüz yok",bank:[],
- equipment:{weaponR:1,weaponL:0,helmet:0,pauldron:2,pads:0,gauntlets:0,boots:0,earringR:0,earringL:0,necklace:0,belt:0,ringR:0,ringL:0},
+ equipment:{weaponR:1,weaponL:0,shield:0,helmet:0,pauldron:2,pads:0,gauntlets:0,boots:0,earringR:0,earringL:0,necklace:0,belt:0,ringR:0,ringL:0},
  items:[
  {id:1,name:"Mirage Dagger",type:"gear",qty:1,stack:false,plus:0,attack:18,defense:0},
  {id:2,name:"Chitin Armor",type:"gear",qty:1,stack:false,plus:0,attack:0,defense:18},
@@ -135,7 +135,7 @@ const initialState={
  ]};
 let state=loadState();let currentTab=state.tab||"character";let bankPage=1;let generatorSelectedName="";let lastGeneratorReward="";
 const rates=[100,100,100,90,75,50,20,5,1,0.1];
-const slotNames={weaponR:"Sağ El / Silah",weaponL:"Sol El / Silah",helmet:"Kask",pauldron:"Göğüslük",pads:"Pantolon",gauntlets:"Eldiven",boots:"Ayakkabı",earringR:"Sağ Küpe",earringL:"Sol Küpe",necklace:"Kolye",belt:"Kemer",ringR:"Sağ Yüzük",ringL:"Sol Yüzük"};
+const slotNames={weaponR:"Sağ El / Silah",weaponL:"Sol El / Silah",shield:"Kalkan",helmet:"Kask",pauldron:"Göğüslük",pads:"Pantolon",gauntlets:"Eldiven",boots:"Ayakkabı",earringR:"Sağ Küpe",earringL:"Sol Küpe",necklace:"Kolye",belt:"Kemer",ringR:"Sağ Yüzük",ringL:"Sol Yüzük"};
 const $=id=>document.getElementById(id);
 function clone(x){return JSON.parse(JSON.stringify(x))}
 function loadState(){
@@ -145,9 +145,10 @@ function loadState(){
 function xpForNextLevel(level){return Math.ceil(Math.max(1,level)*116.36363636363636)}
 function miningXpRate(){return ({bronze:1.25,silver:1.5,gold:2}[premiumTier()]||1)}
 function awardMiningXp(){if(state.level>=100){state.level=100;state.xp=0;return 0;}const gained=miningXpRate();state.xp+=gained;while(state.level<100&&state.xp>=xpForNextLevel(state.level)){state.xp-=xpForNextLevel(state.level);state.level++;state.character.statPoints=(Number(state.character.statPoints)||0)+5;}if(state.level>=100){state.level=100;state.xp=0;}return gained}
-function classForItem(x){if(!x)return "All Classes";let cl=x.class||"";if(cl==="Magician")cl="Mage";if(["Warrior","Rogue","Mage","Priest"].includes(cl))return cl;let n=String(x.name||"").toLowerCase();if(/^(warrior)\s/.test(n))return "Warrior";if(/^rogue\s/.test(n))return "Rogue";if(/^(magician|mage)\s/.test(n))return "Mage";if(/^priest\s/.test(n))return "Priest";if(/^(raptor|hepa's exceptional raptor|iron impact|hell breaker|totamic spear|hepa's exceptional totemic spear|glave|buju|hepa's exceptional iron impact|hepa's iron impact|exceptional iron impact|hepa's exceptional blade axe|hepa's blade axe|blade axe|hepa's glave|hepa's exceptional mirage|hepa's mirage|exceptional mirage|mirage|hepa's totemic club|totemic club|durandal|hepa's bone cleaver)/.test(n))return "Warrior";if(/^(shard|mirage dagger|dark vane|iron bow|hepa's vortex bow|scorpion scythe|windforce|azagai bow)/.test(n))return "Rogue";if(/^(elixir staff|hepa's exceptional elixir staff|salamander staff|codex gigas|hell blood)/.test(n))return "Mage";if(/^(smite hammer|hero mace|impact|ruahue)/.test(n))return "Priest";if(/^(warrior|rogue|magician|priest) (chitin|krowaz)/.test(n))return n.split(" ")[0]==="Magician"?"Mage":n.split(" ")[0];if(/^(warrior|rogue|magician|priest) (earring|pendant|ring)/.test(n))return n.split(" ")[0]==="Magician"?"Mage":n.split(" ")[0];return "All Classes"}
-function itemAllowedForJob(x){let cl=classForItem(x);return cl==="All Classes"||cl===state.character.job}
-function enforceJobEquipment(){for(const k of Object.keys(slotNames)){let id=state.equipment[k],x=findItem(id);if(x&&!itemAllowedForJob(x))state.equipment[k]=0;}}
+function classForItem(x){if(!x)return "All Classes";let cl=x.class||"";if(cl==="Magician")cl="Mage";if(["Warrior","Rogue","Mage","Priest"].includes(cl))return cl;let n=String(x.name||"").toLowerCase();if(/^(warrior)\s/.test(n))return "Warrior";if(/^rogue\s/.test(n))return "Rogue";if(/^(magician|mage)\s/.test(n))return "Mage";if(/^priest\s/.test(n))return "Priest";if(/^(shard|mirage dagger|dark vane|iron bow|hepa's vortex bow|scorpion scythe|windforce|azagai bow)/.test(n))return "Rogue";if(/^(raptor|hepa's exceptional raptor|iron impact|hell breaker|totamic spear|hepa's exceptional totemic spear|glave|buju|hepa's exceptional iron impact|hepa's iron impact|exceptional iron impact|hepa's exceptional blade axe|hepa's blade axe|blade axe|hepa's glave|hepa's exceptional mirage|hepa's mirage|exceptional mirage|mirage$|hepa's totemic club|totemic club|durandal|hepa's bone cleaver)/.test(n))return "Warrior";if(/^(shard|mirage dagger|dark vane|iron bow|hepa's vortex bow|scorpion scythe|windforce|azagai bow)/.test(n))return "Rogue";if(/^(elixir staff|hepa's exceptional elixir staff|salamander staff|codex gigas|hell blood)/.test(n))return "Mage";if(/^(smite hammer|hero mace|impact|ruahue)/.test(n))return "Priest";if(/^(warrior|rogue|magician|priest) (chitin|krowaz)/.test(n))return n.split(" ")[0]==="Magician"?"Mage":n.split(" ")[0];if(/^(warrior|rogue|magician|mage|priest) /.test(n))return n.split(" ")[0]==="Magician"?"Mage":n.split(" ")[0];if(/^(warrior|rogue|magician|mage|priest) (earring|pendant|ring)/.test(n))return n.split(" ")[0]==="Magician"?"Mage":n.split(" ")[0];return "All Classes"}
+function itemAllowedForJob(x,job=state.character.job){let cl=classForItem(x);return cl==="All Classes"||cl===job}
+function canEquipInSlot(x,slot,job=state.character.job){if(!x)return false;const group=slotFor(x),n=String(x.name||"").toLowerCase();if(slot==="shield")return group==="shield"&&job==="Priest";if(slot==="weaponR")return group==="weapon";if(slot==="weaponL"){if(group!=="weapon")return false;if(job==="Rogue")return /dagger|shard|vane/.test(n);if(job==="Priest")return true;return false;}return (group==="ring"&&slot.startsWith("ring"))||(group==="earring"&&slot.startsWith("earring"))||group===slot;}
+function enforceJobEquipment(target=state){for(const k of Object.keys(slotNames)){let id=target.equipment[k],x=target.items.find(a=>a.id===id);if(x&&!itemAllowedForJob(x,target.character.job))target.equipment[k]=0;}}
 function normalize(s){
  s.items=Array.isArray(s.items)?s.items:[];s.bank=Array.isArray(s.bank)?s.bank:[];
  s.character={...clone(initialState.character),...(s.character||{})};if(s.character.job==="Magician")s.character.job="Mage";
@@ -181,7 +182,7 @@ function normalize(s){
  s.items=clean;
  const historicBest=s.items.filter(x=>x.type==="gear").reduce((best,x)=>x.plus>best.plus?{plus:x.plus,name:x.name}:best,{plus:0,name:"Henüz yok"});
  if(historicBest.plus>s.bestPlus){s.bestPlus=historicBest.plus;s.bestItem=historicBest.name;}
- for(let k of Object.keys(slotNames)){let id=s.equipment[k],x=s.items.find(a=>a.id===id),sf=x?slotFor(x):"";let compatible=sf===k||(sf==="weapon"&&k.startsWith("weapon"))||(sf==="ring"&&k.startsWith("ring"))||(sf==="earring"&&k.startsWith("earring"));if(!x||x.type!=="gear"||!compatible)s.equipment[k]=0;}
+ for(let k of Object.keys(slotNames)){let id=s.equipment[k],x=s.items.find(a=>a.id===id),sf=x?slotFor(x):"";let compatible=sf===k||(sf==="weapon"&&k.startsWith("weapon"))||(sf==="ring"&&k.startsWith("ring"))||(sf==="earring"&&k.startsWith("earring"));if(k==="weaponL"&&x&&sf==="weapon")compatible=canEquipInSlot(x,k,s.character.job);if(k==="weaponR"&&x&&sf==="weapon")compatible=canEquipInSlot(x,k,s.character.job);if(k==="shield"&&x&&sf==="shield")compatible=s.character.job==="Priest";if(!x||x.type!=="gear"||!compatible)s.equipment[k]=0;}
  const worn=new Set();for(let k of Object.keys(slotNames)){let id=s.equipment[k];if(id){if(worn.has(id))s.equipment[k]=0;else worn.add(id);}}
  s.premiumUntil=Math.max(0,Number(s.premiumUntil)||0);
  s.premiumTier=["bronze","silver","gold"].includes(s.premiumTier)?s.premiumTier:(s.premiumUntil>Date.now()?"gold":"");
@@ -189,7 +190,7 @@ function normalize(s){
  s.upgradeLog=Array.isArray(s.upgradeLog)?s.upgradeLog.slice(-10).filter(z=>z&&typeof z.text==="string").map(z=>({text:z.text,ok:!!z.ok})):[];s.bestPlus=Math.max(0,Math.min(10,Math.floor(Number(s.bestPlus)||0)));s.bestItem=typeof s.bestItem==="string"?s.bestItem:"Henüz yok";
  s.level=Math.max(1,Math.min(100,Math.floor(Number(s.level)||1)));s.xp=Math.max(0,Number(s.xp)||0);
  while(s.level<100&&s.xp>=xpForNextLevel(s.level)){s.xp-=xpForNextLevel(s.level);s.level++;s.character.statPoints=(Number(s.character.statPoints)||0)+5;}if(s.level>=100){s.level=100;s.xp=0;}
- enforceJobEquipment();
+ enforceJobEquipment(s);if(s.character.job==="Priest"&&s.equipment.shield&&s.equipment.weaponL)s.equipment.weaponL=0;
  for(let key of ["silver","gold","mines","attempts","successes","failures","dryStreak"])s[key]=Math.max(0,Math.floor(Number(s[key])||0));
  s.miningHistory=Array.isArray(s.miningHistory)?s.miningHistory.slice(-8).filter(z=>z&&typeof z.name==="string").map(z=>({name:z.name,at:Number(z.at)||Date.now(),qty:Math.max(1,Number(z.qty)||1)})):[];
  s.region="Crystal Cave";
@@ -209,6 +210,7 @@ function slotFor(x){
  let n=x.name.toLowerCase();
  if(n==="high class weapon")return "weapon";
  if(n==="high class armor")return "pauldron";
+ if(/shield|kalkan/.test(n))return "shield";
  if(["mirage dagger","shard","raptor","dark vane","iron impact","deep scar","totamic spear","glave","exceptional raptor","exceptional shard","hell breaker","chaotic generator","giga axe","sword of madness","chaos nebiros","totamic club","impact","glacier erenion","shio tears","iron bow","composite bow","scorpion scythe","chitin bow","large breaker","salamander staff","elixir staff","windforce","lightning staff","hell blood","raptor +1","hepa's exceptional raptor","hepa's raptor","hepa's exceptional elixir staff","hepa's elixir staff","hepa's exceptional totemic spear","hepa's totemic spear","hepa's vortex bow","iron bow","codex gigas","smite hammer","hero mace","hero bow","enion bow","hell breaker","iron bow","buju long spear","buju","hepa's exceptional iron impact","hepa's iron impact","exceptional iron impact","hepa's exceptional blade axe","hepa's blade axe","blade axe","hepa's glave","hepa's exceptional mirage","hepa's mirage","exceptional mirage","mirage","hepa's totemic club","totemic club","durandal","hepa's bone cleaver","azagai bow","ruahue","hepa's exceptional shard","exceptional shard","hepa's shard","hepa's exceptional dark vane","hepa's dark vane"].includes(n)||/(raptor|spear|glave|shard|dagger|vane|impact|breaker|axe|bow|staff|gigas|hammer|mace|scythe|nebiros|tears|totemic|buju|durandal|cleaver|ruahue)/.test(n))return "weapon";
  if(n.includes("helmet")||n.includes("crown"))return "helmet";
  if(n.includes("glove")||n.includes("gauntlet"))return "gauntlets";
@@ -320,6 +322,8 @@ const pools={
 };
 // USKO High Class items can also be discovered as rare mining rewards.
 for(const it of USKO_CATALOG){const w=it.type==="weapon"?0.22:it.name.toLowerCase().includes("earring")||it.name.toLowerCase().includes("ring")||it.name.toLowerCase().includes("belt")||it.name.toLowerCase().includes("pendant")||it.name.toLowerCase().includes("necklace")?0.16:0.18;pools["Crystal Cave"].push([it.name,"gear",w,1,{class:it.class,attack:it.attack||gearStats(it.name).attack,defense:it.defense||gearStats(it.name).defense}]);}
+// Job-specific armor pieces and Priest shields can only be found through mining.
+for(const [name,job,weight] of [["Warrior Chitin Shell Pauldron","Warrior",1],["Warrior Chitin Shell Helmet","Warrior",1],["Rogue Chitin Shell Pauldron","Rogue",1],["Rogue Chitin Shell Pads","Rogue",1],["Rogue Chitin Shell Helmet","Rogue",1],["Mage Krowaz Helmet","Mage",1],["Mage Krowaz Robe","Mage",1],["Mage Krowaz Pads","Mage",1],["Priest Chitin Pads","Priest",1],["Priest Chitin Shell Pauldron","Priest",1],["Priest Chitin Helmet","Priest",1],["Priest Holy Shield","Priest",1],["Priest Krowaz Shield","Priest",1]])pools["Crystal Cave"].push([name,"gear",weight,1,{class:job,defense:name.includes("Krowaz")?36:name.includes("Shield")?28:26}]);
 function renderMine(v){
  const afkLimit=afkHours(),running=!!state.afk;
  v.innerHTML=hero("Madencilik","Tek maden alanında kazı yap, oyun kapalıyken de ganimet biriktir.")+
@@ -414,7 +418,7 @@ function mine(){
 function renderInventory(v){
  let b=bag(),x=selectedItem();
  v.innerHTML=hero("Envanter","Ekipman yuvaları ve 48 yuvalı çantan.")+
- `<div class="usko-window"><div class="usko-title"><span>🎒 INVENTORY & EQUIPMENT</span><span>${b.length}/48 SLOT</span></div><div class="character-paper" style="margin:10px"><div class="character-paper-title">EQUIPMENT · ${esc(state.character.job.toUpperCase())}</div><div class="usko-equip-grid">${["helmet","earringL","weaponL","pauldron","pads","gauntlets","boots","weaponR","earringR","necklace","belt","ringR","ringL"].map(k=>{let a=findItem(state.equipment[k]);return `<button class="usko-equip ${a?"equipped":""}" data-equip-slot="${k}"><b>${slotNames[k]}</b><span class="paper-icon">${a?icon(a):"＋"}</span><small>${a?`${esc(a.name)} +${a.plus}`:"Boş"}</small></button>`}).join("")}</div></div><div class="usko-bag-head"><b>ÇANTA</b><span>48 yuva · 6 × 8</span></div><div class="inventory paper-inventory">${Array.from({length:48},(_,i)=>{let a=b[i];return `<button class="slot ${a&&a.id===state.selected?'selected':''} ${a&&a.type==='gear'?upgradeTier(a.plus).cls:''}" data-item="${a?a.id:0}" draggable="${!!a}" aria-label="${a?esc(a.name):'Boş yuva'}">${a?`<span class="ico">${icon(a)}</span><span class="qty">${a.stack?a.qty:'+'+a.plus}</span><span class="nm">${esc(a.name)}</span>`:"<span class='muted'>·</span>"}</button>`}).join('')}</div><div class="usko-detail">${x&&!equippedIds().includes(x.id)?detailHTML(x):x?`<b>${esc(x.name)}</b><p class="small muted">Bu eşya karakter üzerinde takılı.</p><button data-unequip-selected>Çıkart</button>`:`<span class="small muted">Eşya ayrıntılarını görmek için bir yuvaya dokun.</span>`}</div></div>`;
+ `<div class="usko-window"><div class="usko-title"><span>🎒 INVENTORY & EQUIPMENT</span><span>${b.length}/48 SLOT</span></div><div class="character-paper" style="margin:10px"><div class="character-paper-title">EQUIPMENT · ${esc(state.character.job.toUpperCase())}</div><div class="usko-equip-grid">${["helmet","earringL","weaponL","shield","pauldron","pads","gauntlets","boots","weaponR","earringR","necklace","belt","ringR","ringL"].map(k=>{let a=findItem(state.equipment[k]);return `<button class="usko-equip ${a?"equipped":""}" data-equip-slot="${k}"><b>${slotNames[k]}</b><span class="paper-icon">${a?icon(a):"＋"}</span><small>${a?`${esc(a.name)} +${a.plus}`:"Boş"}</small></button>`}).join("")}</div></div><div class="usko-bag-head"><b>ÇANTA</b><span>48 yuva · 6 × 8</span></div><div class="inventory paper-inventory">${Array.from({length:48},(_,i)=>{let a=b[i];return `<button class="slot ${a&&a.id===state.selected?'selected':''} ${a&&a.type==='gear'?upgradeTier(a.plus).cls:''}" data-item="${a?a.id:0}" draggable="${!!a}" aria-label="${a?esc(a.name):'Boş yuva'}">${a?`<span class="ico">${icon(a)}</span><span class="qty">${a.stack?a.qty:'+'+a.plus}</span><span class="nm">${esc(a.name)}</span>`:"<span class='muted'>·</span>"}</button>`}).join('')}</div><div class="usko-detail">${x&&!equippedIds().includes(x.id)?detailHTML(x):x?`<b>${esc(x.name)}</b><p class="small muted">Bu eşya karakter üzerinde takılı.</p><button data-unequip-selected>Çıkart</button>`:`<span class="small muted">Eşya ayrıntılarını görmek için bir yuvaya dokun.</span>`}</div></div>`;
  v.querySelectorAll('[data-equip-slot]').forEach(el=>el.onclick=()=>{let k=el.dataset.equipSlot,id=state.equipment[k];if(id)unequip(k);else msg(`${slotNames[k]} yuvası için envanterden uygun eşya seç.`)});
  v.querySelectorAll('[data-item]').forEach(el=>{el.onclick=()=>{state.selected=Number(el.dataset.item);render()};el.ondblclick=()=>{state.selected=Number(el.dataset.item);equipSelected()};});
  v.querySelectorAll('[data-unequip-selected]').forEach(el=>el.onclick=()=>{let k=Object.keys(state.equipment).find(k=>state.equipment[k]===state.selected);if(k)unequip(k)});
@@ -422,43 +426,43 @@ function renderInventory(v){
 }
 function gearArt(x){
  const n=String(x.name||"").toLowerCase(),slot=slotFor(x),job=classForItem(x);
- const palettes={
-  Warrior:{metal:"#8da8b5",mid:"#536c7a",dark:"#263b49",accent:"#d7a64f",gem:"#e36a45",glow:"#e86b43"},
-  Rogue:{metal:"#a9c2a0",mid:"#526c54",dark:"#1d332d",accent:"#c2b36b",gem:"#62d4b2",glow:"#54caa5"},
-  Mage:{metal:"#b8a6e8",mid:"#62528e",dark:"#292347",accent:"#e0c2ff",gem:"#62b9ff",glow:"#6bbcff"},
-  Priest:{metal:"#e6d9aa",mid:"#9b8550",dark:"#40351e",accent:"#f0d18a",gem:"#8fe0cf",glow:"#f1d27e"},
-  All:{metal:"#b7c3cb",mid:"#65727b",dark:"#26313a",accent:"#d5ad67",gem:"#8cc9df",glow:"#8cc9df"}
- };
+ const palettes={Warrior:{metal:"#a9bbc5",mid:"#536c7a",dark:"#1e303d",accent:"#e2ad50",gem:"#e15d3f",glow:"#ef754d"},Rogue:{metal:"#b5c7a4",mid:"#536d55",dark:"#1b3029",accent:"#c9b66a",gem:"#58d2ae",glow:"#54caa5"},Mage:{metal:"#c5b3f1",mid:"#66528f",dark:"#28203f",accent:"#e2c4ff",gem:"#5bbcff",glow:"#6bbcff"},Priest:{metal:"#f0e4bc",mid:"#a48a50",dark:"#42351d",accent:"#f2d28a",gem:"#8ee2d2",glow:"#f1d27e"},All:{metal:"#bdc9d0",mid:"#65727b",dark:"#26313a",accent:"#d5ad67",gem:"#8cc9df",glow:"#8cc9df"}};
  const pal=palettes[job]||palettes.All,uid=`g${Number(x.id)||Math.abs([...n].reduce((a,c)=>a+c.charCodeAt(0),0))}`;
- let kind=["ring","earring","necklace","belt"].includes(slot)?"jewel":slot==="weapon"?"weapon":"armor",shape="",detail="";
+ const kind=["ring","earring","necklace","belt"].includes(slot)?"jewel":slot==="weapon"?"weapon":slot==="shield"?"shield":"armor";
+ let shape="";
  if(kind==="weapon"){
-  if(job==="Rogue"&&(/bow/.test(n)))shape=`<path class="metal" d="M17 5 Q55 31 17 59" fill="none" stroke-width="5"/><path class="wire" d="M17 5 L17 59"/><path class="metal" d="M17 30 L55 23 L49 31 L17 34Z"/><path class="accent" d="M47 22 L60 18 L53 31 L60 43 L47 37Z"/>`;
-  else if(job==="Rogue")shape=`<path class="metal" d="M32 4 L43 16 L24 48 L17 42Z"/><path class="edge" d="M32 4 L35 20 L24 48"/><path class="accent" d="M12 42 L31 51 L25 58 L7 48Z"/><path class="dark" d="M10 49 L20 56 L16 62 L6 54Z"/>`;
-  else if(job==="Mage")shape=`<path class="shaft" d="M28 19 L35 61 L28 62 L22 20Z"/><path class="gem" d="M31 2 L43 13 L39 28 L24 32 L15 19 L20 7Z"/><path class="accent" d="M18 17 Q5 7 12 3 M40 16 Q54 5 51 1" fill="none"/><path class="shine" d="M29 7 L23 17 L31 24"/>`;
-  else if(job==="Priest")shape=`<path class="shaft" d="M28 22 L34 61 L27 62 L22 23Z"/><path class="metal" d="M17 8 L47 8 L51 18 L43 31 L21 31 L13 18Z"/><path class="accent" d="M32 7 L32 30 M19 19 L45 19"/><path class="gem" d="M32 12 L38 19 L32 26 L26 19Z"/>`;
-  else if(/axe|impact|breaker|hammer|club/.test(n))shape=`<path class="shaft" d="M28 22 L35 61 L28 62 L22 24Z"/><path class="metal" d="M9 5 L42 7 L53 18 L43 33 L12 27 L4 17Z"/><path class="edge" d="M9 8 L39 10 L47 19 L38 27 L12 22Z"/><path class="accent" d="M22 8 L26 27"/>`;
-  else shape=`<path class="shaft" d="M28 14 L34 61 L27 62 L22 15Z"/><path class="metal" d="M28 3 L44 15 L39 29 L31 23 L25 30 L15 16Z"/><path class="edge" d="M28 3 L31 23 L44 15"/><path class="accent" d="M16 34 L42 34 L45 40 L13 40Z"/>`;
+  if(/dagger|shard|vane/.test(n))shape=`<path class="metal" d="M30 4 L43 17 L25 43 L18 37Z"/><path class="edge" d="M30 4 L34 18 L25 43"/><path class="accent" d="M9 39 L32 48 L27 56 L6 46Z"/><path class="dark" d="M11 47 L22 54 L17 61 L7 53Z"/><path class="gem" d="M27 42 L33 48 L27 53 L21 48Z"/>`;
+  else if(/bow/.test(n))shape=`<path class="metal" d="M17 5 Q55 31 17 59" fill="none" stroke-width="6"/><path class="edge" d="M17 5 Q43 31 17 59"/><path class="wire" d="M17 5 L17 59"/><path class="metal" d="M17 30 L55 23 L49 31 L17 34Z"/><path class="accent" d="M47 22 L60 18 L53 31 L60 43 L47 37Z"/><path class="gem" d="M20 28 L27 31 L20 34Z"/>`;
+  else if(/staff|codex|hell blood/.test(n))shape=`<path class="shaft" d="M28 18 L35 61 L27 62 L21 19Z"/><path class="metal" d="M31 2 L43 12 L42 25 L32 32 L20 25 L19 12Z"/><path class="gem" d="M31 7 L38 16 L31 25 L24 16Z"/><path class="accent" d="M18 15 Q5 7 11 2 M43 15 Q56 7 51 2" fill="none"/><path class="shine" d="M31 6 L27 16 L32 22"/>`;
+  else if(/raptor|spear|glave|azagai|buju/.test(n))shape=`<path class="shaft" d="M29 10 L35 60 L27 62 L21 11Z"/><path class="metal" d="M30 2 L48 19 L34 34 L16 18Z"/><path class="edge" d="M30 2 L34 34 L48 19"/><path class="accent" d="M17 42 L40 42 L43 47 L16 47Z"/><path class="gem" d="M30 18 L36 24 L30 30 L24 24Z"/>`;
+  else if(/axe|impact|breaker|hammer|club|mace|ruahue/.test(n))shape=`<path class="shaft" d="M28 20 L35 61 L27 62 L21 22Z"/><path class="metal" d="M8 6 L42 5 L55 18 L46 34 L12 29 L4 18Z"/><path class="edge" d="M8 9 L39 9 L48 19 L39 28 L12 23Z"/><path class="accent" d="M22 8 L26 28 M39 9 L42 27"/><path class="gem" d="M28 13 L35 20 L28 27 L21 20Z"/>`;
+  else shape=`<path class="shaft" d="M28 15 L35 61 L27 62 L21 16Z"/><path class="metal" d="M29 3 L46 16 L40 32 L31 25 L22 32 L14 16Z"/><path class="edge" d="M29 3 L31 25 L46 16"/><path class="accent" d="M15 36 L44 36 L47 42 L12 42Z"/><path class="gem" d="M30 28 L36 34 L30 40 L24 34Z"/>`;
+ }else if(kind==="shield"){
+  shape=`<path class="metal" d="M32 3 L55 12 L53 36 Q49 52 32 61 Q15 52 11 36 L9 12Z"/><path class="dark" d="M32 9 L48 16 L46 35 Q43 46 32 54 Q21 46 18 35 L16 16Z"/><path class="accent" d="M32 7 L32 56 M15 20 L49 20 M18 39 L46 39"/><path class="gem" d="M32 18 L41 28 L32 39 L23 28Z"/><path class="edge" d="M32 3 L55 12 L53 36 Q49 52 32 61"/>`;
  }else if(kind==="jewel"){
-  if(slot==="ring")shape=`<ellipse class="accent" cx="32" cy="40" rx="19" ry="13"/><ellipse class="hole" cx="32" cy="40" rx="10" ry="6"/><path class="gem" d="M32 9 L46 23 L32 36 L18 23Z"/>`;
-  else if(slot==="earring")shape=`<path class="accent" d="M22 8 Q32 -2 42 8 Q48 21 32 38 Q16 21 22 8Z" fill="none"/><path class="gem" d="M32 24 L44 35 L32 55 L20 35Z"/>`;
-  else if(slot==="belt")shape=`<path class="metal" d="M5 24 L59 24 L59 40 L5 40Z"/><rect class="accent" x="23" y="17" width="18" height="30" rx="3"/><path class="gem" d="M32 21 L39 31 L32 42 L25 31Z"/>`;
-  else shape=`<path class="accent" d="M13 7 Q32 30 51 7 M13 7 L32 37 L51 7" fill="none"/><path class="gem" d="M32 28 L46 41 L32 59 L18 41Z"/>`;
+  if(slot==="ring")shape=`<ellipse class="accent" cx="32" cy="41" rx="19" ry="13"/><ellipse class="ring-hole" cx="32" cy="41" rx="10" ry="6"/><path class="gem" d="M32 8 L46 23 L32 36 L18 23Z"/><path class="shine" d="M32 10 L40 22"/>`;
+  else if(slot==="earring")shape=`<path class="accent" d="M22 8 Q32 -2 42 8 Q48 21 32 38 Q16 21 22 8Z" fill="none"/><path class="metal" d="M32 22 L45 36 L32 57 L19 36Z"/><path class="gem" d="M32 25 L39 36 L32 48 L25 36Z"/>`;
+  else if(slot==="belt")shape=`<path class="metal" d="M4 23 L60 23 L60 41 L4 41Z"/><path class="accent" d="M7 27 L57 27 M7 37 L57 37"/><rect class="dark" x="22" y="15" width="20" height="34" rx="4"/><path class="gem" d="M32 20 L40 31 L32 43 L24 31Z"/>`;
+  else shape=`<path class="accent" d="M13 7 Q32 30 51 7 M13 7 L32 37 L51 7" fill="none"/><path class="metal" d="M32 28 L47 42 L32 60 L17 42Z"/><path class="gem" d="M32 30 L41 42 L32 53 L23 42Z"/>`;
  }else{
-  if(/helmet/.test(n)){
-   if(job==="Mage")shape=`<path class="metal" d="M12 39 Q8 13 30 7 L39 2 L44 18 Q55 24 53 43Z"/><path class="dark" d="M14 34 L51 34 L48 43 L16 43Z"/><path class="accent" d="M30 7 L34 34 M12 39 L53 39"/>`;
-   else if(job==="Rogue")shape=`<path class="metal" d="M8 39 Q10 12 31 7 L55 18 L48 42 L16 45Z"/><path class="dark" d="M12 32 L51 28 L48 41 L15 44Z"/><path class="accent" d="M31 8 L27 31 L49 20"/>`;
-   else if(job==="Priest")shape=`<path class="metal" d="M9 38 Q8 9 32 6 Q56 9 55 38 L50 46 L14 46Z"/><path class="accent" d="M32 7 L32 44 M9 37 L55 37"/><path class="gem" d="M32 13 L39 21 L32 29 L25 21Z"/>`;
-   else shape=`<path class="metal" d="M7 38 Q5 8 32 4 Q59 8 57 38 L51 48 L13 48Z"/><path class="dark" d="M12 30 L52 30 L48 42 L16 42Z"/><path class="accent" d="M32 5 L32 46 M8 36 L56 36"/>`;
-  }else if(/glove|gauntlet/.test(n))shape=`<path class="metal" d="M14 56 L10 32 L13 23 L18 27 L19 10 Q23 5 27 10 L28 25 L31 6 Q36 3 39 9 L38 26 L43 13 Q48 11 50 17 L46 34 L48 48 L39 58Z"/><path class="accent" d="M14 39 L47 39 M20 48 L42 48"/>`;
-  else if(/boot/.test(n))shape=`<path class="metal" d="M18 6 L42 6 L40 35 L55 43 L57 55 L8 55 L8 45 L19 34Z"/><path class="accent" d="M18 16 L42 16 M14 45 L52 45 M22 23 L40 23"/>`;
-  else if(/pads|pants/.test(n))shape=`<path class="metal" d="M15 6 L49 6 L53 56 L36 56 L31 32 L26 56 L9 56Z"/><path class="accent" d="M15 13 L49 13 M32 13 L32 32 M11 48 L26 48 M37 48 L52 48"/>`;
+  if(/helmet|crown/.test(n)){
+   if(job==="Mage"&&/krowaz/.test(n))shape=`<path class="metal" d="M8 43 L9 23 L20 9 L27 24 L32 4 L39 24 L47 9 L56 23 L57 43Z"/><path class="dark" d="M13 34 L51 34 L48 46 L16 46Z"/><path class="accent" d="M20 10 L27 28 L32 5 L39 28 L47 10"/><path class="gem" d="M32 15 L39 24 L32 33 L25 24Z"/>`;
+   else if(job==="Rogue")shape=`<path class="metal" d="M7 42 Q8 16 31 7 L57 19 L51 44 L43 48 L21 48Z"/><path class="dark" d="M11 34 L52 29 L49 43 L14 46Z"/><path class="accent" d="M31 8 L27 31 L49 20"/><path class="gem" d="M34 13 L41 21 L33 28 L26 20Z"/>`;
+   else if(job==="Priest")shape=`<path class="metal" d="M9 41 Q8 11 32 6 Q56 11 55 41 L49 49 L15 49Z"/><path class="accent" d="M32 7 L32 47 M10 37 L54 37 M17 18 L47 18"/><path class="gem" d="M32 12 L40 22 L32 31 L24 22Z"/>`;
+   else shape=`<path class="metal" d="M7 41 Q5 9 32 4 Q59 9 57 41 L51 50 L13 50Z"/><path class="dark" d="M12 31 L52 31 L48 43 L16 43Z"/><path class="accent" d="M32 5 L32 48 M8 37 L56 37"/><path class="gem" d="M32 12 L39 20 L32 28 L25 20Z"/>`;
+  }else if(/glove|gauntlet/.test(n))shape=`<path class="metal" d="M14 57 L10 32 L13 23 L18 27 L19 10 Q23 5 27 10 L28 25 L31 6 Q36 3 39 9 L38 26 L43 13 Q48 11 50 17 L46 34 L48 48 L39 58Z"/><path class="accent" d="M14 39 L47 39 M20 48 L42 48 M20 17 L26 20 M33 13 L38 18"/>`;
+  else if(/boot/.test(n))shape=`<path class="metal" d="M18 6 L42 6 L40 35 L55 43 L57 55 L8 55 L8 45 L19 34Z"/><path class="accent" d="M18 16 L42 16 M14 45 L52 45 M22 23 L40 23"/><path class="gem" d="M29 29 L36 35 L29 41 L22 35Z"/>`;
+  else if(/pads|pants|trousers/.test(n))shape=`<path class="metal" d="M14 5 L50 5 L54 57 L36 57 L32 32 L27 57 L9 57Z"/><path class="dark" d="M18 12 L46 12 L47 48 L37 51 L32 29 L26 51 L16 48Z"/><path class="accent" d="M14 13 L50 13 M32 13 L32 31 M12 48 L27 48 M37 48 L52 48"/>`;
+  else if(job==="Mage"&&/krowaz/.test(n))shape=`<path class="metal" d="M12 8 L24 4 L32 15 L40 4 L52 8 L60 25 L50 59 L14 59 L4 25Z"/><path class="dark" d="M12 21 L25 18 L32 29 L39 18 L52 21 L46 54 L18 54Z"/><path class="accent" d="M24 5 L32 18 L40 5 M32 18 L32 56"/><path class="gem" d="M32 27 L42 38 L32 49 L22 38Z"/>`;
+  else if(job==="Rogue"&&/shell/.test(n))shape=`<path class="metal" d="M14 6 L25 4 L32 14 L39 4 L50 6 L60 22 L51 58 L13 58 L4 22Z"/><path class="dark" d="M14 12 L26 19 L18 49 L9 25Z M50 12 L38 19 L46 49 L55 25Z"/><path class="accent" d="M25 5 L32 17 L39 5 M32 17 L32 55"/><path class="gem" d="M32 23 L39 31 L32 40 L25 31Z"/>`;
+  else if(job==="Priest"&&/chitin/.test(n))shape=`<path class="metal" d="M18 5 L46 5 L59 20 L51 57 L13 57 L5 20Z"/><path class="accent" d="M18 5 L32 20 L46 5 M32 20 L32 56 M7 26 L57 26 M13 44 L51 44"/><path class="gem" d="M32 25 L42 34 L32 45 L22 34Z"/>`;
   else if(job==="Mage")shape=`<path class="metal" d="M20 5 L44 5 L59 20 L53 58 L11 58 L5 20Z"/><path class="dark" d="M20 7 L32 22 L44 7 L49 52 L15 52Z"/><path class="accent" d="M20 5 L32 22 L44 5 M32 22 L32 57"/><path class="gem" d="M32 28 L39 36 L32 45 L25 36Z"/>`;
   else if(job==="Rogue")shape=`<path class="metal" d="M18 5 L46 5 L59 20 L50 57 L14 57 L5 20Z"/><path class="dark" d="M18 8 L27 21 L19 48 L12 22Z M46 8 L37 21 L45 48 L52 22Z"/><path class="accent" d="M18 5 L32 18 L46 5 M32 18 L32 54"/>`;
   else if(job==="Priest")shape=`<path class="metal" d="M18 5 L46 5 L59 20 L51 57 L13 57 L5 20Z"/><path class="accent" d="M18 5 L32 20 L46 5 M32 20 L32 56 M7 26 L57 26"/><path class="gem" d="M32 25 L40 34 L32 44 L24 34Z"/>`;
   else shape=`<path class="metal" d="M18 5 L46 5 L59 20 L51 57 L13 57 L5 20Z"/><path class="accent" d="M18 5 L32 20 L46 5 M32 20 L32 56 M7 26 L57 26"/>`;
  }
  const tier=Number(x.plus)||0,glow=tier>=8?`<circle cx="32" cy="32" r="29" fill="none" stroke="${pal.glow}" stroke-width="2" opacity=".9"/>`:"";
- const crest=job==="Warrior"?`<path class="crest" d="M32 19 L37 25 L32 31 L27 25Z"/>`:job==="Rogue"?`<path class="crest" d="M32 17 L37 30 L32 27 L27 30Z"/>`:job==="Mage"?`<path class="crest" d="M32 17 L39 27 L32 34 L25 27Z"/>`:job==="Priest"?`<path class="crest" d="M32 17 L35 25 L43 25 L36 30 L39 38 L32 33 L25 38 L28 30 L21 25 L29 25Z"/>`:"";
+ const crest=job==="Warrior"?`<path class="crest" d="M32 19 L37 25 L32 31 L27 25Z"/>`:job==="Rogue"?`<path class="crest" d="M32 17 L37 30 L32 27 L27 30Z"/>`:job==="Mage"?`<path class="crest" d="M32 17 L39 27 L32 34 L25 27Z"/>`:job==="Priest"?`<path class="crest" d="M32 17 L35 25 L43 25 L36 30 L39 38 L32 33 L25 38 L28 30 L21 25 L29 25Z`:"";
  return `<svg class="gear-art ${kind} job-${job.toLowerCase()}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${uid}s" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fbff"/><stop offset=".24" stop-color="${pal.metal}"/><stop offset=".58" stop-color="${pal.mid}"/><stop offset="1" stop-color="${pal.dark}"/></linearGradient><linearGradient id="${uid}a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1c4"/><stop offset=".42" stop-color="${pal.accent}"/><stop offset="1" stop-color="${pal.mid}"/></linearGradient><linearGradient id="${uid}g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="${pal.gem}"/><stop offset="1" stop-color="${pal.dark}"/></linearGradient></defs>${glow}<g stroke="#17130f" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><style>.gear-art .metal{fill:url(#${uid}s)}.gear-art .dark{fill:${pal.dark};stroke:${pal.accent};stroke-width:1.4}.gear-art .accent{fill:url(#${uid}a);stroke:#3c2a18;stroke-width:1.4}.gear-art .gem{fill:url(#${uid}g);stroke:#f4e9d2;stroke-width:1.2}.gear-art .shaft{fill:${pal.dark};stroke:${pal.accent};stroke-width:2}.gear-art .edge,.gear-art .shine,.gear-art .wire{fill:none;stroke:#fff4d6;stroke-width:2}.gear-art .crest{fill:${pal.gem};stroke:#fff1cf;stroke-width:1}</style>${shape}${crest}</g></svg>`;
 }
 function icon(x){
@@ -472,14 +476,20 @@ function icon(x){
 }
 function detailHTML(x){let tier=x.type==="gear"?upgradeTier(x.plus):null;return `<div class="item-detail"><div class="item-heading">${icon(x)}<h3>${esc(x.name)}</h3></div>${x.type==="gear"?`<span class="tier-tag ${tier.cls}">${tier.name}</span><b>+${x.plus}</b><p class="muted small">Saldırı: ${x.attack} · Savunma: ${x.defense}${Object.entries(itemBonuses(x.name)).map(([k,val])=>` · ${k.toUpperCase()} +${val}`).join("")}</p>${itemAllowedForJob(x)?`<button class="primary" data-equip>Karaktere tak</button>`:`<p class="small bad">Bu eşya ${esc(classForItem(x))} sınıfına ait. ${esc(state.character.job)} karakteri kuşanamaz.</p>`} <button data-anvil>Örs'e götür</button>`:`<p class="muted small">Miktar: ${x.qty}</p>${x.type==="box"?`<button class="primary" data-openbox>Kutuyu aç</button>`:x.type==="tool"?`<p class="small good">Madencilik ganimet ihtimalini %35’ten %40’a çıkarır.</p>`:""}`} <button class="danger" data-sell>NPC'ye sat</button></div>`}
 function bindDetail(v,x){if(!x)return;let e=v.querySelector("[data-equip]");if(e)e.onclick=equipSelected;let a=v.querySelector("[data-anvil]");if(a)a.onclick=()=>switchTab("anvil");let s=v.querySelector("[data-sell]");if(s)s.onclick=sellSelected;let o=v.querySelector("[data-openbox]");if(o)o.onclick=openBox;}
-function equipToSlot(id,slot){let x=findItem(id);if(!x||x.type!=="gear")return;if(!itemAllowedForJob(x)){msg(`${x.name} ${classForItem(x)} sınıfına ait.`,"bad");return;}let group=slotFor(x),ok=(group==="weapon"&&slot.startsWith("weapon"))||(group==="ring"&&slot.startsWith("ring"))||(group==="earring"&&slot.startsWith("earring"))||group===slot;if(!ok){msg(`${x.name} bu ekipman yuvasına takılamaz.`,"bad");return;}let old=state.equipment[slot];state.equipment[slot]=x.id;state.selected=old||0;msg(`${x.name}, ${slotNames[slot]} yuvasına takıldı.`,"good");render();}
+function equipToSlot(id,slot){let x=findItem(id);if(!x||x.type!=="gear")return;if(!itemAllowedForJob(x)){msg(`${x.name} ${classForItem(x)} sınıfına ait.`,"bad");return;}if(!canEquipInSlot(x,slot)){msg(`${x.name}, ${state.character.job} için bu yuvaya uygun değil.` ,"bad");return;}let old=state.equipment[slot];state.equipment[slot]=x.id;state.selected=old||0;msg(`${x.name}, ${slotNames[slot]} yuvasına takıldı.`,"good");render();}
 function equipSelected(){
  let x=selectedItem();if(!x||x.type!=="gear"){msg("Takmak için ekipman seçmelisin.","bad");return}
  if(!itemAllowedForJob(x)){msg(`${x.name}, ${classForItem(x)} sınıfına ait; ${state.character.job} kuşanamaz.`,"bad");return}
  let group=slotFor(x);if(!group){msg("Bu eşyanın ekipman yuvası tanımlanmamış.","bad");return}
- const pairs={weapon:["weaponR","weaponL"],ring:["ringR","ringL"],earring:["earringR","earringL"]};
- let candidates=pairs[group]||[group];let slot=candidates.find(k=>!state.equipment[k])||candidates[0];
- let old=state.equipment[slot];state.equipment[slot]=x.id;state.selected=old||0;msg(`${x.name}, ${slotNames[slot]} yuvasına takıldı.`,"good");render();
+ let candidates=[];
+ if(group==="weapon")candidates=state.character.job==="Rogue"?(/dagger|shard|vane/.test(x.name.toLowerCase())?["weaponR","weaponL"]:["weaponR"]):state.character.job==="Priest"?["weaponR","weaponL"]:["weaponR"];
+ else if(group==="shield")candidates=state.character.job==="Priest"?["shield"]:[];
+ else if(group==="ring")candidates=["ringR","ringL"];
+ else if(group==="earring")candidates=["earringR","earringL"];
+ else candidates=[group];
+ let slot=candidates.find(k=>!state.equipment[k]&&canEquipInSlot(x,k));if(!slot)slot=candidates.find(k=>canEquipInSlot(x,k));
+ if(!slot){msg(state.character.job==="Rogue"&&group==="weapon"?"Rogue sol eline yalnızca hançer türü silah takabilir.":"Bu eşya için uygun ekipman yuvası bulunamadı.","bad");return;}
+ let old=state.equipment[slot];state.equipment[slot]=x.id;if(state.character.job==="Priest"&&slot==="shield")state.equipment.weaponL=0;if(state.character.job==="Priest"&&slot==="weaponL")state.equipment.shield=0;state.selected=old||0;msg(`${x.name}, ${slotNames[slot]} yuvasına takıldı.`,"good");render();
 }
 function unequip(slot){let id=state.equipment[slot];if(!id)return;state.equipment[slot]=0;state.selected=id;msg(`${slotNames[slot]} çıkartıldı.`);render()}
 function sellSelected(){
