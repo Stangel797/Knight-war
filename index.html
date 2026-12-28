@@ -219,7 +219,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
 </head>
 <body>
 <div class="wrap">
-<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 5.17</span></header>
+<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 5.16</span></header>
 <section class="stats">
  <div class="stat"><small>Seviye</small><strong id="level">4</strong><div class="xpbar"><span id="xpbar"></span></div><small id="xptext">155 / 400 XP</small></div>
  <div class="stat"><small>Coins</small><strong id="coins">20.000.000</strong></div>
@@ -234,7 +234,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
  <div class="panel"><b>Geliştirme istatistikleri</b><div class="row small" style="margin-top:10px"><span class="muted">Deneme</span><b id="attempts">2</b></div><div class="row small"><span class="muted">Başarı</span><b id="successes">1</b></div><div class="row small"><span class="muted">Başarısızlık</span><b id="failures">0</b></div><div class="row small"><span class="muted">En yüksek geliştirme</span><b id="bestPlus">+0</b></div><div class="row small"><span class="muted">Rekor eşya</span><b id="bestItem" style="text-align:right">Henüz yok</b></div></div>
  <div class="panel"><b>Oyun kaydı</b><p class="small muted">İlerlemen bu tarayıcıda otomatik saklanır. Ayrıca yedek dosyası indirebilir veya önceki yedeği yükleyebilirsin.</p><div class="two"><button id="exportSave">Yedeği indir</button><button id="importBtn">Yedek yükle</button></div><input id="importFile" type="file" accept="application/json" hidden><button class="subtle" style="width:100%;margin-top:8px" id="resetBtn">Yeni oyun başlat</button></div>
  </aside></main>
-<footer>Knight War v5.17 · Özel ganimet oranları ve Krowaz ödül sistemi</footer>
+<footer>Knight War v5.19 · Özel ganimet oranları ve Krowaz ödül sistemi</footer>
 </div>
 <script>
 "use strict";
@@ -249,7 +249,7 @@ function knightWeaponMeta(n){const s=knightWeaponSpec(n);if(!s)return {};let e=s
 const initialState={
  level:1,xp:0,coins:20000000,bankCoins:0,mines:0,region:"Crystal Cave",tab:"character",selected:1,nextId:5,
  character:{race:"Human",job:"Warrior",gender:"Male",str:60,dex:60,int:60,hp:60,mp:60,statPoints:0},
- attempts:0,successes:0,failures:0,dryStreak:0,miningHistory:[],premiumUntil:0,premiumTier:"",afk:null,lastDrop:"Henüz kazı yapılmadı",upgradeLog:[],bestPlus:0,bestItem:"Henüz yok",bank:[],
+ attempts:0,successes:0,failures:0,miningHistory:[],premiumUntil:0,premiumTier:"",afk:null,lastDrop:"Henüz kazı yapılmadı",upgradeLog:[],bestPlus:0,bestItem:"Henüz yok",bank:[],
  equipment:{weaponR:1,weaponL:0,shield:0,helmet:0,pauldron:2,pads:0,gauntlets:0,boots:0,earringR:0,earringL:0,necklace:0,belt:0,ringR:0,ringL:0},
  items:[
  {id:1,name:"Mirage Dagger",type:"gear",qty:1,stack:false,plus:0,attack:18,defense:0},
@@ -327,7 +327,7 @@ function normalize(s){
  const levelStatBudget=Math.max(0,(s.level-1)*5);
  s.character.statPoints=Math.max(0,Number(s.character.statPoints)||0,levelStatBudget-spentStatPoints);
  enforceJobEquipment(s);if(s.character.job==="Priest"&&s.equipment.shield&&s.equipment.weaponL)s.equipment.weaponL=0;
- for(let key of ["silver","gold","mines","attempts","successes","failures","dryStreak"])s[key]=Math.max(0,Math.floor(Number(s[key])||0));
+ for(let key of ["silver","gold","mines","attempts","successes","failures"])s[key]=Math.max(0,Math.floor(Number(s[key])||0));
  s.miningHistory=Array.isArray(s.miningHistory)?s.miningHistory.slice(-8).filter(z=>z&&typeof z.name==="string").map(z=>({name:z.name,at:Number(z.at)||Date.now(),qty:Math.max(1,Number(z.qty)||1)})):[];
  s.region="Crystal Cave";
  if(!["character","mine","inventory","anvil","shop","inn","premium","generator"].includes(s.tab))s.tab="character";
@@ -345,8 +345,6 @@ function selectedItem(){return findItem(state.selected)}
 function slotFor(x){
  if(x&&x.slot&&["weapon","shield","helmet","pauldron","pads","gauntlets","boots","earring","necklace","belt","ring"].includes(x.slot))return x.slot;
  let n=x.name.toLowerCase();
- if(n==="high class weapon")return "weapon";
- if(n==="high class armor")return "pauldron";
  if(knightWeaponSpec(n))return knightWeaponSpec(n).hand==="shield"?"shield":"weapon";
  if(/shield|kalkan/.test(n))return "shield";
  if(["mirage dagger","shard","raptor","dark vane","iron impact","deep scar","totamic spear","glave","exceptional raptor","exceptional shard","hell breaker","chaotic generator","giga axe","sword of madness","chaos nebiros","totamic club","impact","glacier erenion","shio tears","iron bow","composite bow","scorpion scythe","chitin bow","large breaker","salamander staff","elixir staff","windforce","lightning staff","hell blood","raptor +1","hepa's exceptional raptor","hepa's raptor","hepa's exceptional elixir staff","hepa's elixir staff","hepa's exceptional totemic spear","hepa's totemic spear","hepa's vortex bow","iron bow","codex gigas","smite hammer","hero mace","hero bow","enion bow","hell breaker","iron bow","buju long spear","buju","hepa's exceptional iron impact","hepa's iron impact","exceptional iron impact","hepa's exceptional blade axe","hepa's blade axe","blade axe","hepa's glave","hepa's exceptional mirage","hepa's mirage","exceptional mirage","mirage","hepa's totemic club","totemic club","durandal","hepa's bone cleaver","azagai bow","ruahue","hepa's exceptional shard","exceptional shard","hepa's shard","hepa's exceptional dark vane","hepa's dark vane"].includes(n)||/(raptor|spear|glave|shard|dagger|vane|impact|breaker|axe|bow|staff|gigas|hammer|mace|scythe|nebiros|tears|totemic|buju|durandal|cleaver|ruahue)/.test(n))return "weapon";
@@ -430,8 +428,6 @@ function gearStats(name){
  const n=name.toLowerCase();
  const weapon={"mirage dagger":18,"shard":22,"raptor":26,"dark vane":30,"iron impact":24,"deep scar":25,"totamic spear":23,"glave":20,"exceptional raptor":34,"exceptional shard":30,"hell breaker":36,"chaotic generator":34,"giga axe":35,"sword of madness":32,"chaos nebiros":38,"totamic club":25,"impact":24,"glacier erenion":30,"shio tears":29,"iron bow":23,"composite bow":14,"scorpion scythe":28,"chitin bow":20,"large breaker":25,"salamander staff":27,"elixir staff":30,"windforce":32,"lightning staff":25,"hell blood":33,"raptor +1":28,"hepa's exceptional raptor":38,"hepa's raptor":32,"hepa's exceptional elixir staff":36,"hepa's elixir staff":31,"hepa's exceptional totemic spear":36,"hepa's totemic spear":31,"hepa's vortex bow":34,"codex gigas":35,"smite hammer":32,"hero mace":29,"hero bow":31,"enion bow":33,"buju long spear":38};
  if(weapon[n])return{attack:weapon[n],defense:0};
- if(n==="high class weapon")return{attack:27,defense:0};
- if(n==="high class armor")return{attack:0,defense:23};
  let tier=n.includes("holy knight")?38:n.includes("krowaz")?34:n.includes("rosetta")?31:n.includes("chitin shell")?28:n.includes("chitin")?23:20;
  let slot=slotFor({name});
  if(slot==="ring"||slot==="earring"||slot==="necklace"||slot==="belt")return{attack:0,defense:0};
@@ -585,7 +581,7 @@ const pools={
   ["Complete Robe","gear",2,1,{}],["Complete Pants","gear",2,1,{}],["Complete Helmet","gear",2,1,{}],["Complete Boots","gear",2,1,{}],["Complete Glove","gear",2,1,{}],["Chitin Helmet","gear",7,1,{}],["Chitin Gauntlets","gear",7,1,{}],["Chitin Boots","gear",7,1,{}],
   ["Mirage Dagger","gear",8,1,{}],["Shard","gear",7,1,{}],["Blessed Upgrade Scroll","scroll",5,1,{}],["BUS","scroll",2,1,{}],
   ["Magic Hammer","material",3,1,{}],["Gold Bar","material",1,1,{}],
-  ["High Class Weapon","gear",3,1,{}],["High Class Armor","gear",3,1,{}],["Chitin Pants","gear",3,1,{}],["Chitin Gloves","gear",3,1,{}],["Gold Coin","material",3,1,{}],["Silver Bar","material",4,1,{}],["Upgrade Scroll","scroll",4,1,{}]
+  ["Chitin Pants","gear",3,1,{}],["Chitin Gloves","gear",3,1,{}],["Gold Coin","material",3,1,{}],["Silver Bar","material",4,1,{}],["Upgrade Scroll","scroll",4,1,{}]
  ],...[
   ["Rage Fragment","material",3,2,{}],["Sloth Fragment","material",3,2,{}],["Passion Fragment","material",3,2,{}],["Gluttony Fragment","material",3,2,{}],["Silver Bar","material",14,2,{}],["Upgrade Scroll","scroll",14,1,{}],["Silver Gem","material",3,1,{}],["Red Gem","material",3,1,{}],["Blue Gem","material",2,1,{}],["Green Gem","material",2,1,{}],["Yellow Gem","material",2,1,{}],
   ["Chitin Shell Armor","gear",9,1,{}],
@@ -593,13 +589,13 @@ const pools={
   ["Rogue Chitin Shell Pauldron","gear",3,1,{}],["Rogue Chitin Shell Pads","gear",3,1,{}],["Rogue Chitin Shell Helmet","gear",3,1,{}],["Rogue Chitin Shell Boots","gear",3,1,{}],["Rogue Chitin Shell Gauntlets","gear",3,1,{}],["Chitin Shell Helmet","gear",7,1,{}],["Chitin Shell Gauntlets","gear",7,1,{}],["Chitin Shell Boots","gear",7,1,{}],
   ["Shard","gear",9,1,{}],["Raptor","gear",8,1,{}],["Deep Scar","gear",7,1,{}],["Blessed Upgrade Scroll","scroll",8,1,{}],
   ["BUS","scroll",4,1,{}],["Magic Hammer","material",4,1,{}],["Gold Bar","material",2,1,{}],
-  ["High Class Weapon","gear",4,1,{}],["High Class Armor","gear",4,1,{}],["Chitin Shell Pants","gear",3,1,{}],["Chitin Shell Gloves","gear",3,1,{}],["Chitin Shell Boots","gear",3,1,{}],["Totamic Spear","gear",3,1,{}],["Glave","gear",3,1,{}],["Iron Impact","gear",3,1,{}],["Gold Coin","material",4,1,{}],["Gold Bar","material",3,1,{}],["Upgrade Scroll","scroll",4,1,{}]
+  ["Chitin Shell Pants","gear",3,1,{}],["Chitin Shell Gloves","gear",3,1,{}],["Chitin Shell Boots","gear",3,1,{}],["Totamic Spear","gear",3,1,{}],["Glave","gear",3,1,{}],["Iron Impact","gear",3,1,{}],["Gold Coin","material",4,1,{}],["Gold Bar","material",3,1,{}],["Upgrade Scroll","scroll",4,1,{}]
  ],...[
   ["Rage Fragment","material",2,2,{}],["Sloth Fragment","material",2,2,{}],["Passion Fragment","material",2,2,{}],["Gluttony Fragment","material",2,2,{}],["Silver Bar","material",10,2,{}],["Upgrade Scroll","scroll",10,1,{}],["Silver Gem","material",3,1,{}],["Red Gem","material",3,1,{}],["Blue Gem","material",3,1,{}],["Green Gem","material",2,1,{}],["Yellow Gem","material",2,1,{}],
   ["Krowaz Armor","gear",9,1,{}],["Krowaz Helmet","gear",7,1,{}],["Krowaz Gauntlets","gear",7,1,{}],["Krowaz Boots","gear",7,1,{}],
   ["Raptor","gear",9,1,{}],["Dark Vane","gear",8,1,{}],["Iron Impact","gear",8,1,{}],["Blessed Upgrade Scroll","scroll",8,1,{}],
   ["BUS","scroll",6,1,{}],["Magic Hammer","material",5,1,{}],["Gold Bar","material",3,1,{}],
-  ["High Class Weapon","gear",5,1,{}],["High Class Armor","gear",5,1,{}],["Dark Vane","gear",4,1,{}],["Deep Scar","gear",4,1,{}],["Totamic Spear","gear",4,1,{}],["Glave","gear",4,1,{}]
+  ["Dark Vane","gear",4,1,{}],["Deep Scar","gear",4,1,{}],["Totamic Spear","gear",4,1,{}],["Glave","gear",4,1,{}]
  ]]
 };
 // Normal mining loot remains in the weighted pool. Special gems, fragments, chests,
@@ -617,6 +613,12 @@ pools["Crystal Cave"]=pools["Crystal Cave"].filter(d=>{
  if(n.startsWith("Krowaz ")||/^((Warrior|Rogue|Mage|Priest) )Krowaz /i.test(n))return false;
  return true;
 });
+// Only the explicitly defined Knight War weapons and class armor sets may drop as equipment.
+const KW_ALLOWED_DROP_WEAPONS=new Set([
+ "Mirage Dagger","Shard","Raptor","Dark Vane","Iron Impact","Deep Scar","Totamic Spear","Glave","Exceptional Raptor","Exceptional Shard","Hell Breaker","Chaotic Generator","Giga Axe","Sword of Madness","Chaos Nebiros","Totamic Club","Impact","Glacier Erenion","Shio Tears","Iron Bow","Composite Bow","Scorpion Scythe","Chitin Bow","Large Breaker","Salamander Staff","Elixir Staff","Windforce","Lightning Staff","Hell Blood","Raptor +1","Hepa's Exceptional Raptor","Hepa's Raptor","Hepa's Exceptional Elixir Staff","Hepa's Elixir Staff","Hepa's Exceptional Totemic Spear","Hepa's Totemic Spear","Hepa's Vortex Bow","Codex Gigas","Smite Hammer","Hero Mace","Hero Bow","Enion Bow","Buju Long Spear","Sherion","Gigantic Axe","Lugias","Haunguk Sword","Dried Shield","Garp","Erenion"
+]);
+const KW_ARMOR_NAME=/^(Warrior|Rogue|Mage|Priest) (Chitin|Chitin Shell|Krowaz) [ABC] (Helmet|Pauldron|Pads|Gauntlets|Boots)$/i;
+pools["Crystal Cave"]=pools["Crystal Cave"].filter(d=>d[1]!=="gear" || KW_ALLOWED_DROP_WEAPONS.has(d[0]) || KW_ARMOR_NAME.test(d[0]));
 // Class-specific Chitin/Shell/Mythril and other ordinary equipment continue to drop.
 const JOB_ARMOR_DROPS=[];
 for(const [name,spec] of Object.entries(KW_CHITIN_ARMOR)){
@@ -640,15 +642,15 @@ const KROWAZ_REWARDS=Object.keys(KW_CHITIN_ARMOR).filter(n=>/^Krowaz /i.test(n))
 function rollMiningReward(){
  // Listed rates are exact per mining attempt and are not multiplied by Premium.
  const r=Math.random()*100;let cursor=0;
- for(const drop of SPECIAL_MINING_DROPS){cursor+=drop[2];if(r<cursor){state.dryStreak=0;return {drop,pity:false};}}
+ for(const drop of SPECIAL_MINING_DROPS){cursor+=drop[2];if(r<cursor){return {drop,pity:false};}}
  // Remaining attempts use the existing normal mining system (including common stone,
  // ordinary weapons/armor, scrolls and materials). Premium affects only this part.
- if(Math.random()<0.60){state.dryStreak++;return {drop:["Kaba Maden Taşı","material",1,1,{}],pity:false};}
+ if(Math.random()<0.60){return {drop:["Kaba Maden Taşı","material",1,1,{}],pity:false};}
  if(Math.random()<currentDropChance()/100){
   const pool=pools["Crystal Cave"],total=pool.reduce((n,d)=>n+d[2],0);let pick=Math.random()*total;
-  const drop=pool.find(d=>{pick-=d[2];return pick<0;})||null;state.dryStreak=0;return {drop,pity:false};
+  const drop=pool.find(d=>{pick-=d[2];return pick<0;})||null;return {drop,pity:false};
  }
- state.dryStreak++;return {drop:null,pity:false};
+ return {drop:null,pity:false};
 }
 function renderMine(v){
  const afkLimit=afkHours(),running=!!state.afk;
@@ -681,12 +683,12 @@ function renderMine(v){
 </g>
 <path d="M350 83l8-13m-1 27l15-3m-32-24l-5-14" stroke="#a7dff2" stroke-width="3" stroke-linecap="round"/>
 <g class="miner-spark"><path d="M361 78l8-9m-7 18l12 2m-24-30l-5-11" stroke="#fff1a8" stroke-width="3" stroke-linecap="round"/><circle cx="361" cy="78" r="3" fill="#fff"/></g><circle cx="344" cy="59" r="2.5" fill="#d9f6ff"/>
-</svg><div class="miner-caption">Knight War Madeni · ${running?"Kazma kristale vuruyor!":"Kazıya hazır"}</div></div><div class="mining-dashboard"><div class="mining-metric"><small>Toplam kazı</small><b>${state.mines.toLocaleString("tr-TR")}</b></div><div class="mining-metric"><small>Son ganimet</small><b style="font-size:12px">${esc(state.lastDrop||"Henüz yok")}</b></div><div class="mining-metric"><small>Ganimetsiz seri</small><b>${state.dryStreak}</b></div></div>
+</svg><div class="miner-caption">Knight War Madeni · ${running?"Kazma kristale vuruyor!":"Kazıya hazır"}</div></div><div class="mining-dashboard"><div class="mining-metric"><small>Toplam kazı</small><b>${state.mines.toLocaleString("tr-TR")}</b></div><div class="mining-metric"><small>Son ganimet</small><b style="font-size:12px">${esc(state.lastDrop||"Henüz yok")}</b></div></div>
  ${running?`<div class="small muted row"><span>Otomatik madencilik ilerlemesi</span><b id="mineCountdown">Hesaplanıyor…</b></div><div class="mining-progress"><i id="mineProgress"></i></div><p class="small muted">Başlangıç: ${new Date(state.afk.startedAt).toLocaleString("tr-TR")} · Ganimetler doğrudan envanterine aktarılır.</p>`:`<p class="small muted">${afkLimit} saate kadar otomatik madencilik yapabilirsin. Oyunu kapatsan da süre işlemeye devam eder. İstersen tek tek kazı da yapabilirsin.</p>`}
  <div class="mining-actions"><button class="primary" id="manualMineBtn" ${running?"disabled":""}>⛏️ Tek Kazı Yap</button><button class="${running?"danger":"primary"}" id="afkBtn" ${running?"":""}>${running?"■ Madenciliği Durdur":"▶ Otomatik Madencilik"}</button></div>
  <div class="notice">${running?"Madenci çalışıyor. Her 3 saniyede bir kazı yapılıyor (dakikada 20 kazı).":"Madencilik hazır. Bir kazı yap veya otomatik madenciliği başlat."}</div>
  <div class="small muted" style="margin-top:10px">Son bulunanlar</div><div class="mining-feed">${(state.miningHistory||[]).slice().reverse().map(z=>`<div class="mining-feed-row"><span>${esc(z.name)} ×${z.qty}</span><b>${new Date(z.at).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})}</b></div>`).join("")||'<div class="small muted">Henüz ganimet kaydı yok.</div>'}</div>
- <details class="loot-guide"><summary>Maden ganimetlerini göster</summary><p class="small muted">Gem, Fragment ve kutuların temel oranları listelenmiştir. Aktif Premium bu oranları Bronze +%1, Silver +%3 veya Gold +%5 oranında artırır. Artış, her ganimetin temel oranına uygulanır. Normal silah, zırh, parşömen, malzeme ve Kaba Maden Taşı düşmeye devam eder.</p><div class="loot-list">${(()=>{const boost=({bronze:1,silver:3,gold:5}[premiumTier()]||0);return SPECIAL_MINING_DROPS.map(d=>{const adjusted=d[2]*(1+boost/100);return `<div class="loot-entry"><span>${d[0]}</span><b>%${adjusted.toLocaleString("tr-TR",{maximumFractionDigits:3})}</b></div>`}).join("")+`<div class="loot-entry"><span>Aktif Premium bonusu</span><b>+%${boost}</b></div><div class="loot-entry"><span>Normal maden ganimetleri</span><b>Devam ediyor</b></div>`})()}</div></details></div>`;
+ <details class="loot-guide"><summary>Maden ganimetlerini göster</summary><p class="small muted">Gem, Fragment ve kutuların temel oranları listelenmiştir. Aktif Premium bu oranları Bronze +%1, Silver +%3 veya Gold +%5 oranında artırır. Artış, her ganimetin temel oranına uygulanır. Belirlediğin silah ve sınıfa özel zırh setleri dışında ekipman düşmez. Parşömenler, malzemeler ve para birimleri korunur.</p><div class="loot-list">${(()=>{const boost=({bronze:1,silver:3,gold:5}[premiumTier()]||0);return SPECIAL_MINING_DROPS.map(d=>{const adjusted=d[2]*(1+boost/100);return `<div class="loot-entry"><span>${d[0]}</span><b>%${adjusted.toLocaleString("tr-TR",{maximumFractionDigits:3})}</b></div>`}).join("")+`<div class="loot-entry"><span>Aktif Premium bonusu</span><b>+%${boost}</b></div><div class="loot-entry"><span>Diğer malzeme ve para ganimetleri</span><b>Devam ediyor</b></div>`})()}</div></details></div>`;
  $("manualMineBtn").onclick=()=>{if(state.afk){msg("Otomatik madencilik sürerken manuel kazı yapılamaz.","bad");return;}mine();};
  $("afkBtn").onclick=running?stopAfk:startAfk;
  if(running)updateMiningProgress();
@@ -723,15 +725,15 @@ function rollMiningReward(){
  const specialPool=SPECIAL_MINING_DROPS.map(d=>({...d,adjustedChance:d[2]*(1+premiumBoost/100)}));
  const specialTotal=specialPool.reduce((n,d)=>n+d.adjustedChance,0);
  let roll=Math.random()*100,cursor=0;
- for(const d of specialPool){cursor+=d.adjustedChance;if(roll<cursor){state.dryStreak=0;return {drop:d,pity:false};}}
+ for(const d of specialPool){cursor+=d.adjustedChance;if(roll<cursor){return {drop:d,pity:false};}}
  // All remaining probability continues to use the normal mining loot system.
  // This keeps ordinary weapons, armor, scrolls, materials and Kaba Maden Taşı available.
- if(Math.random()<0.60){state.dryStreak++;return {drop:["Kaba Maden Taşı","material",1,1,{}],pity:false};}
+ if(Math.random()<0.60){return {drop:["Kaba Maden Taşı","material",1,1,{}],pity:false};}
  if(Math.random()<currentDropChance()/100){
   const pool=pools["Crystal Cave"],total=pool.reduce((n,d)=>n+d[2],0);let pick=Math.random()*total;
-  const drop=pool.find(d=>{pick-=d[2];return pick<0;})||null;state.dryStreak=0;return {drop,pity:false};
+  const drop=pool.find(d=>{pick-=d[2];return pick<0;})||null;return {drop,pity:false};
  }
- state.dryStreak++;return {drop:null,pity:false};
+ return {drop:null,pity:false};
 }
 function mine(){
  let req=1;
@@ -741,7 +743,7 @@ function mine(){
  if(drop){
   if(addLoot(drop[0],drop[1],drop[3],drop[4])){state.lastDrop=`${drop[0]} x${drop[3]}`;recordMiningLoot(drop[0],drop[3]);msg(`${result.pity?"Şansın döndü! ":""}Madenden ${drop[0]} buldun!`,"good");}
   else{state.lastDrop="Envanter dolu — ödül alınamadı";msg("Envanter dolu. Önce yer açmalısın.","bad");}
- }else{state.lastDrop="Eşya çıkmadı";msg(`Kazı tamamlandı. ${gainedXp} EXP kazandın. Değerli ganimet şansı birikimi: ${state.dryStreak}/8`);}
+ }else{state.lastDrop="Eşya çıkmadı";msg(`Kazı tamamlandı. ${gainedXp} EXP kazandın.`);}
  render();
 }
 function renderCharacterAvatar(){
@@ -857,8 +859,8 @@ function equipSelected(){
 }
 function unequip(slot){let id=state.equipment[slot];if(!id)return;state.equipment[slot]=0;state.selected=id;msg(`${slotNames[slot]} çıkartıldı.`);render()}
 function itemSellUnit(x){
- const prices={"Kaba Maden Taşı":10000,"Gold Coin":1000000,"Rage Fragment":20000,"Sloth Fragment":20000,"Passion Fragment":20000,"Gluttony Fragment":20000,"Silver Gem":80000,"Red Gem":80000,"Blue Gem":80000,"Green Gem":80000,"Yellow Gem":80000,"Silver Bar":10000000,"Upgrade Scroll":60000,"Blessed Upgrade Scroll":200000,"BUS":450000,"Magic Hammer":80000,"Gold Bar":100000000,"Mining Pickaxe":200000};
- return x.type==="gear"?400000+(Number(x.plus)||0)*300000:(prices[x.name]||30000);
+ const prices={"Kaba Maden Taşı":10000,"Gold Coin":1000000,"Rage Fragment":20000,"Sloth Fragment":20000,"Passion Fragment":20000,"Gluttony Fragment":20000,"Silver Gem":80000,"Red Gem":80000,"Blue Gem":80000,"Green Gem":80000,"Yellow Gem":80000,"Silver Bar":10000000,"Upgrade Scroll":10000000,"Blessed Upgrade Scroll":2500000,"BUS":450000,"Magic Hammer":80000,"Gold Bar":100000000,"Mining Pickaxe":200000};
+ return x.type==="gear"?100000:(prices[x.name]||30000);
 }
 function sellAllUnequipped(){
  const equipped=new Set(equippedIds());const items=state.items.filter(x=>!equipped.has(x.id));
@@ -875,7 +877,7 @@ Takılı eşyalar korunacak. Devam edilsin mi?`))return;
 }
 function sellSelected(){
  let x=selectedItem();if(!x)return;if(equippedIds().includes(x.id)){msg("Takılı eşyayı önce çıkartmalısın.","bad");return;}
- let prices={"Kaba Maden Taşı":10000,"Gold Coin":1000000,"Rage Fragment":20000,"Sloth Fragment":20000,"Passion Fragment":20000,"Gluttony Fragment":20000,"Silver Gem":80000,"Red Gem":80000,"Blue Gem":80000,"Green Gem":80000,"Yellow Gem":80000,"Silver Bar":10000000,"Upgrade Scroll":60000,"Blessed Upgrade Scroll":200000,"BUS":450000,"Magic Hammer":80000,"Gold Bar":100000000,"Mining Pickaxe":200000};
+ let prices={"Kaba Maden Taşı":10000,"Gold Coin":1000000,"Rage Fragment":20000,"Sloth Fragment":20000,"Passion Fragment":20000,"Gluttony Fragment":20000,"Silver Gem":80000,"Red Gem":80000,"Blue Gem":80000,"Green Gem":80000,"Yellow Gem":80000,"Silver Bar":10000000,"Upgrade Scroll":10000000,"Blessed Upgrade Scroll":2500000,"BUS":450000,"Magic Hammer":80000,"Gold Bar":100000000,"Mining Pickaxe":200000};
  let unit=itemSellUnit(x),qty=1;
  if(x.stack){let entered=prompt(`Kaç adet ${x.name} satılsın? (1-${x.qty})`,String(x.qty));if(entered===null)return;qty=Math.floor(Number(entered));if(!Number.isFinite(qty)||qty<1||qty>x.qty){msg("Geçerli bir satış miktarı gir.","bad");return;}}
  let total=unit*qty;total=Math.min(total,Math.max(0,COIN_CAP-state.coins));state.coins+=total;
@@ -1011,10 +1013,10 @@ function processAfk(silent=false){
  if(!due)return;
  const oldRegion=state.region;state.region=afk.region;let found=0,missed=0,full=false;
  for(let i=0;i<due;i++){
-  const before={level:state.level,xp:state.xp,mines:state.mines,dryStreak:state.dryStreak,statPoints:state.character.statPoints};
+  const before={level:state.level,xp:state.xp,mines:state.mines,statPoints:state.character.statPoints};
   state.mines++;awardMiningXp();
   const result=rollMiningReward(),drop=result.drop;
-  if(drop){if(addLoot(drop[0],drop[1],drop[3],drop[4])){found++;state.lastDrop=drop[0]+" x"+drop[3];recordMiningLoot(drop[0],drop[3]);}else{state.level=before.level;state.xp=before.xp;state.mines=before.mines;state.dryStreak=before.dryStreak;state.character.statPoints=before.statPoints;full=true;break;}}
+  if(drop){if(addLoot(drop[0],drop[1],drop[3],drop[4])){found++;state.lastDrop=drop[0]+" x"+drop[3];recordMiningLoot(drop[0],drop[3]);}else{state.level=before.level;state.xp=before.xp;state.mines=before.mines;state.character.statPoints=before.statPoints;full=true;break;}}
   else{missed++;}
   afk.processedAttempts++;if(state.level>=100)break;
  }
