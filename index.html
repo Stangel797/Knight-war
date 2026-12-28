@@ -219,7 +219,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
 </head>
 <body>
 <div class="wrap">
-<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 5.20</span></header>
+<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 5.21</span></header>
 <section class="stats">
  <div class="stat"><small>Seviye</small><strong id="level">4</strong><div class="xpbar"><span id="xpbar"></span></div><small id="xptext">155 / 400 XP</small></div>
  <div class="stat"><small>Coins</small><strong id="coins">20.000.000</strong></div>
@@ -234,7 +234,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
  <div class="panel"><b>Geliştirme istatistikleri</b><div class="row small" style="margin-top:10px"><span class="muted">Deneme</span><b id="attempts">2</b></div><div class="row small"><span class="muted">Başarı</span><b id="successes">1</b></div><div class="row small"><span class="muted">Başarısızlık</span><b id="failures">0</b></div><div class="row small"><span class="muted">En yüksek geliştirme</span><b id="bestPlus">+0</b></div><div class="row small"><span class="muted">Rekor eşya</span><b id="bestItem" style="text-align:right">Henüz yok</b></div></div>
  <div class="panel"><b>Oyun kaydı</b><p class="small muted">İlerlemen bu tarayıcıda otomatik saklanır. Ayrıca yedek dosyası indirebilir veya önceki yedeği yükleyebilirsin.</p><div class="two"><button id="exportSave">Yedeği indir</button><button id="importBtn">Yedek yükle</button></div><input id="importFile" type="file" accept="application/json" hidden><button class="subtle" style="width:100%;margin-top:8px" id="resetBtn">Yeni oyun başlat</button></div>
  </aside></main>
-<footer>Knight War v5.20 · Özel ganimet oranları ve Krowaz ödül sistemi</footer>
+<footer>Knight War v5.21 · Özel ganimet oranları ve Krowaz ödül sistemi</footer>
 </div>
 <script>
 "use strict";
@@ -524,7 +524,7 @@ function distributeStatPoint(key){
 }
 const USKO_CATALOG=[
  // Weapons — USKO High Class pool examples and related class weapons
- ...[["Raptor","weapon","Warrior",38,0,520],["Hepa's Exceptional Raptor","weapon","Warrior",44,0,980],["Iron Impact","weapon","Warrior",35,0,460],["Hell Breaker","weapon","Warrior",43,0,850],["Totamic Spear","weapon","Warrior",34,0,390],["Hepa's Exceptional Totemic Spear","weapon","Warrior",42,0,900],["Glave","weapon","Warrior",31,0,340],["Shard","weapon","Rogue",32,0,420],["Mirage Dagger","weapon","Rogue",28,0,330],["Dark Vane","weapon","Rogue",40,0,760],["Iron Bow","weapon","Rogue",34,0,390],["Hepa's Vortex Bow","weapon","Rogue",41,0,820],["Elixir Staff","weapon","Mage",36,0,420],["Hepa's Exceptional Elixir Staff","weapon","Mage",43,0,920],["Salamander Staff","weapon","Mage",32,0,350],["Codex Gigas","weapon","Mage",42,0,850],["Smite Hammer","weapon","Priest",38,0,590],["Hero Mace","weapon","Priest",34,0,480],["Impact","weapon","Priest",31,0,360],["Scorpion Scythe","weapon","Rogue",36,0,520],["Windforce","weapon","Rogue",40,0,700],["Hell Blood","weapon","Mage",42,0,820]].map(a=>({name:a[0],type:a[1],class:a[2],attack:a[3],defense:a[4],price:a[5],grade:"High Class"})),
+ ...[["Raptor","weapon","Warrior",38,0,520],["Hepa's Exceptional Raptor","weapon","Warrior",44,0,980],["Hell Breaker","weapon","Warrior",43,0,850],["Hepa's Exceptional Totemic Spear","weapon","Warrior",42,0,900],["Glave","weapon","Warrior",31,0,340],["Shard","weapon","Rogue",32,0,420],["Mirage Dagger","weapon","Rogue",28,0,330],["Dark Vane","weapon","Rogue",40,0,760],["Iron Bow","weapon","Rogue",34,0,390],["Hepa's Vortex Bow","weapon","Rogue",41,0,820],["Elixir Staff","weapon","Mage",36,0,420],["Hepa's Exceptional Elixir Staff","weapon","Mage",43,0,920],["Salamander Staff","weapon","Mage",32,0,350],["Codex Gigas","weapon","Mage",42,0,850],["Smite Hammer","weapon","Priest",38,0,590],["Hero Mace","weapon","Priest",34,0,480],["Impact","weapon","Priest",31,0,360],["Scorpion Scythe","weapon","Rogue",36,0,520],["Windforce","weapon","Rogue",40,0,700],["Hell Blood","weapon","Mage",42,0,820]].map(a=>({name:a[0],type:a[1],class:a[2],attack:a[3],defense:a[4],price:a[5],grade:"High Class"})),
  // More High Class weapon variants confirmed in the USKO item database
  ...[["Buju","weapon","Warrior",43,0,900],["Hepa's Exceptional Iron Impact","weapon","Warrior",43,0,900],["Hepa's Iron Impact","weapon","Warrior",40,0,760],["Exceptional Iron Impact","weapon","Warrior",39,0,700],["Hepa's Exceptional Blade Axe","weapon","Warrior",42,0,880],["Hepa's Blade Axe","weapon","Warrior",39,0,730],["Blade Axe","weapon","Warrior",35,0,500],["Hepa's Glave","weapon","Warrior",38,0,680],["Hepa's Exceptional Mirage","weapon","Warrior",43,0,920],["Hepa's Mirage","weapon","Warrior",40,0,800],["Exceptional Mirage","weapon","Warrior",38,0,720],["Mirage","weapon","Warrior",34,0,480],["Hepa's Totemic Club","weapon","Warrior",38,0,670],["Totemic Club","weapon","Warrior",34,0,480],["Durandal","weapon","Warrior",36,0,520],["Hepa's Bone Cleaver","weapon","Warrior",38,0,680],["Azagai Bow","weapon","Rogue",36,0,590],["Ruahue","weapon","Priest",37,0,620]].map(a=>({name:a[0],type:a[1],class:a[2],attack:a[3],defense:a[4],price:a[5],grade:"High Class"})),
  // Class armor sets — five equipment slots per class
@@ -584,15 +584,15 @@ const pools={
   ["Rage Fragment","material",3,2,{}],["Sloth Fragment","material",3,2,{}],["Passion Fragment","material",3,2,{}],["Gluttony Fragment","material",3,2,{}],["Silver Bar","material",14,2,{}],["Upgrade Scroll","scroll",14,1,{}],["Silver Gem","material",3,1,{}],["Red Gem","material",3,1,{}],["Blue Gem","material",2,1,{}],["Green Gem","material",2,1,{}],["Yellow Gem","material",2,1,{}],
   ["Chitin Shell Pauldron","gear",3,1,{}],["Chitin Shell Pads","gear",3,1,{}],["Chitin Shell Helmet","gear",3,1,{}],["Chitin Shell Boots","gear",3,1,{}],["Chitin Shell Gauntlets","gear",3,1,{}],
   ["Rogue Chitin Shell Pauldron","gear",3,1,{}],["Rogue Chitin Shell Pads","gear",3,1,{}],["Rogue Chitin Shell Helmet","gear",3,1,{}],["Rogue Chitin Shell Boots","gear",3,1,{}],["Rogue Chitin Shell Gauntlets","gear",3,1,{}],["Chitin Shell Helmet","gear",7,1,{}],["Chitin Shell Gauntlets","gear",7,1,{}],["Chitin Shell Boots","gear",7,1,{}],
-  ["Shard","gear",9,1,{}],["Raptor","gear",8,1,{}],["Deep Scar","gear",7,1,{}],["Blessed Upgrade Scroll","scroll",8,1,{}],
+  ["Shard","gear",9,1,{}],["Raptor","gear",8,1,{}],["Blessed Upgrade Scroll","scroll",8,1,{}],
   ["Magic Hammer","material",4,1,{}],["Gold Bar","material",2,1,{}],
-  ["Chitin Shell Pants","gear",3,1,{}],["Chitin Shell Gloves","gear",3,1,{}],["Chitin Shell Boots","gear",3,1,{}],["Totamic Spear","gear",3,1,{}],["Glave","gear",3,1,{}],["Iron Impact","gear",3,1,{}],["Gold Coin","material",4,1,{}],["Gold Bar","material",3,1,{}],["Upgrade Scroll","scroll",4,1,{}]
+  ["Chitin Shell Pants","gear",3,1,{}],["Chitin Shell Gloves","gear",3,1,{}],["Chitin Shell Boots","gear",3,1,{}],["Glave","gear",3,1,{}],["Gold Coin","material",4,1,{}],["Gold Bar","material",3,1,{}],["Upgrade Scroll","scroll",4,1,{}]
  ],...[
   ["Rage Fragment","material",2,2,{}],["Sloth Fragment","material",2,2,{}],["Passion Fragment","material",2,2,{}],["Gluttony Fragment","material",2,2,{}],["Silver Bar","material",10,2,{}],["Upgrade Scroll","scroll",10,1,{}],["Silver Gem","material",3,1,{}],["Red Gem","material",3,1,{}],["Blue Gem","material",3,1,{}],["Green Gem","material",2,1,{}],["Yellow Gem","material",2,1,{}],
   ["Krowaz Armor","gear",9,1,{}],["Krowaz Helmet","gear",7,1,{}],["Krowaz Gauntlets","gear",7,1,{}],["Krowaz Boots","gear",7,1,{}],
-  ["Raptor","gear",9,1,{}],["Dark Vane","gear",8,1,{}],["Iron Impact","gear",8,1,{}],["Blessed Upgrade Scroll","scroll",8,1,{}],
+  ["Raptor","gear",9,1,{}],["Dark Vane","gear",8,1,{}],["Blessed Upgrade Scroll","scroll",8,1,{}],
   ["Magic Hammer","material",5,1,{}],["Gold Bar","material",3,1,{}],
-  ["Dark Vane","gear",4,1,{}],["Deep Scar","gear",4,1,{}],["Totamic Spear","gear",4,1,{}],["Glave","gear",4,1,{}]
+  ["Dark Vane","gear",4,1,{}],["Glave","gear",4,1,{}]
  ]]
 };
 // Job-specific Chitin and Chitin Shell set pieces are the only Chitin-family armor drops.
@@ -622,7 +622,7 @@ pools["Crystal Cave"]=pools["Crystal Cave"].filter(d=>{
 });
 // Only the explicitly defined Knight War weapons and class armor sets may drop as equipment.
 const KW_ALLOWED_DROP_WEAPONS=new Set([
- "Mirage Dagger","Shard","Raptor","Dark Vane","Iron Impact","Deep Scar","Totamic Spear","Glave","Exceptional Raptor","Exceptional Shard","Hell Breaker","Chaotic Generator","Giga Axe","Sword of Madness","Chaos Nebiros","Totamic Club","Impact","Glacier Erenion","Shio Tears","Iron Bow","Composite Bow","Scorpion Scythe","Chitin Bow","Large Breaker","Salamander Staff","Elixir Staff","Windforce","Lightning Staff","Hell Blood","Raptor +1","Hepa's Exceptional Raptor","Hepa's Raptor","Hepa's Exceptional Elixir Staff","Hepa's Elixir Staff","Hepa's Exceptional Totemic Spear","Hepa's Totemic Spear","Hepa's Vortex Bow","Codex Gigas","Smite Hammer","Hero Mace","Hero Bow","Enion Bow","Buju Long Spear","Sherion","Gigantic Axe","Lugias","Haunguk Sword","Dried Shield","Garp","Erenion"
+ "Mirage Dagger","Shard","Raptor","Dark Vane","Glave","Exceptional Raptor","Exceptional Shard","Hell Breaker","Chaotic Generator","Giga Axe","Sword of Madness","Chaos Nebiros","Totamic Club","Impact","Glacier Erenion","Shio Tears","Iron Bow","Composite Bow","Scorpion Scythe","Chitin Bow","Large Breaker","Salamander Staff","Elixir Staff","Windforce","Lightning Staff","Hell Blood","Raptor +1","Hepa's Exceptional Raptor","Hepa's Raptor","Hepa's Exceptional Elixir Staff","Hepa's Elixir Staff","Hepa's Exceptional Totemic Spear","Hepa's Totemic Spear","Hepa's Vortex Bow","Codex Gigas","Smite Hammer","Hero Mace","Hero Bow","Enion Bow","Buju Long Spear","Sherion","Gigantic Axe","Lugias","Haunguk Sword","Dried Shield","Garp","Erenion"
 ]);
 const KW_ARMOR_NAME=/^(Warrior|Rogue|Mage|Priest) (Chitin|Chitin Shell|Krowaz) [ABC] (Helmet|Pauldron|Pads|Gauntlets|Boots)$/i;
 pools["Crystal Cave"]=pools["Crystal Cave"].filter(d=>d[1]!=="gear" || KW_ALLOWED_DROP_WEAPONS.has(d[0]) || KW_ARMOR_NAME.test(d[0]));
@@ -651,7 +651,7 @@ function rollMiningReward(){
  for(const drop of SPECIAL_MINING_DROPS){cursor+=drop[2];if(r<cursor){return {drop,pity:false};}}
  // Remaining attempts use the existing normal mining system (including common stone,
  // ordinary weapons/armor, scrolls and materials). Premium affects only this part.
- if(Math.random()<0.60){return {drop:["Kaba Maden Taşı","material",1,1,{}],pity:false};}
+ if(Math.random()<0.60){return {drop:["Taş","material",1,1,{}],pity:false};}
  if(Math.random()<currentDropChance()/100){
   const pool=pools["Crystal Cave"],total=pool.reduce((n,d)=>n+d[2],0);let pick=Math.random()*total;
   const drop=pool.find(d=>{pick-=d[2];return pick<0;})||null;return {drop,pity:false};
@@ -732,8 +732,8 @@ function rollMiningReward(){
  let roll=Math.random()*100,cursor=0;
  for(const d of specialPool){cursor+=d.adjustedChance;if(roll<cursor){return {drop:d,pity:false};}}
  // All remaining probability continues to use the normal mining loot system.
- // This keeps ordinary weapons, armor, scrolls, materials and Kaba Maden Taşı available.
- if(Math.random()<0.60){return {drop:["Kaba Maden Taşı","material",1,1,{}],pity:false};}
+ // This keeps ordinary weapons, armor, scrolls, materials and Taş available.
+ if(Math.random()<0.60){return {drop:["Taş","material",1,1,{}],pity:false};}
  if(Math.random()<currentDropChance()/100){
   const pool=pools["Crystal Cave"],total=pool.reduce((n,d)=>n+d[2],0);let pick=Math.random()*total;
   const drop=pool.find(d=>{pick-=d[2];return pick<0;})||null;return {drop,pity:false};
@@ -864,7 +864,7 @@ function equipSelected(){
 }
 function unequip(slot){let id=state.equipment[slot];if(!id)return;state.equipment[slot]=0;state.selected=id;msg(`${slotNames[slot]} çıkartıldı.`);render()}
 function itemSellUnit(x){
- const prices={"Kaba Maden Taşı":10000,"Gold Coin":1000000,"Rage Fragment":20000,"Sloth Fragment":20000,"Passion Fragment":20000,"Gluttony Fragment":20000,"Silver Gem":80000,"Red Gem":80000,"Blue Gem":80000,"Green Gem":80000,"Yellow Gem":80000,"Silver Bar":10000000,"Upgrade Scroll":10000000,"Blessed Upgrade Scroll":2500000,"Magic Hammer":80000,"Gold Bar":100000000,"Mining Pickaxe":200000};
+ const prices={"Taş":1,"Gold Coin":1000000,"Rage Fragment":20000,"Sloth Fragment":20000,"Passion Fragment":20000,"Gluttony Fragment":20000,"Silver Gem":80000,"Red Gem":80000,"Blue Gem":80000,"Green Gem":80000,"Yellow Gem":80000,"Silver Bar":10000000,"Upgrade Scroll":10000000,"Blessed Upgrade Scroll":2500000,"Magic Hammer":80000,"Gold Bar":100000000,"Mining Pickaxe":200000};
  return x.type==="gear"?100000:(prices[x.name]||30000);
 }
 function sellAllUnequipped(){
@@ -882,7 +882,7 @@ Takılı eşyalar korunacak. Devam edilsin mi?`))return;
 }
 function sellSelected(){
  let x=selectedItem();if(!x)return;if(equippedIds().includes(x.id)){msg("Takılı eşyayı önce çıkartmalısın.","bad");return;}
- let prices={"Kaba Maden Taşı":10000,"Gold Coin":1000000,"Rage Fragment":20000,"Sloth Fragment":20000,"Passion Fragment":20000,"Gluttony Fragment":20000,"Silver Gem":80000,"Red Gem":80000,"Blue Gem":80000,"Green Gem":80000,"Yellow Gem":80000,"Silver Bar":10000000,"Upgrade Scroll":10000000,"Blessed Upgrade Scroll":2500000,"Magic Hammer":80000,"Gold Bar":100000000,"Mining Pickaxe":200000};
+ let prices={"Taş":1,"Gold Coin":1000000,"Rage Fragment":20000,"Sloth Fragment":20000,"Passion Fragment":20000,"Gluttony Fragment":20000,"Silver Gem":80000,"Red Gem":80000,"Blue Gem":80000,"Green Gem":80000,"Yellow Gem":80000,"Silver Bar":10000000,"Upgrade Scroll":10000000,"Blessed Upgrade Scroll":2500000,"Magic Hammer":80000,"Gold Bar":100000000,"Mining Pickaxe":200000};
  let unit=itemSellUnit(x),qty=1;
  if(x.stack){let entered=prompt(`Kaç adet ${x.name} satılsın? (1-${x.qty})`,String(x.qty));if(entered===null)return;qty=Math.floor(Number(entered));if(!Number.isFinite(qty)||qty<1||qty>x.qty){msg("Geçerli bir satış miktarı gir.","bad");return;}}
  let total=unit*qty;total=Math.min(total,Math.max(0,COIN_CAP-state.coins));state.coins+=total;
@@ -945,8 +945,8 @@ function upgradeSelected(){
 function openBox(){
  let x=selectedItem();if(!x||x.type!=="box"||x.qty<1)return;
  const roll=Math.random()*100;let reward;
- if(roll<35)reward=KROWAZ_REWARDS[Math.floor(Math.random()*KROWAZ_REWARDS.length)];
- else if(roll<68)reward=UNIQUE_REWARD_WEAPONS[Math.floor(Math.random()*UNIQUE_REWARD_WEAPONS.length)];
+ if(roll<0.01)reward=KROWAZ_REWARDS[Math.floor(Math.random()*KROWAZ_REWARDS.length)];
+ else if(roll<50.005)reward=UNIQUE_REWARD_WEAPONS[Math.floor(Math.random()*UNIQUE_REWARD_WEAPONS.length)];
  else reward=UNIQUE_REWARD_JEWELRY[Math.floor(Math.random()*UNIQUE_REWARD_JEWELRY.length)];
  const armor=knightArmorSpec(reward),spec=knightWeaponSpec(reward),type="gear";
  const before=clone(state.items),oldNext=state.nextId,box=state.items.find(a=>a.id===x.id);box.qty--;
@@ -1082,8 +1082,8 @@ function crackGeneratorItem(kind){
  const stone=state.items.find(x=>x.name===kind&&x.qty>0);if(!stone){msg(`${kind} bulunmuyor.`,'bad');return;}
  const roll=Math.random()*100;let reward;
  // All special-container rewards are Unique weapons, Unique jewelry or Krowaz armor.
- if(roll<35)reward=KROWAZ_REWARDS[Math.floor(Math.random()*KROWAZ_REWARDS.length)];
- else if(roll<68)reward=UNIQUE_REWARD_WEAPONS[Math.floor(Math.random()*UNIQUE_REWARD_WEAPONS.length)];
+ if(roll<0.01)reward=KROWAZ_REWARDS[Math.floor(Math.random()*KROWAZ_REWARDS.length)];
+ else if(roll<50.005)reward=UNIQUE_REWARD_WEAPONS[Math.floor(Math.random()*UNIQUE_REWARD_WEAPONS.length)];
  else reward=UNIQUE_REWARD_JEWELRY[Math.floor(Math.random()*UNIQUE_REWARD_JEWELRY.length)];
  const armor=knightArmorSpec(reward),spec=knightWeaponSpec(reward),type=(spec||armor||UNIQUE_REWARD_JEWELRY.includes(reward))?"gear":"material";
  if(bag().length>=48&&!state.items.some(a=>a.name===reward&&a.stack&&a.qty<99)){msg("Envanterde ödüle yer yok. Taş/kutu tüketilmedi.","bad");return;}
