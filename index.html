@@ -219,7 +219,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
 </head>
 <body>
 <div class="wrap">
-<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 5.8</span></header>
+<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 5.9</span></header>
 <section class="stats">
  <div class="stat"><small>Seviye</small><strong id="level">4</strong><div class="xpbar"><span id="xpbar"></span></div><small id="xptext">155 / 400 XP</small></div>
  <div class="stat"><small>Coins</small><strong id="coins">20.000.000</strong></div>
@@ -501,7 +501,7 @@ function renderCharacter(v){
  v.querySelectorAll('[data-stat-add]').forEach(btn=>btn.onclick=()=>distributeStatPoint(btn.dataset.statAdd));
  v.querySelectorAll('[data-v5-job]').forEach(btn=>btn.onclick=()=>{c.job=btn.dataset.v5Job;enforceJobEquipment();enforceStatEquipment();save();render()});
  const ok=v.querySelector('#kwStatConfirm');if(ok)ok.onclick=()=>{save();msg('Stat puanların kaydedildi.','good');render()};
- const reset=v.querySelector('#kwStatReset');if(reset)reset.onclick=()=>msg('Stat sıfırlama şu an desteklenmiyor.','bad');
+ const reset=v.querySelector('#kwStatReset');if(reset)reset.onclick=()=>{const spent=['str','dex','hp','mp','int'].reduce((n,k)=>n+Math.max(0,(Number(c[k])||60)-60),0);if(!spent){msg('Sıfırlanacak dağıtılmış stat puanı bulunmuyor.');return;}if(!confirm(`Dağıttığın ${spent} stat puanı geri alınacak ve STR, DEX, HP, MP, INT değerleri 60'a dönecek. Devam edilsin mi?`))return;for(const k of ['str','dex','hp','mp','int'])c[k]=60;c.statPoints=(Number(c.statPoints)||0)+spent;enforceStatEquipment();save();msg(`${spent} stat puanı geri alındı. Yeniden dağıtabilirsin.`,'good');render();};
  v.querySelectorAll('[data-equip-slot]').forEach(el=>el.onclick=()=>{const k=el.dataset.equipSlot,id=state.equipment[k];if(id)unequip(k);else msg(slotNames[k]+' yuvası için envanterden uygun eşya seç.')});
 }
 function distributeStatPoint(key){
@@ -698,11 +698,12 @@ function renderInventory(v){
   <section class="kw-v5-bag"><div class="kw-v5-heading">ENVANTER <b>${b.length}/48</b></div>
    <div class="kw-bag-cats"><button class="active" data-kw-filter="all">Tümü</button><button data-kw-filter="weapon">Silah</button><button data-kw-filter="armor">Zırh</button><button data-kw-filter="jewel">Takı</button><button data-kw-filter="consumable">Tüketim</button><button data-kw-filter="other">Diğer</button></div>
    <div class="kw-bag-grid">${Array.from({length:48},(_,i)=>{const a=b[i];return a?`<button class="slot ${a.id===state.selected?'selected':''} ${a.type==='gear'?upgradeTier(a.plus).cls:''}" data-item="${a.id}" title="${esc(itemTooltip(a))}" aria-label="${esc(itemTooltip(a))}"><span class="ico">${icon(a)}</span><span class="qty">${a.stack?a.qty:'+'+a.plus}</span><span class="nm">${esc(a.name)}</span></button>`:`<button class="slot" disabled aria-label="Boş yuva"><span class="muted">·</span></button>`}).join('')}</div>
-   <div class="kw-bag-foot"><span>48 YUVA · 6 × 8</span><span>${b.length} DOLU</span></div><div class="kw-v5-detail">${detail}</div>
+   <div class="kw-bag-foot"><span>48 YUVA · 6 × 8</span><span>${b.length} DOLU</span></div><button class="danger" id="kwSellAll" style="width:100%;margin:8px 0">ENVANTERDEKİ SATILABİLİR EŞYALARI TOPLU SAT</button><div class="kw-v5-detail">${detail}</div>
   </section>
  </div></div>`;
  v.querySelectorAll('[data-item]').forEach(el=>{el.onclick=()=>{state.selected=Number(el.dataset.item);render()};el.ondblclick=()=>{state.selected=Number(el.dataset.item);equipSelected()}});
  v.querySelectorAll('[data-kw-filter]').forEach(btn=>btn.onclick=()=>{const f=btn.dataset.kwFilter;v.querySelectorAll('[data-kw-filter]').forEach(z=>z.classList.toggle('active',z===btn));v.querySelectorAll('.kw-bag-grid .slot[data-item]').forEach(z=>{const a=findItem(Number(z.dataset.item));if(!a){z.style.display='';return;}const sl=slotFor(a),isGear=a.type==='gear',isWeapon=isGear&&sl==='weapon',isArmor=isGear&&['helmet','pauldron','pads','gauntlets','boots','shield'].includes(sl),isJewel=isGear&&['earring','necklace','belt','ring'].includes(sl),isConsumable=!isGear&&(/potion|scroll|stone|fragment|gem|ticket|box|elixir|crystal|voucher|sundries/i.test(a.name)||a.stack);const show=f==='all'||(f==='weapon'&&isWeapon)||(f==='armor'&&isArmor)||(f==='jewel'&&isJewel)||(f==='consumable'&&isConsumable)||(f==='other'&&!isGear&&!isConsumable);z.style.display=show?'':'none';})});
+ const sellAll=v.querySelector("#kwSellAll");if(sellAll)sellAll.onclick=sellAllUnequipped;
  bindDetail(v,x);
 }
 const KW_REALISTIC_GEAR = [
@@ -780,26 +781,65 @@ function equipSelected(){
  let old=state.equipment[slot];state.equipment[slot]=x.id;if(state.character.job==="Priest"&&slot==="shield")state.equipment.weaponL=0;if(state.character.job==="Priest"&&slot==="weaponL")state.equipment.shield=0;state.selected=old||0;msg(`${x.name}, ${slotNames[slot]} yuvasına takıldı.`,"good");render();
 }
 function unequip(slot){let id=state.equipment[slot];if(!id)return;state.equipment[slot]=0;state.selected=id;msg(`${slotNames[slot]} çıkartıldı.`);render()}
+function itemSellUnit(x){
+ const prices={"Kaba Maden Taşı":10000,"Gold Coin":1000000,"Rage Fragment":20000,"Sloth Fragment":20000,"Passion Fragment":20000,"Gluttony Fragment":20000,"Silver Gem":80000,"Red Gem":80000,"Blue Gem":80000,"Green Gem":80000,"Yellow Gem":80000,"Silver Bar":10000000,"Upgrade Scroll":60000,"Blessed Upgrade Scroll":200000,"BUS":450000,"Magic Hammer":80000,"Gold Bar":100000000,"Mining Pickaxe":200000};
+ return x.type==="gear"?400000+(Number(x.plus)||0)*300000:(prices[x.name]||30000);
+}
+function sellAllUnequipped(){
+ const equipped=new Set(equippedIds());const items=state.items.filter(x=>!equipped.has(x.id));
+ if(!items.length){msg("Satılabilecek eşya bulunmuyor.");return;}
+ const gross=items.reduce((n,x)=>n+itemSellUnit(x)*(x.stack?Math.max(0,Number(x.qty)||0):1),0);
+ const credit=Math.min(gross,Math.max(0,COIN_CAP-state.coins));
+ if(!credit){msg("Cüzdan Coins limitinde; satış yapılamadı.","bad");return;}
+ if(!confirm(`${items.length} farklı envanter kaydındaki satılabilir eşyalar topluca satılacak.
+Tahmini kazanç: ${credit.toLocaleString("tr-TR")} Coins.
+Takılı eşyalar korunacak. Devam edilsin mi?`))return;
+ let remaining=credit,removed=0;
+ for(const x of items){if(remaining<=0)break;const qty=x.stack?Math.max(0,Number(x.qty)||0):1;const unit=itemSellUnit(x);const can=Math.min(qty,Math.floor(remaining/unit));if(can<=0)continue;if(x.stack&&can<qty)x.qty-=can;else state.items=state.items.filter(a=>a.id!==x.id);remaining-=can*unit;removed+=can;}
+ const gained=credit-remaining;state.coins+=gained;if(!findItem(state.selected))state.selected=0;save();msg(`${removed} adet eşya topluca satıldı. ${gained.toLocaleString("tr-TR")} Coins kazandın.`,"good");render();
+}
 function sellSelected(){
  let x=selectedItem();if(!x)return;if(equippedIds().includes(x.id)){msg("Takılı eşyayı önce çıkartmalısın.","bad");return;}
  let prices={"Kaba Maden Taşı":10000,"Gold Coin":1000000,"Rage Fragment":20000,"Sloth Fragment":20000,"Passion Fragment":20000,"Gluttony Fragment":20000,"Silver Gem":80000,"Red Gem":80000,"Blue Gem":80000,"Green Gem":80000,"Yellow Gem":80000,"Silver Bar":10000000,"Upgrade Scroll":60000,"Blessed Upgrade Scroll":200000,"BUS":450000,"Magic Hammer":80000,"Gold Bar":100000000,"Mining Pickaxe":200000};
- let unit=x.type==="gear"?400000+x.plus*300000:(prices[x.name]||30000),qty=1;
+ let unit=itemSellUnit(x),qty=1;
  if(x.stack){let entered=prompt(`Kaç adet ${x.name} satılsın? (1-${x.qty})`,String(x.qty));if(entered===null)return;qty=Math.floor(Number(entered));if(!Number.isFinite(qty)||qty<1||qty>x.qty){msg("Geçerli bir satış miktarı gir.","bad");return;}}
  let total=unit*qty;total=Math.min(total,Math.max(0,COIN_CAP-state.coins));state.coins+=total;
  if(x.stack&&qty<x.qty)x.qty-=qty;else state.items=state.items.filter(a=>a.id!==x.id);
  if(!findItem(state.selected))state.selected=0;msg(`${x.name} x${qty} satıldı. ${total} Coins kazandın.`);render();
 }
+function jewelryBaseName(name){return String(name||"").replace(/\s*\+\d+$/," ").trim();}
+function isJewelry(x){return x&&x.type==="gear"&&["ring","earring","necklace","belt"].includes(slotFor(x));}
+function renderJewelryUpgradePanel(){
+ const equipped=new Set(equippedIds()),groups=new Map();
+ for(const x of state.items){if(!isJewelry(x)||equipped.has(x.id))continue;const name=jewelryBaseName(x.name),plus=Math.max(0,Number(x.plus)||0),key=name+"|"+plus;const g=groups.get(key)||{name,plus,items:[]};g.items.push(x);groups.set(key,g);}
+ const rows=[...groups.values()].filter(g=>g.plus<3&&g.items.length>=3);
+ return `<div class="panel" style="margin-top:12px;border-color:#80633b"><div class="row"><b>💍 TAKI BİRLEŞTİRME</b><span class="tier-tag">MAKSİMUM +3</span></div><p class="small muted">Aynı isim ve aynı seviyedeki 3 takıyı 1 Upgrade Scroll ile birleştir. Başarı oranı: +1 %100 · +2 %50 · +3 %25. Başarısızlıkta üç takı ve parşömen tüketilir.</p>${rows.length?rows.map(g=>`<div class="anvil-choice"><span><b>${esc(g.name)} +${g.plus}</b><small class="muted"> · ${g.items.length}/3 adet hazır · +${g.plus+1} şansı %${[100,50,25][g.plus]}</small></span><button class="primary" data-jewel-upgrade data-jewel-name="${esc(g.name)}" data-jewel-plus="${g.plus}">+${g.plus+1} BİRLEŞTİR</button></div>`).join(""):`<p class="small muted">Birleştirme için envanterinde aynı takıdan en az 3 adet bulunmalı. Takılı takılar hesaba katılmaz.</p>`}<p class="small muted">Gerekli malzeme: 1 adet Upgrade Scroll. Takı seviyesi +3 ile sınırlıdır.</p></div>`;
+}
+function upgradeJewelry(name,plus){
+ if(plus<0||plus>=3)return;const base=jewelryBaseName(name),equipped=new Set(equippedIds());
+ const matches=state.items.filter(x=>isJewelry(x)&&!equipped.has(x.id)&&jewelryBaseName(x.name)===base&&(Number(x.plus)||0)===plus);
+ const scroll=state.items.find(x=>x.name==="Upgrade Scroll"&&x.qty>0);
+ if(matches.length<3){msg("Birleştirme için aynı takıdan aynı seviyede 3 adet gerekli.","bad");return;}
+ if(!scroll){msg("Takı birleştirmek için Upgrade Scroll gerekli.","bad");return;}
+ const chance=[100,50,25][plus];if(!confirm(`${base} +${plus} için 3 adet takı ve 1 Upgrade Scroll kullanılacak. Başarı şansı %${chance}. Başarısızlıkta malzemeler tüketilir. Devam edilsin mi?`))return;
+ const success=Math.random()*100<chance;const consumed=matches.slice(0,3);const ids=new Set(consumed.map(x=>x.id));state.items=state.items.filter(x=>!ids.has(x.id));scroll.qty--;if(scroll.qty<=0)state.items=state.items.filter(x=>x.id!==scroll.id);
+ if(success){const sample=consumed[0],slot=slotFor(sample);state.items.push({...clone(sample),id:state.nextId++,name:base,type:"gear",slot,plus:plus+1,qty:1,stack:false});msg(`${base} +${plus+1} takısı başarıyla üretildi!`,"good");}
+ else msg(`${base} takı birleştirmesi başarısız oldu. Üç takı ve Upgrade Scroll tüketildi.`,"bad");
+ state.selected=0;save();render();
+}
 function renderAnvil(v){
- let x=selectedItem(),eligible=x&&x.type==="gear"&&!equippedIds().includes(x.id),p=eligible?x.plus:0,target=p+1,scroll=p<=2?"Upgrade Scroll":p<=5?"Blessed Upgrade Scroll":"BUS",qty=state.items.filter(a=>a.name===scroll).reduce((n,a)=>n+a.qty,0),cost=250000+p*150000,tier=eligible?upgradeTier(p):null;
+ let x=selectedItem(),eligible=x&&x.type==="gear"&&!equippedIds().includes(x.id),p=eligible?x.plus:0,target=p+1,scroll="Blessed Upgrade Scroll",qty=state.items.filter(a=>a.name===scroll).reduce((n,a)=>n+a.qty,0),cost=250000+p*150000,tier=eligible?upgradeTier(p):null;
  let gears=bag().filter(a=>a.type==="gear");
  v.innerHTML=hero("Büyülü Örs","Eşyayı örse yerleştir, seviyene uygun geliştirme parşömenini hazırla ve kaderini dene.")+
  `<div class="panel"><div class="row"><b>⚒️ Geliştirme sunağı</b><span class="tier-tag">MAGIC FORGE</span></div><div class="anvil-stage" id="forgeStage"><div class="forge-flash"></div><div class="anvil-slot"><small>GELİŞTİRİLECEK EŞYA</small>${eligible?`${icon(x)}<strong>${esc(x.name)} +${x.plus}</strong><small>${tier.name}</small>`:`<span style="font-size:34px">⚔️</span><strong>Eşya yerleştir</strong><small>Envanterinden seç</small>`}</div><div class="anvil-arrow">➜</div><div class="anvil-slot"><small>YÜKSELTME PARŞÖMENİ</small><span style="font-size:34px">📜</span><strong>${eligible?scroll:"Parşömen bekleniyor"}</strong><small>${eligible?`Stok: ${qty}`:"Eşya seçilince belirlenir"}</small></div><div class="anvil-core">✦ ᚱ ᛟ ᚷ · BÜYÜLÜ ÖRS · ᚷ ᛟ ᚱ ✦</div></div>
  <div class="anvil-actions"><div class="notice" style="margin:0"><small class="muted">SONRAKİ SEVİYE</small><div><b>${eligible?`+${target} · ${upgradeTier(target).name}`:"—"}</b></div></div><div class="notice" style="margin:0"><small class="muted">BAŞARI ŞANSI</small><div><b>${eligible?`%${rates[p]}`:"—"}</b></div></div></div>
  ${eligible?`<div class="row" style="margin-top:12px"><span class="muted small">Geliştirme bedeli</span><b>${cost.toLocaleString("tr-TR")} Coins</b></div><div class="row"><span class="muted small">Parşömen durumu</span><b class="${qty?"good":"bad"}">${qty?"Hazır":"Eksik"}</b></div>${p>=6?`<div class="risk-note">⚠ Başarısızlıkta ${esc(x.name)} +${p} tamamen yok olur. Başarı ihtimali yalnızca %${rates[p]}.</div>`:`<p class="small muted">Başarısızlıkta eşya tamamen yok olur. Her deneme parşömen ve Coins tüketir.</p>`}<button class="primary forge-button" id="upgradeBtn" style="width:100%" ${p>=10||!qty||state.coins<cost?"disabled":""}>⚒️  +${target} YÜKSELTMEYİ BAŞLAT</button>`:`<p class="small muted">Önce aşağıdaki listeden geliştirmek istediğin eşyayı örse taşı.</p>`}</div>
  <div class="panel" style="margin-top:12px"><div class="row"><b>🎒 Eşya seçimi</b><span class="small muted">${gears.length} uygun eşya</span></div>${gears.length?gears.map(a=>`<div class="anvil-choice ${eligible&&a.id===x.id?"active":""}"><span>${icon(a)} <b>${esc(a.name)} +${a.plus}</b></span><button data-anvil-item="${a.id}">${eligible&&a.id===x.id?"Örste":"Örse taşı"}</button></div>`).join(""):`<p class="small muted">Envanterinde geliştirilebilir eşya yok. Önce madenden ekipman bul.</p>`}</div>`+
- `<div class="panel" style="margin-top:12px"><b>Geliştirme oranları</b>${rates.map((r,i)=>`<div class="rate-row"><span style="width:45px">+${i} → +${i+1}</span><div class="bar"><i style="width:${r}%;background:${r>=60?"#75b58b":r>=25?"#d4a85e":"#c97868"}"></i></div><b style="width:35px;text-align:right">%${r}</b></div>`).join("")}<p class="small muted">+0–+2 Upgrade Scroll · +3–+5 Blessed Upgrade Scroll · +6–+9 BUS.</p></div>`+
+ `${renderJewelryUpgradePanel()}`+
+ `<div class="panel" style="margin-top:12px"><b>Silah ve zırh geliştirme oranları</b>${rates.map((r,i)=>`<div class="rate-row"><span style="width:45px">+${i} → +${i+1}</span><div class="bar"><i style="width:${r}%;background:${r>=60?"#75b58b":r>=25?"#d4a85e":"#c97868"}"></i></div><b style="width:35px;text-align:right">%${r}</b></div>`).join("")}<p class="small muted">Silah ve zırh geliştirmelerinde tüm seviyelerde yalnızca Blessed Upgrade Scroll kullanılır.</p></div>`+
  `<div class="panel" style="margin-top:12px"><div class="row"><b>Örs günlüğü</b><span class="small muted">Son 10 işlem</span></div>${state.upgradeLog.length?`<div class="forge-log">${state.upgradeLog.slice().reverse().map(z=>`<div class="forge-entry ${z.ok?"good":"bad"}"><span>${esc(z.text)}</span><b>${z.ok?"BAŞARILI":"YANDI"}</b></div>`).join("")}</div>`:`<p class="small muted">Henüz geliştirme işlemi yapılmadı.</p>`}</div>`;
  v.querySelectorAll("[data-anvil-item]").forEach(b=>b.onclick=()=>{state.selected=Number(b.dataset.anvilItem);render();});
+ v.querySelectorAll("[data-jewel-upgrade]").forEach(b=>b.onclick=()=>upgradeJewelry(b.dataset.jewelName,Number(b.dataset.jewelPlus)));
  let btn=$("upgradeBtn");if(btn)btn.onclick=()=>{
   if(btn.disabled||btn.dataset.busy)return;btn.dataset.busy="1";btn.disabled=true;
   const stage=$("forgeStage");if(stage)stage.classList.add("forging");
@@ -809,7 +849,7 @@ function renderAnvil(v){
 function upgradeSelected(){
  let x=selectedItem();if(!x||x.type!=="gear"){msg("Önce ekipman seçmelisin.","bad");return}
  let p=x.plus;if(p>=10){msg("Bu eşya +10 seviyesinde.");return}
- let scrollName=p<=2?"Upgrade Scroll":p<=5?"Blessed Upgrade Scroll":"BUS",scroll=state.items.find(a=>a.name===scrollName&&a.qty>0),cost=250000+p*150000;
+ let scrollName="Blessed Upgrade Scroll",scroll=state.items.find(a=>a.name===scrollName&&a.qty>0),cost=250000+p*150000;
  if(!scroll){msg(`Gerekli parşömen yok: ${scrollName}`,"bad");return}if(state.coins<cost){msg(`Yetersiz Coins. Gerekli: ${cost.toLocaleString("tr-TR")}`,"bad");return}
  if(p>=6&&!confirm(`${x.name} +${p} → +${p+1} denemesi. Başarı şansı %${rates[p]}. Başarısız olursa eşya tamamen yok olacak. Devam edilsin mi?`))return;
  const success=Math.random()*100<rates[p];state.coins-=cost;scroll.qty--;if(scroll.qty===0)state.items=state.items.filter(a=>a.id!==scroll.id);state.attempts++;
