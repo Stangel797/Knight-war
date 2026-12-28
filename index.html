@@ -234,7 +234,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
  <div class="panel"><b>Geliştirme istatistikleri</b><div class="row small" style="margin-top:10px"><span class="muted">Deneme</span><b id="attempts">2</b></div><div class="row small"><span class="muted">Başarı</span><b id="successes">1</b></div><div class="row small"><span class="muted">Başarısızlık</span><b id="failures">0</b></div><div class="row small"><span class="muted">En yüksek geliştirme</span><b id="bestPlus">+0</b></div><div class="row small"><span class="muted">Rekor eşya</span><b id="bestItem" style="text-align:right">Henüz yok</b></div></div>
  <div class="panel"><b>Oyun kaydı</b><p class="small muted">İlerlemen bu tarayıcıda otomatik saklanır. Ayrıca yedek dosyası indirebilir veya önceki yedeği yükleyebilirsin.</p><div class="two"><button id="exportSave">Yedeği indir</button><button id="importBtn">Yedek yükle</button></div><input id="importFile" type="file" accept="application/json" hidden><button class="subtle" style="width:100%;margin-top:8px" id="resetBtn">Yeni oyun başlat</button></div>
  </aside></main>
-<footer>Knight War v5.16 · Özel ganimet oranları ve Krowaz ödül sistemi</footer>
+<footer>Knight War v5.17 · Özel ganimet oranları ve Krowaz ödül sistemi</footer>
 </div>
 <script>
 "use strict";
@@ -432,7 +432,7 @@ function gearStats(name){
  if(weapon[n])return{attack:weapon[n],defense:0};
  if(n==="high class weapon")return{attack:27,defense:0};
  if(n==="high class armor")return{attack:0,defense:23};
- let tier=n.includes("holy knight")?38:n.includes("krowaz")?34:n.includes("rosetta")?31:n.includes("chitin shell")?28:n.includes("mythril")?30:n.includes("chitin")?23:20;
+ let tier=n.includes("holy knight")?38:n.includes("krowaz")?34:n.includes("rosetta")?31:n.includes("chitin shell")?28:n.includes("chitin")?23:20;
  let slot=slotFor({name});
  if(slot==="ring"||slot==="earring"||slot==="necklace"||slot==="belt")return{attack:0,defense:0};
  return{attack:0,defense:tier+(slot==="helmet"?2:slot==="gauntlets"?-2:slot==="boots"?-1:0)};
@@ -552,7 +552,7 @@ USKO_CATALOG.push(
   ["Iron Belt","belt","All Classes"],["Glass Belt","belt","All Classes"],["Skeleton Belt","belt","All Classes"],["String of Skulls","belt","All Classes"],["Elf-Metal Belt","belt","All Classes"],
   ["Lillime's Earrings","earring","All Classes"],["Secret-Silver Earring","earring","All Classes"],["Warrior Earring","earring","Warrior"],["Rogue Earring","earring","Rogue"],["Mage Earring","earring","Mage"],["Priest Earring","earring","Priest"],["Platinum Earring","earring","All Classes"],["Elf-Metal Earring","earring","All Classes"],
  ].map(a=>({name:a[0],type:"gear",class:a[2],slot:a[1],attack:0,defense:0,price:850,grade:"Unique"})),
- ...["Warrior","Rogue","Mage","Priest"].flatMap(cl=>["Chitin Shell Helmet","Chitin Shell Pauldron","Chitin Shell Pads","Chitin Shell Gauntlets","Chitin Shell Boots","Krowaz Helmet","Krowaz Pauldron","Krowaz Pads","Krowaz Gauntlets","Krowaz Boots","Mythril Helmet","Mythril Pauldron","Mythril Pads","Mythril Gauntlets","Mythril Boots"].map(part=>({name:`${cl} ${part}`,type:"gear",class:cl,attack:0,defense:cl==="Warrior"?39:cl==="Rogue"?35:cl==="Mage"?29:37,price:620,grade:"High Class"})))
+ ...["Warrior","Rogue","Mage","Priest"].flatMap(cl=>["Chitin Shell Helmet","Chitin Shell Pauldron","Chitin Shell Pads","Chitin Shell Gauntlets","Chitin Shell Boots","Krowaz Helmet","Krowaz Pauldron","Krowaz Pads","Krowaz Gauntlets","Krowaz Boots"].map(part=>({name:`${cl} ${part}`,type:"gear",class:cl,attack:0,defense:cl==="Warrior"?39:cl==="Rogue"?35:cl==="Mage"?29:37,price:620,grade:"High Class"})))
 );
 // Class-specific Unique jewelry sets: four item types, six wearable slots.
 const KW_JEWELRY_SETS={
@@ -597,10 +597,9 @@ const pools={
  ],...[
   ["Rage Fragment","material",2,2,{}],["Sloth Fragment","material",2,2,{}],["Passion Fragment","material",2,2,{}],["Gluttony Fragment","material",2,2,{}],["Silver Bar","material",10,2,{}],["Upgrade Scroll","scroll",10,1,{}],["Silver Gem","material",3,1,{}],["Red Gem","material",3,1,{}],["Blue Gem","material",3,1,{}],["Green Gem","material",2,1,{}],["Yellow Gem","material",2,1,{}],
   ["Krowaz Armor","gear",9,1,{}],["Krowaz Helmet","gear",7,1,{}],["Krowaz Gauntlets","gear",7,1,{}],["Krowaz Boots","gear",7,1,{}],
-  ["Mythril Armor","gear",7,1,{}],["Mythril Helmet","gear",6,1,{}],["Mythril Gauntlets","gear",6,1,{}],["Mythril Boots","gear",6,1,{}],
   ["Raptor","gear",9,1,{}],["Dark Vane","gear",8,1,{}],["Iron Impact","gear",8,1,{}],["Blessed Upgrade Scroll","scroll",8,1,{}],
   ["BUS","scroll",6,1,{}],["Magic Hammer","material",5,1,{}],["Gold Bar","material",3,1,{}],
-  ["High Class Weapon","gear",5,1,{}],["High Class Armor","gear",5,1,{}],["Mythril Pants","gear",4,1,{}],["Mythril Gloves","gear",4,1,{}],["Mythril Boots","gear",4,1,{}],["Dark Vane","gear",4,1,{}],["Deep Scar","gear",4,1,{}],["Totamic Spear","gear",4,1,{}],["Glave","gear",4,1,{}],["Gold Coin","material",5,1,{}],["Gold Bar","material",4,1,{}],["Silver Bar","material",4,1,{}],["Upgrade Scroll","scroll",5,1,{}]
+  ["High Class Weapon","gear",5,1,{}],["High Class Armor","gear",5,1,{}],["Dark Vane","gear",4,1,{}],["Deep Scar","gear",4,1,{}],["Totamic Spear","gear",4,1,{}],["Glave","gear",4,1,{}]
  ]]
 };
 // Normal mining loot remains in the weighted pool. Special gems, fragments, chests,
@@ -608,6 +607,9 @@ const pools={
 pools["Crystal Cave"]=pools["Crystal Cave"].filter(d=>{
  const n=String(d[0]||"");
  if(/^(Black|Green|Blue|Yellow|Red|Silver|Silvery) Gem$/i.test(n))return false;
+ if(/^(Gold Bar|Silver Bar|Gold Coin|Blessed Upgrade Scroll|Upgrade Scroll|Chitin Armor|Chitin Shell Armor)$/i.test(n))return false;
+ if(/^(Mythril|.* Mythril )/i.test(n))return false;
+ if(/Chitin|Shell/i.test(n))return false;
  if(/^Fragment of /i.test(n)||/^(Rage|Sloth|Passion|Gluttony) Fragment$/i.test(n))return false;
  if(/Treasure Chest$|^Trophy of Flame$/i.test(n))return false;
  if(knightWeaponSpec(n))return false;
@@ -621,11 +623,16 @@ for(const [name,spec] of Object.entries(KW_CHITIN_ARMOR)){
  if(name.startsWith("Krowaz "))continue;
  JOB_ARMOR_DROPS.push([name,"gear",0.9,1,{class:spec.job,slot:spec.slot,defense:spec.def,weight:spec.weight,grade:"Reverse"}]);
 }
-for(const d of JOB_ARMOR_DROPS)if(!pools["Crystal Cave"].some(x=>x[0]===d[0]))pools["Crystal Cave"].push(d);
+// Class-specific Chitin/Shell armor is represented by the explicit fixed-rate drops above.
 const SPECIAL_MINING_DROPS=[
- ["Black Gem","material",5],["Green Gem","material",4],["Blue Gem","material",3],["Yellow Gem","material",2],["Red Gem","material",1],["Silver Gem","material",0.50],
- ["Fragment of Arrogance","material",8],["Fragment of Gluttony","material",7],["Fragment of Rage","material",5],["Fragment of Sloth","material",4],["Fragment of Leechery","material",3],["Fragment of Jealousy","material",2],["Fragment of Avarice","material",1],
- ["Red Treasure Chest","box",5],["Green Treasure Chest","box",3],["Blue Treasure Chest","box",1]
+ // Gem, fragment and chest rates reduced to one-fifth of their previous values (80% reduction).
+ ["Black Gem","material",1.00],["Green Gem","material",0.80],["Blue Gem","material",0.60],["Yellow Gem","material",0.40],["Red Gem","material",0.20],["Silver Gem","material",0.10],
+ ["Fragment of Arrogance","material",1.60],["Fragment of Gluttony","material",1.40],["Fragment of Rage","material",1.00],["Fragment of Sloth","material",0.80],["Fragment of Leechery","material",0.60],["Fragment of Jealousy","material",0.40],["Fragment of Avarice","material",0.20],
+ ["Red Treasure Chest","box",1.00],["Green Treasure Chest","box",0.60],["Blue Treasure Chest","box",0.20],
+ // Requested direct mining rates.
+ ["Gold Bar","material",0.05],["Silver Bar","material",0.50],["Gold Coin","material",1.00],
+ ["Blessed Upgrade Scroll","scroll",1.00],["Upgrade Scroll","scroll",0.50],
+ ["Chitin Armor","gear",1.00],["Chitin Shell Armor","gear",0.50]
 ].map(([name,type,chance])=>[name,type,chance,1,{}]);
 const UNIQUE_REWARD_WEAPONS=["Dark Vane","Sherion","Enion Bow","Chitin Bow","Hell Breaker","Gigantic Axe","Lugias","Haunguk Sword","Dried Shield","Hell Blood","Garp","Erenion"];
 const UNIQUE_REWARD_JEWELRY=USKO_CATALOG.filter(it=>it.grade==="Unique"||it.grade==="Unique Set").map(it=>it.name);
@@ -741,7 +748,7 @@ function renderCharacterAvatar(){
  const c=state.character,job=c.job;
  const worn=k=>findItem(state.equipment[k]);
  const armor=worn("pauldron"),legs=worn("pads"),helm=worn("helmet"),wr=worn("weaponR"),wl=worn("weaponL"),shield=worn("shield");
- const family=x=>{let n=(x?.name||"").toLowerCase();return n.includes("krowaz")?"krowaz":n.includes("shell")?"shell":n.includes("mythril")?"mythril":n.includes("chitin")?"chitin":"base"};
+ const family=x=>{let n=(x?.name||"").toLowerCase();return n.includes("krowaz")?"krowaz":n.includes("shell")?"shell":n.includes("chitin")?"chitin":"base"};
  const families=[family(armor),family(legs),family(helm)].filter(x=>x!=="base");
  const dominant=families.includes("krowaz")?"krowaz":families.includes("mythril")?"mythril":families.includes("shell")?"shell":families.includes("chitin")?"chitin":"base";
  const src=AVATAR_ART[job.toLowerCase()]||AVATAR_ART.warrior;
@@ -820,7 +827,7 @@ function icon(x){
  const specialIcons={"black gem":"⚫","green gem":"🟢","blue gem":"🔵","yellow gem":"🟡","red gem":"🔴","silver gem":"💠","fragment of arrogance":"👑","fragment of gluttony":"🍖","fragment of rage":"🔥","fragment of sloth":"🐌","fragment of leechery":"🩸","fragment of jealousy":"👁️","fragment of avarice":"💰","red treasure chest":"🟥📦","green treasure chest":"🟩📦","blue treasure chest":"🟦📦","trophy of flame":"🏆"};
  if(specialIcons[n]){g=specialIcons[n];tone=n.includes("chest")||n.includes("trophy")?"box":n.includes("fragment")?"mythril":"gem";return `<span class="ico ${tone}" title="${esc(x.name)}">${g}</span>`;}
  if(x.type==="gear"){
-  tone=n.includes("mythril")?"mythril":n.includes("krowaz")?"krowaz":n.includes("shell")?"shell":n.includes("chitin")?"chitin":"weapon";
+  tone=n.includes("krowaz")?"krowaz":n.includes("shell")?"shell":n.includes("chitin")?"chitin":"weapon";
   return `<span class="ico ${tone}" title="${esc(x.name)}">${gearArt(x)}</span>`;
  }else if(x.type==="scroll"){g="📜";tone=n==="bus"?"mythril":n.includes("blessed")?"krowaz":"scroll"}
  else if(x.type==="box"){g="📦";tone="box"}else if(x.type==="tool"){g="⛏️";tone="tool"}else if(n.includes("kaba maden taşı")){g="🪨";tone="silver"}else if(n.includes("gold")){g="🟡";tone="gold"}else if(n.includes("gem")){g="💎";tone="gem"}else if(n.includes("silver")){g="🥈";tone="silver"}
@@ -829,7 +836,7 @@ function icon(x){
 function detailHTML(x){let tier=x.type==="gear"?upgradeTier(x.plus):null;return `<div class="item-detail"><div class="item-heading">${icon(x)}<h3>${esc(x.name)}</h3></div>${x.type==="gear"?`<span class="tier-tag ${tier.cls}">${tier.name}</span><b>+${x.plus}</b><p class="muted small">Saldırı: ${x.attack} · Savunma: ${x.defense}${Object.entries(itemBonuses(x.name)).map(([k,val])=>` · ${k.toUpperCase()} +${val}`).join("")}</p>${itemAllowedForJob(x)?`<button class="primary" data-equip>Karaktere tak</button>`:`<p class="small bad">Bu eşya ${esc(classForItem(x))} sınıfına ait. ${esc(state.character.job)} karakteri kuşanamaz.</p>`} <button data-anvil>Örs'e götür</button>`:`<p class="muted small">Miktar: ${x.qty}</p>${x.type==="box"?`<button class="primary" data-openbox>Kutuyu aç</button>`:x.type==="tool"?`<p class="small good">Madencilik ganimet ihtimalini %35’ten %40’a çıkarır.</p>`:""}`} <button class="danger" data-sell>NPC'ye sat</button></div>`}
 function bindDetail(v,x){if(!x)return;let e=v.querySelector("[data-equip]");if(e)e.onclick=equipSelected;let a=v.querySelector("[data-anvil]");if(a)a.onclick=()=>switchTab("anvil");let s=v.querySelector("[data-sell]");if(s)s.onclick=sellSelected;let o=v.querySelector("[data-openbox]");if(o)o.onclick=openBox;}
 function equipToSlot(id,slot){let x=findItem(id);if(!x||x.type!=="gear")return;if(!meetsRequirements(x)){msg(`Gerekli özellikler karşılanmıyor: ${requirementText(x)}.`,"bad");return;}if(!itemAllowedForJob(x)){msg(`${x.name} ${classForItem(x)} sınıfına ait.`,"bad");return;}if(!canEquipInSlot(x,slot)){msg(`${x.name}, ${state.character.job} için bu yuvaya uygun değil.` ,"bad");return;}let old=state.equipment[slot];state.equipment[slot]=x.id;state.selected=old||0;msg(`${x.name}, ${slotNames[slot]} yuvasına takıldı.`,"good");render();}
-function itemRequirements(x){const a=knightArmorSpec(x.name),s=knightWeaponSpec(x.name),job=classForItem(x),slot=slotFor(x),race=state.character.race||"Human";if(a){const main=job==="Rogue"?"dex":job==="Mage"||job==="Priest"?"int":"str";return{main,stat:a.req[main]||0,mp:a.req.mp||0,extra:Object.entries(a.req).filter(([k])=>k!==main&&k!=="mp"),level:8+Math.max(0,Number(x.plus)||0)*4,race};}const main=s?s.stat:job==="Rogue"?"dex":job==="Mage"||job==="Priest"?"int":"str";const weapon=slot==="weapon",armor=["helmet","pauldron","pads","gauntlets","boots","shield"].includes(slot);const stat=s?s.req:(weapon?(job==="Rogue"?68:job==="Mage"?66:job==="Priest"?65:70):armor?(job==="Rogue"?62:job==="Mage"?60:job==="Priest"?62:65):60)+Math.max(0,Number(x.plus)||0)*(weapon?4:3);return {main,stat,mp:s?.mpReq||0,extra:[],level:(weapon?10:armor?8:5)+Math.max(0,Number(x.plus)||0)*(weapon?5:4),race};}
+function itemRequirements(x){const a=knightArmorSpec(x.name),s=knightWeaponSpec(x.name),job=classForItem(x),slot=slotFor(x),race=state.character.race||"Human";if(["ring","earring","necklace","belt"].includes(slot))return{main:"str",stat:0,mp:0,extra:[],level:1,race};if(a){const main=job==="Rogue"?"dex":job==="Mage"||job==="Priest"?"int":"str";return{main,stat:a.req[main]||0,mp:a.req.mp||0,extra:Object.entries(a.req).filter(([k])=>k!==main&&k!=="mp"),level:8+Math.max(0,Number(x.plus)||0)*4,race};}const main=s?s.stat:job==="Rogue"?"dex":job==="Mage"||job==="Priest"?"int":"str";const weapon=slot==="weapon",armor=["helmet","pauldron","pads","gauntlets","boots","shield"].includes(slot);const stat=s?s.req:(weapon?(job==="Rogue"?68:job==="Mage"?66:job==="Priest"?65:70):armor?(job==="Rogue"?62:job==="Mage"?60:job==="Priest"?62:65):60)+Math.max(0,Number(x.plus)||0)*(weapon?4:3);return {main,stat,mp:s?.mpReq||0,extra:[],level:(weapon?10:armor?8:5)+Math.max(0,Number(x.plus)||0)*(weapon?5:4),race};}
 function meetsRequirements(x){const r=itemRequirements(x),c=state.character;return Number(c[r.main]||0)>=r.stat&&Number(c.mp||0)>=r.mp&&(r.extra||[]).every(([k,v])=>Number(c[k]||0)>=v)&&state.level>=r.level;}
 function enforceStatEquipment(){for(const k of Object.keys(slotNames)){const x=findItem(state.equipment[k]);if(x&&!meetsRequirements(x))state.equipment[k]=0;}}
 function requirementText(x){const r=itemRequirements(x);return `${r.main.toUpperCase()} ${r.stat}${(r.extra||[]).map(([k,v])=>` · ${k.toUpperCase()} ${v}`).join("")}${r.mp?` · MP ${r.mp}`:""} · Seviye ${r.level} · Irk ${r.race}`;}
