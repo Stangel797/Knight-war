@@ -219,7 +219,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
 </head>
 <body>
 <div class="wrap">
-<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 5.19</span></header>
+<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 5.20</span></header>
 <section class="stats">
  <div class="stat"><small>Seviye</small><strong id="level">4</strong><div class="xpbar"><span id="xpbar"></span></div><small id="xptext">155 / 400 XP</small></div>
  <div class="stat"><small>Coins</small><strong id="coins">20.000.000</strong></div>
@@ -234,7 +234,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
  <div class="panel"><b>Geliştirme istatistikleri</b><div class="row small" style="margin-top:10px"><span class="muted">Deneme</span><b id="attempts">2</b></div><div class="row small"><span class="muted">Başarı</span><b id="successes">1</b></div><div class="row small"><span class="muted">Başarısızlık</span><b id="failures">0</b></div><div class="row small"><span class="muted">En yüksek geliştirme</span><b id="bestPlus">+0</b></div><div class="row small"><span class="muted">Rekor eşya</span><b id="bestItem" style="text-align:right">Henüz yok</b></div></div>
  <div class="panel"><b>Oyun kaydı</b><p class="small muted">İlerlemen bu tarayıcıda otomatik saklanır. Ayrıca yedek dosyası indirebilir veya önceki yedeği yükleyebilirsin.</p><div class="two"><button id="exportSave">Yedeği indir</button><button id="importBtn">Yedek yükle</button></div><input id="importFile" type="file" accept="application/json" hidden><button class="subtle" style="width:100%;margin-top:8px" id="resetBtn">Yeni oyun başlat</button></div>
  </aside></main>
-<footer>Knight War v5.19 · Özel ganimet oranları ve Krowaz ödül sistemi</footer>
+<footer>Knight War v5.20 · Özel ganimet oranları ve Krowaz ödül sistemi</footer>
 </div>
 <script>
 "use strict";
@@ -291,7 +291,7 @@ function normalize(s){
  for(let k of Object.keys(slotNames))if(!Number.isInteger(s.equipment[k]))s.equipment[k]=0;
  const clean=[];let usedIds=new Set();let next=Math.max(1,Number(s.nextId)||1);
  for(let raw of s.items){
-  if(!raw||typeof raw.name!=="string"||!raw.name.trim())continue;
+  if(!raw||typeof raw.name!=="string"||!raw.name.trim()||raw.name==="BUS")continue;
   let x={...raw};
   const ws=knightWeaponSpec(x.name);if(x.type==="gear"&&slotFor(x)==="weapon"&&!ws)continue;
   if(x.type==="gear"&&ws){const savedPlus=Math.max(1,Math.min(10,Math.floor(Number(x.plus)||1)));Object.assign(x,knightWeaponMeta(x.name));x.name=String(x.name).replace(/\s*\+\d+$/,"");x.plus=savedPlus;x.attack=ws.attack;x.defense=ws.defense||0;}
@@ -301,7 +301,6 @@ function normalize(s){
   if(!Number.isInteger(x.id)||x.id<1||usedIds.has(x.id)){while(usedIds.has(next))next++;x.id=next++;}
   usedIds.add(x.id);next=Math.max(next,x.id+1);
   if(x.name==="Mining Pickaxe")x.type="tool";
-  if(x.name==="BUS")x.type="scroll";
   if(x.type==="gear"){const gs=scaledGearStats(x.name,x.plus);if(gs.attack||gs.defense){x.attack=gs.attack;x.defense=gs.defense;}else{x.attack=Number(x.attack)||0;x.defense=Number(x.defense)||0;}}
   if(!["material","scroll","gear","box","tool"].includes(x.type))x.type="material";
   x.qty=Math.max(1,Math.floor(Number(x.qty)||1));x.plus=Math.max(0,Math.min(10,Math.floor(Number(x.plus)||0)));
@@ -576,28 +575,36 @@ for(const [job,tiers] of Object.entries(KW_ARMOR_SETS))for(const [tier,set] of O
 const pools={
  "Crystal Cave":[...[
   ["Rage Fragment","material",5,1,{}],["Sloth Fragment","material",5,1,{}],["Passion Fragment","material",4,1,{}],["Gluttony Fragment","material",4,1,{}],["Silver Bar","material",18,1,{}],["Upgrade Scroll","scroll",17,1,{}],["Silver Gem","material",3,1,{}],["Red Gem","material",2,1,{}],["Blue Gem","material",2,1,{}],["Green Gem","material",2,1,{}],["Yellow Gem","material",1,1,{}],
-  ["Chitin Armor","gear",9,1,{}],
   ["Priest Chitin Shell Pauldron","gear",2,1,{}],["Priest Chitin Shell Pads","gear",2,1,{}],["Priest Chitin Shell Gauntlets","gear",2,1,{}],["Priest Chitin Shell Helmet","gear",2,1,{}],["Priest Chitin Shell Boots","gear",2,1,{}],
   ["Complete Robe","gear",2,1,{}],["Complete Pants","gear",2,1,{}],["Complete Helmet","gear",2,1,{}],["Complete Boots","gear",2,1,{}],["Complete Glove","gear",2,1,{}],["Chitin Helmet","gear",7,1,{}],["Chitin Gauntlets","gear",7,1,{}],["Chitin Boots","gear",7,1,{}],
-  ["Mirage Dagger","gear",8,1,{}],["Shard","gear",7,1,{}],["Blessed Upgrade Scroll","scroll",5,1,{}],["BUS","scroll",2,1,{}],
+  ["Mirage Dagger","gear",8,1,{}],["Shard","gear",7,1,{}],["Blessed Upgrade Scroll","scroll",5,1,{}],
   ["Magic Hammer","material",3,1,{}],["Gold Bar","material",1,1,{}],
   ["Chitin Pants","gear",3,1,{}],["Chitin Gloves","gear",3,1,{}],["Gold Coin","material",3,1,{}],["Silver Bar","material",4,1,{}],["Upgrade Scroll","scroll",4,1,{}]
  ],...[
   ["Rage Fragment","material",3,2,{}],["Sloth Fragment","material",3,2,{}],["Passion Fragment","material",3,2,{}],["Gluttony Fragment","material",3,2,{}],["Silver Bar","material",14,2,{}],["Upgrade Scroll","scroll",14,1,{}],["Silver Gem","material",3,1,{}],["Red Gem","material",3,1,{}],["Blue Gem","material",2,1,{}],["Green Gem","material",2,1,{}],["Yellow Gem","material",2,1,{}],
-  ["Chitin Shell Armor","gear",9,1,{}],
   ["Chitin Shell Pauldron","gear",3,1,{}],["Chitin Shell Pads","gear",3,1,{}],["Chitin Shell Helmet","gear",3,1,{}],["Chitin Shell Boots","gear",3,1,{}],["Chitin Shell Gauntlets","gear",3,1,{}],
   ["Rogue Chitin Shell Pauldron","gear",3,1,{}],["Rogue Chitin Shell Pads","gear",3,1,{}],["Rogue Chitin Shell Helmet","gear",3,1,{}],["Rogue Chitin Shell Boots","gear",3,1,{}],["Rogue Chitin Shell Gauntlets","gear",3,1,{}],["Chitin Shell Helmet","gear",7,1,{}],["Chitin Shell Gauntlets","gear",7,1,{}],["Chitin Shell Boots","gear",7,1,{}],
   ["Shard","gear",9,1,{}],["Raptor","gear",8,1,{}],["Deep Scar","gear",7,1,{}],["Blessed Upgrade Scroll","scroll",8,1,{}],
-  ["BUS","scroll",4,1,{}],["Magic Hammer","material",4,1,{}],["Gold Bar","material",2,1,{}],
+  ["Magic Hammer","material",4,1,{}],["Gold Bar","material",2,1,{}],
   ["Chitin Shell Pants","gear",3,1,{}],["Chitin Shell Gloves","gear",3,1,{}],["Chitin Shell Boots","gear",3,1,{}],["Totamic Spear","gear",3,1,{}],["Glave","gear",3,1,{}],["Iron Impact","gear",3,1,{}],["Gold Coin","material",4,1,{}],["Gold Bar","material",3,1,{}],["Upgrade Scroll","scroll",4,1,{}]
  ],...[
   ["Rage Fragment","material",2,2,{}],["Sloth Fragment","material",2,2,{}],["Passion Fragment","material",2,2,{}],["Gluttony Fragment","material",2,2,{}],["Silver Bar","material",10,2,{}],["Upgrade Scroll","scroll",10,1,{}],["Silver Gem","material",3,1,{}],["Red Gem","material",3,1,{}],["Blue Gem","material",3,1,{}],["Green Gem","material",2,1,{}],["Yellow Gem","material",2,1,{}],
   ["Krowaz Armor","gear",9,1,{}],["Krowaz Helmet","gear",7,1,{}],["Krowaz Gauntlets","gear",7,1,{}],["Krowaz Boots","gear",7,1,{}],
   ["Raptor","gear",9,1,{}],["Dark Vane","gear",8,1,{}],["Iron Impact","gear",8,1,{}],["Blessed Upgrade Scroll","scroll",8,1,{}],
-  ["BUS","scroll",6,1,{}],["Magic Hammer","material",5,1,{}],["Gold Bar","material",3,1,{}],
+  ["Magic Hammer","material",5,1,{}],["Gold Bar","material",3,1,{}],
   ["Dark Vane","gear",4,1,{}],["Deep Scar","gear",4,1,{}],["Totamic Spear","gear",4,1,{}],["Glave","gear",4,1,{}]
  ]]
 };
+// Job-specific Chitin and Chitin Shell set pieces are the only Chitin-family armor drops.
+// Each set contains five matching pieces and carries its set metadata into the inventory.
+for(const [job,tiers] of Object.entries(KW_ARMOR_SETS))for(const tier of ["C","B"]){
+ const set=tiers[tier];
+ for(const part of KW_ARMOR_PARTS){
+  const slot=({Helmet:"helmet",Pauldron:"pauldron",Pads:"pads",Gauntlets:"gauntlets",Boots:"boots"})[part];
+  const name=`${job} ${set.name} ${tier} ${part}`;
+  pools["Crystal Cave"].push([name,"gear",tier==="C"?2.2:1.4,1,{class:job,slot,armorSetId:`${job}-${tier}`,armorTier:tier}]);
+ }
+}
 // Normal mining loot remains in the weighted pool. Special gems, fragments, chests,
 // Unique equipment and Krowaz armor are handled by their dedicated drop/reward tables.
 pools["Crystal Cave"]=pools["Crystal Cave"].filter(d=>{
@@ -634,8 +641,7 @@ const SPECIAL_MINING_DROPS=[
  // Requested direct mining rates.
  ["Gold Bar","material",0.05],["Silver Bar","material",0.50],["Gold Coin","material",1.00],
  ["Blessed Upgrade Scroll","scroll",1.00],["Upgrade Scroll","scroll",0.50],
- ["Chitin Armor","gear",1.00],["Chitin Shell Armor","gear",0.50]
-].map(([name,type,chance])=>[name,type,chance,1,{}]);
+ ].map(([name,type,chance])=>[name,type,chance,1,{}]);
 const UNIQUE_REWARD_WEAPONS=["Dark Vane","Sherion","Enion Bow","Chitin Bow","Hell Breaker","Gigantic Axe","Lugias","Haunguk Sword","Dried Shield","Hell Blood","Garp","Erenion"];
 const UNIQUE_REWARD_JEWELRY=USKO_CATALOG.filter(it=>it.grade==="Unique"||it.grade==="Unique Set").map(it=>it.name);
 const KROWAZ_REWARDS=Object.keys(KW_CHITIN_ARMOR).filter(n=>/^Krowaz /i.test(n));
@@ -654,7 +660,7 @@ function rollMiningReward(){
 }
 function renderMine(v){
  const afkLimit=afkHours(),running=!!state.afk;
- v.innerHTML=hero("Madencilik","Tek maden alanında kazı yap, oyun kapalıyken de ganimet biriktir.")+
+ v.innerHTML=hero("Madencilik","Otomatik madencilik ile oyun kapalıyken de ganimet biriktir.")+
  `<div class="panel"><div class="row"><div><b>⛏️ Knight War Madeni</b><div class="small muted">Tüm seviyeler için tek ve ortak maden alanı · Kazı başına ${miningXpRate()} EXP</div></div><span class="tier-tag">${afkLimit} saat kapasite</span></div><div class="miner-scene ${running?"mining-active":""}" role="img" aria-label="Madencilik sırasında kazmasını kristale vuran zırhlı madenci">
 <svg viewBox="0 0 520 190" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -684,12 +690,11 @@ function renderMine(v){
 <path d="M350 83l8-13m-1 27l15-3m-32-24l-5-14" stroke="#a7dff2" stroke-width="3" stroke-linecap="round"/>
 <g class="miner-spark"><path d="M361 78l8-9m-7 18l12 2m-24-30l-5-11" stroke="#fff1a8" stroke-width="3" stroke-linecap="round"/><circle cx="361" cy="78" r="3" fill="#fff"/></g><circle cx="344" cy="59" r="2.5" fill="#d9f6ff"/>
 </svg><div class="miner-caption">Knight War Madeni · ${running?"Kazma kristale vuruyor!":"Kazıya hazır"}</div></div><div class="mining-dashboard"><div class="mining-metric"><small>Toplam kazı</small><b>${state.mines.toLocaleString("tr-TR")}</b></div><div class="mining-metric"><small>Son ganimet</small><b style="font-size:12px">${esc(state.lastDrop||"Henüz yok")}</b></div></div>
- ${running?`<div class="small muted row"><span>Otomatik madencilik ilerlemesi</span><b id="mineCountdown">Hesaplanıyor…</b></div><div class="mining-progress"><i id="mineProgress"></i></div><p class="small muted">Başlangıç: ${new Date(state.afk.startedAt).toLocaleString("tr-TR")} · Ganimetler doğrudan envanterine aktarılır.</p>`:`<p class="small muted">${afkLimit} saate kadar otomatik madencilik yapabilirsin. Oyunu kapatsan da süre işlemeye devam eder. İstersen tek tek kazı da yapabilirsin.</p>`}
- <div class="mining-actions"><button class="primary" id="manualMineBtn" ${running?"disabled":""}>⛏️ Tek Kazı Yap</button><button class="${running?"danger":"primary"}" id="afkBtn" ${running?"":""}>${running?"■ Madenciliği Durdur":"▶ Otomatik Madencilik"}</button></div>
- <div class="notice">${running?"Madenci çalışıyor. Her 3 saniyede bir kazı yapılıyor (dakikada 20 kazı).":"Madencilik hazır. Bir kazı yap veya otomatik madenciliği başlat."}</div>
+ ${running?`<div class="small muted row"><span>Otomatik madencilik ilerlemesi</span><b id="mineCountdown">Hesaplanıyor…</b></div><div class="mining-progress"><i id="mineProgress"></i></div><p class="small muted">Başlangıç: ${new Date(state.afk.startedAt).toLocaleString("tr-TR")} · Ganimetler doğrudan envanterine aktarılır.</p>`:`<p class="small muted">${afkLimit} saate kadar otomatik madencilik yapabilirsin. Oyunu kapatsan da süre işlemeye devam eder. Dakikada 15 kazı yapılır.</p>`}
+ <div class="mining-actions"><button class="${running?"danger":"primary"}" id="afkBtn">${running?"■ Madenciliği Durdur":"▶ Otomatik Madencilik"}</button></div>
+ <div class="notice">${running?"Madenci çalışıyor. Her 4 saniyede bir kazı yapılıyor (dakikada 15 kazı).":"Madencilik hazır. Bir kazı yap veya otomatik madenciliği başlat."}</div>
  <div class="small muted" style="margin-top:10px">Son bulunanlar</div><div class="mining-feed">${(state.miningHistory||[]).slice().reverse().map(z=>`<div class="mining-feed-row"><span>${esc(z.name)} ×${z.qty}</span><b>${new Date(z.at).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})}</b></div>`).join("")||'<div class="small muted">Henüz ganimet kaydı yok.</div>'}</div>
  <details class="loot-guide"><summary>Maden ganimetlerini göster</summary><p class="small muted">Gem, Fragment ve kutuların temel oranları listelenmiştir. Aktif Premium bu oranları Bronze +%1, Silver +%3 veya Gold +%5 oranında artırır. Artış, her ganimetin temel oranına uygulanır. Belirlediğin silah ve sınıfa özel zırh setleri dışında ekipman düşmez. Parşömenler, malzemeler ve para birimleri korunur.</p><div class="loot-list">${(()=>{const boost=({bronze:1,silver:3,gold:5}[premiumTier()]||0);return SPECIAL_MINING_DROPS.map(d=>{const adjusted=d[2]*(1+boost/100);return `<div class="loot-entry"><span>${d[0]}</span><b>%${adjusted.toLocaleString("tr-TR",{maximumFractionDigits:3})}</b></div>`}).join("")+`<div class="loot-entry"><span>Aktif Premium bonusu</span><b>+%${boost}</b></div><div class="loot-entry"><span>Diğer malzeme ve para ganimetleri</span><b>Devam ediyor</b></div>`})()}</div></details></div>`;
- $("manualMineBtn").onclick=()=>{if(state.afk){msg("Otomatik madencilik sürerken manuel kazı yapılamaz.","bad");return;}mine();};
  $("afkBtn").onclick=running?stopAfk:startAfk;
  if(running)updateMiningProgress();
 }
@@ -713,10 +718,10 @@ function stopAfk(){
 }
 function updateMiningProgress(){
  if(!state.afk)return;
- const elapsedMs=Math.max(0,Date.now()-state.afk.startedAt),done=Number(state.afk.processedAttempts)||0,limit=afkHours()*60*20;
- const remaining=Math.max(0,limit-done),pct=Math.min(100,(elapsedMs%3000)/30);
+ const elapsedMs=Math.max(0,Date.now()-state.afk.startedAt),done=Number(state.afk.processedAttempts)||0,limit=afkHours()*60*15;
+ const remaining=Math.max(0,limit-done),pct=Math.min(100,(elapsedMs%4000)/40);
  const bar=$("mineProgress"),label=$("mineCountdown");if(bar)bar.style.width=pct+"%";
- if(label)label.textContent=`${Math.floor(remaining/20/60)} sa ${Math.floor(remaining/20%60)} dk kaldı · ${done.toLocaleString('tr-TR')} kazı · 20 kazı/dk`;
+ if(label)label.textContent=`${Math.floor(remaining/15/60)} sa ${Math.floor(remaining/15%60)} dk kaldı · ${done.toLocaleString('tr-TR')} kazı · 15 kazı/dk`;
 }
 function rollMiningReward(){
  // Special Gem / Fragment / Treasure Chest rates are the listed base rates,
@@ -859,7 +864,7 @@ function equipSelected(){
 }
 function unequip(slot){let id=state.equipment[slot];if(!id)return;state.equipment[slot]=0;state.selected=id;msg(`${slotNames[slot]} çıkartıldı.`);render()}
 function itemSellUnit(x){
- const prices={"Kaba Maden Taşı":10000,"Gold Coin":1000000,"Rage Fragment":20000,"Sloth Fragment":20000,"Passion Fragment":20000,"Gluttony Fragment":20000,"Silver Gem":80000,"Red Gem":80000,"Blue Gem":80000,"Green Gem":80000,"Yellow Gem":80000,"Silver Bar":10000000,"Upgrade Scroll":10000000,"Blessed Upgrade Scroll":2500000,"BUS":450000,"Magic Hammer":80000,"Gold Bar":100000000,"Mining Pickaxe":200000};
+ const prices={"Kaba Maden Taşı":10000,"Gold Coin":1000000,"Rage Fragment":20000,"Sloth Fragment":20000,"Passion Fragment":20000,"Gluttony Fragment":20000,"Silver Gem":80000,"Red Gem":80000,"Blue Gem":80000,"Green Gem":80000,"Yellow Gem":80000,"Silver Bar":10000000,"Upgrade Scroll":10000000,"Blessed Upgrade Scroll":2500000,"Magic Hammer":80000,"Gold Bar":100000000,"Mining Pickaxe":200000};
  return x.type==="gear"?100000:(prices[x.name]||30000);
 }
 function sellAllUnequipped(){
@@ -877,7 +882,7 @@ Takılı eşyalar korunacak. Devam edilsin mi?`))return;
 }
 function sellSelected(){
  let x=selectedItem();if(!x)return;if(equippedIds().includes(x.id)){msg("Takılı eşyayı önce çıkartmalısın.","bad");return;}
- let prices={"Kaba Maden Taşı":10000,"Gold Coin":1000000,"Rage Fragment":20000,"Sloth Fragment":20000,"Passion Fragment":20000,"Gluttony Fragment":20000,"Silver Gem":80000,"Red Gem":80000,"Blue Gem":80000,"Green Gem":80000,"Yellow Gem":80000,"Silver Bar":10000000,"Upgrade Scroll":10000000,"Blessed Upgrade Scroll":2500000,"BUS":450000,"Magic Hammer":80000,"Gold Bar":100000000,"Mining Pickaxe":200000};
+ let prices={"Kaba Maden Taşı":10000,"Gold Coin":1000000,"Rage Fragment":20000,"Sloth Fragment":20000,"Passion Fragment":20000,"Gluttony Fragment":20000,"Silver Gem":80000,"Red Gem":80000,"Blue Gem":80000,"Green Gem":80000,"Yellow Gem":80000,"Silver Bar":10000000,"Upgrade Scroll":10000000,"Blessed Upgrade Scroll":2500000,"Magic Hammer":80000,"Gold Bar":100000000,"Mining Pickaxe":200000};
  let unit=itemSellUnit(x),qty=1;
  if(x.stack){let entered=prompt(`Kaç adet ${x.name} satılsın? (1-${x.qty})`,String(x.qty));if(entered===null)return;qty=Math.floor(Number(entered));if(!Number.isFinite(qty)||qty<1||qty>x.qty){msg("Geçerli bir satış miktarı gir.","bad");return;}}
  let total=unit*qty;total=Math.min(total,Math.max(0,COIN_CAP-state.coins));state.coins+=total;
@@ -1003,12 +1008,12 @@ function startAfk(){
  const req=1;
  if(state.level<req){msg(`${state.region} için ${req}. seviye gerekli.`,"bad");return}
  if(state.afk){msg("Madencilik zaten devam ediyor.");return}
- state.afk={startedAt:Date.now(),region:"Crystal Cave",processedAttempts:0};msg("Otomatik madencilik başladı. Her 3 saniyede bir, dakikada 20 kazı yapılacak. Her kazı EXP kazandırır.","good");render();
+ state.afk={startedAt:Date.now(),region:"Crystal Cave",processedAttempts:0};msg("Otomatik madencilik başladı. Her 4 saniyede bir, dakikada 15 kazı yapılacak. Her kazı EXP kazandırır.","good");render();
 }
 function processAfk(silent=false){
  if(!state.afk)return;
- const afk=state.afk,limit=afkHours()*60*20;
- const elapsedAttempts=Math.min(limit,Math.floor(Math.max(0,Date.now()-afk.startedAt)/3000));
+ const afk=state.afk,limit=afkHours()*60*15;
+ const elapsedAttempts=Math.min(limit,Math.floor(Math.max(0,Date.now()-afk.startedAt)/4000));
  const processed=Math.max(0,Number(afk.processedAttempts)||0),due=Math.max(0,elapsedAttempts-processed);
  if(!due)return;
  const oldRegion=state.region;state.region=afk.region;let found=0,missed=0,full=false;
