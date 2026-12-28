@@ -219,7 +219,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
 </head>
 <body>
 <div class="wrap">
-<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 5.9</span></header>
+<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 5.10</span></header>
 <section class="stats">
  <div class="stat"><small>Seviye</small><strong id="level">4</strong><div class="xpbar"><span id="xpbar"></span></div><small id="xptext">155 / 400 XP</small></div>
  <div class="stat"><small>Coins</small><strong id="coins">20.000.000</strong></div>
@@ -227,7 +227,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
  <div class="stat"><small>Karakter Gücü</small><strong id="power">20</strong></div>
 </section>
 <nav class="tabs" id="tabs">
- <button data-tab="character" class="active">♙ Karakter</button><button data-tab="inventory">🎒 Envanter</button><button data-tab="mine">⛏ Madencilik</button><button data-tab="anvil">⚒ Büyülü Örs</button><button data-tab="shop">♜ NPC</button><button data-tab="inn">🏨 Inn Hostes</button><button data-tab="generator">💎 Chaotic Generator</button><button data-tab="premium">✦ Premium</button>
+ <button data-tab="character" class="active">♙ Karakter</button><button data-tab="inventory">🎒 Envanter</button><button data-tab="mine">⛏ Madencilik</button><button data-tab="anvil">⚒ Büyülü Örs</button><button data-tab="shop">♜ NPC</button><button data-tab="inn">🏨 Inn Hostes</button><button data-tab="generator">💎 Chaotic Generator</button><button data-tab="premium">✦ Premium</button><button data-tab="gm" id="gmTab">⚙ Game Master</button>
 </nav>
 <main><section class="view" id="view"></section><aside class="side">
  <div class="panel"><div class="row"><b>Son işlem</b><span class="small muted" id="saveState">Otomatik kayıt açık</span></div><div class="notice" id="notice" aria-live="polite">Madene hoş geldin.</div></div>
@@ -258,6 +258,8 @@ const initialState={
  {id:4,name:"Upgrade Scroll",type:"scroll",qty:2,stack:true,plus:0,attack:0,defense:0}
  ]};
 let state=loadState();let currentTab=state.tab||"character";let bankPage=1;let generatorSelectedName="";let lastGeneratorReward="";
+let gmAuthenticated=false;
+const GM_PIN="590GM"; // İstemci tarafı PIN: gerçek güvenlik sağlamaz.
 const rates=[100,100,100,90,75,50,20,5,1,0.1];
 const slotNames={weaponR:"Sağ El / Silah",weaponL:"Sol El / Silah",shield:"Kalkan",helmet:"Kask",pauldron:"Göğüslük",pads:"Pantolon",gauntlets:"Eldiven",boots:"Ayakkabı",earringR:"Sağ Küpe",earringL:"Sol Küpe",necklace:"Kolye",belt:"Kemer",ringR:"Sağ Yüzük",ringL:"Sol Yüzük"};
 const $=id=>document.getElementById(id);
@@ -465,7 +467,7 @@ function render(){
  $("power").textContent=stats().power;$("attempts").textContent=state.attempts;$("successes").textContent=state.successes;$("failures").textContent=state.failures;$("bestPlus").textContent="+"+state.bestPlus;$("bestItem").textContent=state.bestItem;
  document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===currentTab));
  const v=$("view");v.innerHTML="";
- if(currentTab==="character")renderCharacter(v);if(currentTab==="inventory")renderInventory(v);if(currentTab==="mine")renderMine(v);if(currentTab==="anvil")renderAnvil(v);if(currentTab==="shop")renderShop(v);if(currentTab==="premium")renderPremium(v);if(currentTab==="inn")renderInn(v);if(currentTab==="generator")renderGenerator(v);
+ if(currentTab==="character")renderCharacter(v);if(currentTab==="inventory")renderInventory(v);if(currentTab==="mine")renderMine(v);if(currentTab==="anvil")renderAnvil(v);if(currentTab==="shop")renderShop(v);if(currentTab==="premium")renderPremium(v);if(currentTab==="inn")renderInn(v);if(currentTab==="generator")renderGenerator(v);if(currentTab==="gm")renderGM(v);
  save();
 }
 function hero(title,desc){return `<div class="hero"><h2>${title}</h2><p>${desc}</p></div>`}
@@ -1008,8 +1010,41 @@ function crackGeneratorItem(kind){
  lastGeneratorReward=reward;msg(`${kind} kırıldı: ${reward} kazandın.`, "good");render();
 }
 
+function gmRequire(){
+ if(gmAuthenticated)return true;
+ const pin=prompt("Game Master PIN kodunu gir:");
+ if(pin===null)return false;
+ if(pin!==GM_PIN){alert("PIN hatalı.");return false;}
+ gmAuthenticated=true;return true;
+}
+function gmAddItem(){
+ const name=$("gmItemName").value.trim(),type=$("gmItemType").value,qty=Math.max(1,Math.min(99,Number($("gmItemQty").value)||1)),plus=Math.max(0,Math.min(10,Number($("gmItemPlus").value)||0));
+ if(!name){msg("Eşya adı gir.","bad");return;}
+ const meta=gearStats(name),armor=knightArmorSpec(name),weapon=knightWeaponSpec(name);
+ if(!addLoot(name,type,qty,{attack:meta.attack||0,defense:meta.defense||0,...(weapon?knightWeaponMeta(name):{})})){msg("Envanterde yeterli boş yer yok.","bad");return;}
+ if(type==="gear"&&plus>0){let left=qty;for(const x of state.items.filter(x=>x.name===name&&x.type==="gear").reverse()){if(left<=0)break;x.plus=plus;left--;}}
+ msg(`GM: ${name} ×${qty} envantere eklendi.`,"good");render();
+}
+function gmRender(){render()}
+function renderGM(v){
+ if(!gmAuthenticated){v.innerHTML=hero("Game Master","Yönetim paneline erişmek için GM doğrulaması gerekiyor.")+`<div class="panel"><p>GM paneli bu tarayıcıdaki oyun kaydını yönetir.</p><button class="primary" id="gmLogin">GM olarak giriş yap</button></div>`;$("gmLogin").onclick=()=>{if(gmRequire())render()};return;}
+ v.innerHTML=hero("Game Master Panel","Karakter, ekonomi ve eşya yönetimi. Yapılan değişiklikler bu tarayıcıdaki kayda kaydedilir.")+
+ `<div class="two"><div class="panel"><h3>Karakter yönetimi</h3><label>Seviye (1–100)</label><input id="gmLevel" type="number" min="1" max="100" value="${state.level}"><label>EXP</label><input id="gmXp" type="number" min="0" value="${Math.floor(state.xp)}"><label>Coins</label><input id="gmCoins" type="number" min="0" max="2100000000" value="${state.coins}"><button class="primary" id="gmApplyChar">Karakter değerlerini uygula</button><hr><button id="gmStatReset">Dağıtılmış statları sıfırla</button></div>
+ <div class="panel"><h3>Eşya oluştur</h3><label>Eşya adı</label><input id="gmItemName" placeholder="Örn. Raptor / Krowaz Warrior Helmet"><label>Eşya türü</label><select id="gmItemType"><option value="gear">Silah / Zırh / Takı</option><option value="scroll">Parşömen</option><option value="material">Malzeme</option><option value="tool">Araç</option></select><div class="two"><div><label>Adet</label><input id="gmItemQty" type="number" min="1" max="99" value="1"></div><div><label>Upgrade (+)</label><input id="gmItemPlus" type="number" min="0" max="10" value="0"></div></div><button class="primary" id="gmAddItem">Eşyayı oluştur</button></div></div>
+ <div class="panel"><h3>Hızlı işlemler</h3><div class="two"><button id="gmMaxCoins">Cüzdana 2,1 milyar Coins ver</button><button id="gmGiveScroll">10 Blessed Upgrade Scroll ver</button><button id="gmClearAfk">Madenciliği durdur</button><button class="danger" id="gmLogout">GM oturumunu kapat</button></div><p class="small muted">GM yetkisi yalnızca bu açık tarayıcı oturumu için geçerlidir.</p></div>
+ <div class="panel"><h3>Envanter / depo</h3><p class="small muted">Envanter: ${bag().length}/48 · Depo: ${state.bank.length}/240</p><button class="danger" id="gmSellAll">Takılı olmayan tüm envanter eşyalarını sil</button><button class="danger" id="gmClearBank">Depodaki tüm eşyaları sil</button></div>`;
+ $("gmApplyChar").onclick=()=>{state.level=Math.max(1,Math.min(100,Number($("gmLevel").value)||1));state.xp=Math.max(0,Number($("gmXp").value)||0);state.coins=Math.max(0,Math.min(COIN_CAP,Number($("gmCoins").value)||0));msg("GM: Karakter değerleri güncellendi.","good");render()};
+ $("gmStatReset").onclick=()=>{if(confirm("Statları sıfırlamak istiyor musun?")){const c=state.character;c.str=c.dex=c.int=c.hp=c.mp=60;c.statPoints=Math.max(0,Number(c.statPoints)||0);msg("GM: Temel stat değerleri sıfırlandı.","good");render()}};
+ $("gmAddItem").onclick=gmAddItem;
+ $("gmMaxCoins").onclick=()=>{state.coins=COIN_CAP;msg("GM: Cüzdan üst limite getirildi.","good");render()};
+ $("gmGiveScroll").onclick=()=>{addLoot("Blessed Upgrade Scroll","scroll",10);msg("GM: 10 Blessed Upgrade Scroll eklendi.","good");render()};
+ $("gmClearAfk").onclick=()=>{state.afk=null;msg("GM: Otomatik madencilik durduruldu.","good");render()};
+ $("gmLogout").onclick=()=>{gmAuthenticated=false;currentTab="character";state.tab="character";render()};
+ $("gmSellAll").onclick=()=>{if(!confirm("Takılı olmayan tüm envanter eşyaları silinsin mi?"))return;const keep=new Set(equippedIds());state.items=state.items.filter(x=>keep.has(x.id));state.selected=0;msg("GM: Takılı olmayan envanter eşyaları silindi.","good");render()};
+ $("gmClearBank").onclick=()=>{if(!confirm("Depodaki tüm eşyalar silinsin mi?"))return;state.bank=[];msg("GM: Depo temizlendi.","good");render()};
+}
 function switchTab(t){currentTab=t;state.tab=t;render()}
-$("tabs").addEventListener("click",e=>{let b=e.target.closest("[data-tab]");if(b)switchTab(b.dataset.tab)});
+$("tabs").addEventListener("click",e=>{let b=e.target.closest("[data-tab]");if(b){if(b.dataset.tab==="gm"&&!gmRequire())return;switchTab(b.dataset.tab)}});
 $("exportSave").onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="dark-mine-yedek.json";a.click();URL.revokeObjectURL(url);msg("Yedek dosyası indirildi.","good")};
 $("importBtn").onclick=()=>$("importFile").click();
 $("importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let raw=JSON.parse(await f.text());if(!raw||!Array.isArray(raw.items)||typeof raw!=="object")throw Error("Geçersiz kayıt");state=normalize({...clone(initialState),...raw});currentTab=state.tab||"character";msg("Yedek başarıyla yüklendi.","good");render()}catch(err){msg("Yedek dosyası okunamadı veya biçimi geçersiz.","bad")}e.target.value=""};
