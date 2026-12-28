@@ -219,7 +219,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
 </head>
 <body>
 <div class="wrap">
-<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 5.21</span></header>
+<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 5.22</span></header>
 <section class="stats">
  <div class="stat"><small>Seviye</small><strong id="level">4</strong><div class="xpbar"><span id="xpbar"></span></div><small id="xptext">155 / 400 XP</small></div>
  <div class="stat"><small>Coins</small><strong id="coins">20.000.000</strong></div>
@@ -234,7 +234,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
  <div class="panel"><b>Geliştirme istatistikleri</b><div class="row small" style="margin-top:10px"><span class="muted">Deneme</span><b id="attempts">2</b></div><div class="row small"><span class="muted">Başarı</span><b id="successes">1</b></div><div class="row small"><span class="muted">Başarısızlık</span><b id="failures">0</b></div><div class="row small"><span class="muted">En yüksek geliştirme</span><b id="bestPlus">+0</b></div><div class="row small"><span class="muted">Rekor eşya</span><b id="bestItem" style="text-align:right">Henüz yok</b></div></div>
  <div class="panel"><b>Oyun kaydı</b><p class="small muted">İlerlemen bu tarayıcıda otomatik saklanır. Ayrıca yedek dosyası indirebilir veya önceki yedeği yükleyebilirsin.</p><div class="two"><button id="exportSave">Yedeği indir</button><button id="importBtn">Yedek yükle</button></div><input id="importFile" type="file" accept="application/json" hidden><button class="subtle" style="width:100%;margin-top:8px" id="resetBtn">Yeni oyun başlat</button></div>
  </aside></main>
-<footer>Knight War v5.21 · Özel ganimet oranları ve Krowaz ödül sistemi</footer>
+<footer>Knight War v5.22 · EXP dengesi ve ganimet oranları</footer>
 </div>
 <script>
 "use strict";
@@ -270,7 +270,8 @@ function loadState(){
 }
 function xpForNextLevel(level){return Math.ceil(Math.max(1,level)*116.36363636363636)}
 function miningXpRate(){return ({bronze:1.25,silver:1.5,gold:2}[premiumTier()]||1)}
-function awardMiningXp(){if(state.level>=100){state.level=100;state.xp=0;return 0;}const gained=miningXpRate();state.xp+=gained;while(state.level<100&&state.xp>=xpForNextLevel(state.level)){state.xp-=xpForNextLevel(state.level);state.level++;state.character.statPoints=(Number(state.character.statPoints)||0)+5;}if(state.level>=100){state.level=100;state.xp=0;}return gained}
+function miningXpLevelBonus(level=state.level){return level<=25?0.50:level<=50?0.40:level<=75?0.30:0.20}
+function awardMiningXp(){if(state.level>=100){state.level=100;state.xp=0;return 0;}const gained=miningXpRate()*(1+miningXpLevelBonus());state.xp+=gained;while(state.level<100&&state.xp>=xpForNextLevel(state.level)){state.xp-=xpForNextLevel(state.level);state.level++;state.character.statPoints=(Number(state.character.statPoints)||0)+5;}if(state.level>=100){state.level=100;state.xp=0;}return gained}
 function classForItem(x){if(!x)return "All Classes";const a=knightArmorSpec(x.name);if(a)return a.job;const s=knightWeaponSpec(x.name);if(s)return s.job.split(",")[0];let cl=x.class||"";if(cl==="Magician")cl="Mage";if(["Warrior","Rogue","Mage","Priest"].includes(cl))return cl;let n=String(x.name||"").toLowerCase();if(/^(warrior|rogue|magician|mage|priest)\\s/.test(n))return n.split(" ")[0]==="magician"?"Mage":n.split(" ")[0];return "All Classes"}
 function itemAllowedForJob(x,job=state.character.job){const s=knightWeaponSpec(x?.name);if(s)return s.job.split(",").includes(job);let cl=classForItem(x);return cl==="All Classes"||cl===job}
 function canEquipInSlot(x,slot,job=state.character.job){if(!x)return false;const g=slotFor(x),s=knightWeaponSpec(x.name);if(s){if(!s.job.split(",").includes(job))return false;if(s.hand==="shield")return slot==="shield";if(s.hand==="left")return slot==="weaponL";if(s.hand==="right")return slot==="weaponR";return slot==="weaponR"||(slot==="weaponL"&&job==="Rogue"&&/dagger|shard|vane|sherion/i.test(x.name));}if(slot==="shield")return g==="shield"&&["Priest","Warrior"].includes(job);if(slot==="weaponR")return g==="weapon";if(slot==="weaponL")return g==="weapon"&&(job==="Priest"||(job==="Rogue"&&/dagger|shard|vane|sherion/i.test(x.name)));return (g==="ring"&&slot.startsWith("ring"))||(g==="earring"&&slot.startsWith("earring"))||g===slot;}
@@ -645,6 +646,15 @@ const SPECIAL_MINING_DROPS=[
 const UNIQUE_REWARD_WEAPONS=["Dark Vane","Sherion","Enion Bow","Chitin Bow","Hell Breaker","Gigantic Axe","Lugias","Haunguk Sword","Dried Shield","Hell Blood","Garp","Erenion"];
 const UNIQUE_REWARD_JEWELRY=USKO_CATALOG.filter(it=>it.grade==="Unique"||it.grade==="Unique Set").map(it=>it.name);
 const KROWAZ_REWARDS=Object.keys(KW_CHITIN_ARMOR).filter(n=>/^Krowaz /i.test(n));
+const GENERATOR_MATERIAL_REWARDS=["Taş","Gold Coin","Silver Bar","Upgrade Scroll","Blessed Upgrade Scroll"];
+function rollGeneratorReward(kind){
+ const isGem=/Gem$/i.test(kind),isFragment=/Fragment$/i.test(kind),weaponChance=isGem?10:isFragment?15:20,jewelryChance=weaponChance;
+ const roll=Math.random()*100;
+ if(roll<0.01)return KROWAZ_REWARDS[Math.floor(Math.random()*KROWAZ_REWARDS.length)];
+ if(roll<0.01+weaponChance)return UNIQUE_REWARD_WEAPONS[Math.floor(Math.random()*UNIQUE_REWARD_WEAPONS.length)];
+ if(roll<0.01+weaponChance+jewelryChance)return UNIQUE_REWARD_JEWELRY[Math.floor(Math.random()*UNIQUE_REWARD_JEWELRY.length)];
+ return GENERATOR_MATERIAL_REWARDS[Math.floor(Math.random()*GENERATOR_MATERIAL_REWARDS.length)];
+}
 function rollMiningReward(){
  // Listed rates are exact per mining attempt and are not multiplied by Premium.
  const r=Math.random()*100;let cursor=0;
@@ -661,7 +671,7 @@ function rollMiningReward(){
 function renderMine(v){
  const afkLimit=afkHours(),running=!!state.afk;
  v.innerHTML=hero("Madencilik","Otomatik madencilik ile oyun kapalıyken de ganimet biriktir.")+
- `<div class="panel"><div class="row"><div><b>⛏️ Knight War Madeni</b><div class="small muted">Tüm seviyeler için tek ve ortak maden alanı · Kazı başına ${miningXpRate()} EXP</div></div><span class="tier-tag">${afkLimit} saat kapasite</span></div><div class="miner-scene ${running?"mining-active":""}" role="img" aria-label="Madencilik sırasında kazmasını kristale vuran zırhlı madenci">
+ `<div class="panel"><div class="row"><div><b>⛏️ Knight War Madeni</b><div class="small muted">Tüm seviyeler için tek ve ortak maden alanı · Kazı başına ${(miningXpRate()*(1+miningXpLevelBonus())).toLocaleString("tr-TR",{maximumFractionDigits:2})} EXP</div></div><span class="tier-tag">${afkLimit} saat kapasite</span></div><div class="miner-scene ${running?"mining-active":""}" role="img" aria-label="Madencilik sırasında kazmasını kristale vuran zırhlı madenci">
 <svg viewBox="0 0 520 190" xmlns="http://www.w3.org/2000/svg">
 <defs>
  <linearGradient id="cave" x2="0" y2="1"><stop stop-color="#354653"/><stop offset="1" stop-color="#17130f"/></linearGradient>
@@ -727,7 +737,8 @@ function rollMiningReward(){
  // Special Gem / Fragment / Treasure Chest rates are the listed base rates,
  // increased multiplicatively by the active Premium tier (Bronze +1%, Silver +3%, Gold +5%).
  const premiumBoost=({bronze:1,silver:3,gold:5}[premiumTier()]||0);
- const specialPool=SPECIAL_MINING_DROPS.map(d=>({...d,adjustedChance:d[2]*(1+premiumBoost/100)}));
+ const miningDropScale=name=>/Gem$/i.test(name)?0.60:/Fragment$/i.test(name)?0.65:/Treasure Chest$/i.test(name)?0.40:1;
+ const specialPool=SPECIAL_MINING_DROPS.map(d=>({...d,adjustedChance:d[2]*miningDropScale(d[0])*(1+premiumBoost/100)}));
  const specialTotal=specialPool.reduce((n,d)=>n+d.adjustedChance,0);
  let roll=Math.random()*100,cursor=0;
  for(const d of specialPool){cursor+=d.adjustedChance;if(roll<cursor){return {drop:d,pity:false};}}
@@ -944,11 +955,8 @@ function upgradeSelected(){
 }
 function openBox(){
  let x=selectedItem();if(!x||x.type!=="box"||x.qty<1)return;
- const roll=Math.random()*100;let reward;
- if(roll<0.01)reward=KROWAZ_REWARDS[Math.floor(Math.random()*KROWAZ_REWARDS.length)];
- else if(roll<50.005)reward=UNIQUE_REWARD_WEAPONS[Math.floor(Math.random()*UNIQUE_REWARD_WEAPONS.length)];
- else reward=UNIQUE_REWARD_JEWELRY[Math.floor(Math.random()*UNIQUE_REWARD_JEWELRY.length)];
- const armor=knightArmorSpec(reward),spec=knightWeaponSpec(reward),type="gear";
+ const reward=rollGeneratorReward(x.name);
+ const armor=knightArmorSpec(reward),spec=knightWeaponSpec(reward),type=(spec||armor||UNIQUE_REWARD_JEWELRY.includes(reward))?"gear":(reward.includes("Scroll")?"scroll":"material");
  const before=clone(state.items),oldNext=state.nextId,box=state.items.find(a=>a.id===x.id);box.qty--;
  if(box.qty<=0)state.items=state.items.filter(a=>a.id!==x.id);
  const catalogItem=USKO_CATALOG.find(it=>it.name===reward);const meta=spec?knightWeaponMeta(reward):{class:armor?.job||catalogItem?.class||"All Classes",slot:armor?.slot||catalogItem?.slot,setId:catalogItem?.setId,setTier:catalogItem?.setTier};
@@ -991,7 +999,7 @@ function currentDropChance(){
 function renderPremium(v){
  const active=premiumActive(),chance=currentDropChance(),tier=premiumTier();
  v.innerHTML=hero("Premium Üyelik","Premium üyelik AFK süresini, Gem / Fragment / kutu düşme oranlarını ve madencilik EXP miktarını artırır.")+
- `<div class="panel premium-status ${active?"premium-active":""}"><div class="row"><div><span class="tier-tag">${active?esc(tier.toUpperCase())+" PREMIUM":"PREMIUM YOK"}</span><h3 style="margin:8px 0 3px;color:var(--gold2)">${active?esc(tier[0].toUpperCase()+tier.slice(1))+" Premium aktif":"Normal hesap"}</h3><div class="small muted">${active?`Kalan süre: ${premiumRemaining()}`:"Premium olmadan da 2 saat AFK madencilik yapabilirsin."}</div></div><div class="premium-emblem">✦</div></div><div class="premium-rate"><div><small class="muted">Gem / Fragment / Kutu</small><b>+%${({bronze:1,silver:3,gold:5}[tier]||0)}</b></div><div><small class="muted">AFK süresi</small><b>${afkHours()} saat</b></div><div><small class="muted">EXP bonusu</small><b>x${miningXpRate()}</b></div></div></div>`+
+ `<div class="panel premium-status ${active?"premium-active":""}"><div class="row"><div><span class="tier-tag">${active?esc(tier.toUpperCase())+" PREMIUM":"PREMIUM YOK"}</span><h3 style="margin:8px 0 3px;color:var(--gold2)">${active?esc(tier[0].toUpperCase()+tier.slice(1))+" Premium aktif":"Normal hesap"}</h3><div class="small muted">${active?`Kalan süre: ${premiumRemaining()}`:"Premium olmadan da 2 saat AFK madencilik yapabilirsin."}</div></div><div class="premium-emblem">✦</div></div><div class="premium-rate"><div><small class="muted">Gem / Fragment / Kutu</small><b>+%${({bronze:1,silver:3,gold:5}[tier]||0)}</b></div><div><small class="muted">AFK süresi</small><b>${afkHours()} saat</b></div><div><small class="muted">EXP bonusu</small><b>x${miningXpRate()} +%${Math.round(miningXpLevelBonus()*100)}</b></div></div></div>`+
  `<h3 style="color:var(--gold2)">Premium seviyeleri</h3><div class="premium-packages">${PREMIUM_PACKAGES.map(p=>`<div class="panel premium-package"><span class="tier-tag">${p.tag}</span><h3>${p.name}</h3><div class="premium-price">${p.price.toLocaleString("tr-TR")} <small>Coins / 30 gün</small></div><p class="small muted">AFK madencilik: ${p.hours} saat<br>Gem / Fragment / Kutu drop bonusu: +%${p.bonus}<br>Madencilik EXP: x${p.xp}<br>100. seviye hedefi: yaklaşık ${p.days} gün</p><button class="primary" data-premium="${p.id}" style="width:100%" ${state.coins<p.price?"disabled":""}>${active?"Satın al / Süre ekle":"Satın al"}</button></div>`).join("")}</div>`+
  `<div class="notice"><b>Bilgi:</b> Premium oyun içi Coinsle alınır. Her üyelik 30 gün sürer. Daha üst veya farklı bir seviye satın aldığında yeni seviye ve süresi etkinleşir; mevcut kalan süre korunarak eklenir.</div>`;
  v.querySelectorAll("[data-premium]").forEach(b=>b.onclick=()=>purchasePremium(b.dataset.premium));
@@ -1074,18 +1082,14 @@ function renderGenerator(v){
  <div class="gen-arrow">⬇</div><div class="gen-crack-wrap"><button class="gen-crack" id="generatorCrack" ${selected?"":"disabled"}>⚒ KIRDIR ⚒</button></div></div>
  <h3 style="margin-top:16px">Ganimet seçimi</h3><p class="small muted">Kırdırmak istediğin Gem, Fragment veya kutuyu seçerek sol bölmeye yerleştir.</p>
  <div class="loot-list">${entries.map(x=>`<button class="loot-entry ${generatorSelectedName===x.name?'active':''}" data-selectgem="${esc(x.name)}">${icon(x)} ${esc(x.name)} · ${x.qty} adet ${generatorSelectedName===x.name?'✓':''}</button>`).join("")||'<div class="notice">Henüz Gem, Fragment veya kutu bulunmuyor. Madencilik yaparak elde edebilirsin.</div>'}</div>
- <div class="notice small">Gem, Fragment ve kutulardan Unique silahlar, Unique takılar veya Krowaz zırh parçaları elde edebilirsin.</div></div>`;
+ <div class="notice small">Gem: %10 silah / %10 takı; Fragment: %15 / %15; Kutu: %20 / %20. Krowaz her birinde %0,01. Kalan ihtimal normal malzemedir.</div></div>`;
  v.querySelectorAll('[data-selectgem]').forEach(b=>b.onclick=()=>{generatorSelectedName=b.dataset.selectgem;lastGeneratorReward="";render()});
  const crack=v.querySelector("#generatorCrack");if(crack)crack.onclick=()=>crackGeneratorItem(generatorSelectedName);
 }
 function crackGeneratorItem(kind){
  const stone=state.items.find(x=>x.name===kind&&x.qty>0);if(!stone){msg(`${kind} bulunmuyor.`,'bad');return;}
- const roll=Math.random()*100;let reward;
- // All special-container rewards are Unique weapons, Unique jewelry or Krowaz armor.
- if(roll<0.01)reward=KROWAZ_REWARDS[Math.floor(Math.random()*KROWAZ_REWARDS.length)];
- else if(roll<50.005)reward=UNIQUE_REWARD_WEAPONS[Math.floor(Math.random()*UNIQUE_REWARD_WEAPONS.length)];
- else reward=UNIQUE_REWARD_JEWELRY[Math.floor(Math.random()*UNIQUE_REWARD_JEWELRY.length)];
- const armor=knightArmorSpec(reward),spec=knightWeaponSpec(reward),type=(spec||armor||UNIQUE_REWARD_JEWELRY.includes(reward))?"gear":"material";
+ const reward=rollGeneratorReward(kind);
+ const armor=knightArmorSpec(reward),spec=knightWeaponSpec(reward),type=(spec||armor||UNIQUE_REWARD_JEWELRY.includes(reward))?"gear":(reward.includes("Scroll")?"scroll":"material");
  if(bag().length>=48&&!state.items.some(a=>a.name===reward&&a.stack&&a.qty<99)){msg("Envanterde ödüle yer yok. Taş/kutu tüketilmedi.","bad");return;}
  stone.qty--;if(stone.qty<=0)state.items=state.items.filter(a=>a.id!==stone.id);
  const catalogItem=USKO_CATALOG.find(it=>it.name===reward);const meta=spec?knightWeaponMeta(reward):{class:armor?.job||catalogItem?.class||"All Classes",slot:armor?.slot||catalogItem?.slot,setId:catalogItem?.setId,setTier:catalogItem?.setTier};
