@@ -220,7 +220,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
 </head>
 <body>
 <div class="wrap">
-<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 5.25</span></header>
+<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 5.26</span></header>
 <section class="stats">
  <div class="stat"><small>Seviye</small><strong id="level">4</strong><div class="xpbar"><span id="xpbar"></span></div><small id="xptext">155 / 400 XP</small></div>
  <div class="stat"><small>Coins</small><strong id="coins">20.000.000</strong></div>
@@ -235,7 +235,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
  <div class="panel"><b>Geliştirme istatistikleri</b><div class="row small" style="margin-top:10px"><span class="muted">Deneme</span><b id="attempts">2</b></div><div class="row small"><span class="muted">Başarı</span><b id="successes">1</b></div><div class="row small"><span class="muted">Başarısızlık</span><b id="failures">0</b></div><div class="row small"><span class="muted">En yüksek geliştirme</span><b id="bestPlus">+0</b></div><div class="row small"><span class="muted">Rekor eşya</span><b id="bestItem" style="text-align:right">Henüz yok</b></div></div>
  <div class="panel"><b>Oyun kaydı</b><p class="small muted">İlerlemen bu tarayıcıda otomatik saklanır. Ayrıca yedek dosyası indirebilir veya önceki yedeği yükleyebilirsin.</p><div class="two"><button id="exportSave">Yedeği indir</button><button id="importBtn">Yedek yükle</button></div><input id="importFile" type="file" accept="application/json" hidden><button class="subtle" style="width:100%;margin-top:8px" id="resetBtn">Yeni oyun başlat</button></div>
  </aside></main>
-<footer>Knight War v5.25 · Character creation, shared armor drops and gear requirements, başlangıç ekipmanları ve ganimet görselleri</footer>
+<footer>Knight War v5.26 · Character creation, shared armor drops and gear requirements, başlangıç ekipmanları ve ganimet görselleri</footer>
 </div>
 <script>
 "use strict";
@@ -300,6 +300,17 @@ function normalize(s){
  for(let raw of s.items){
   if(!raw||typeof raw.name!=="string"||!raw.name.trim()||raw.name==="BUS")continue;
   let x={...raw};
+  if(x.type==="gear"){
+   const legacy=String(x.name||""),slot=slotFor(x),part=({helmet:"Helmet",pauldron:"Pauldron",pads:"Pads",gauntlets:"Gauntlets",boots:"Boots"})[slot],lower=legacy.toLowerCase();
+   let job=null,family=null;
+   if(part){
+    if(/^priest chitin shell/.test(lower)){job="Priest";family="Chitin Shell";}else if(/^priest chitin/.test(lower)){job="Priest";family="Chitin";}
+    else if(/^rogue chitin shell/.test(lower)){job="Rogue";family="Chitin Shell";}else if(/^rogue chitin/.test(lower)){job="Rogue";family="Chitin";}
+    else if(/^chitin shell/.test(lower)){job="Warrior";family="Chitin Shell";}else if(/^chitin/.test(lower)){job="Warrior";family="Chitin";}
+    else if(/^(crimson (robe|pants|boots|gloves)|crystal helmet|complete (helmet|robe|pants|boots|glove))/.test(lower)){job="Mage";family=lower.startsWith("complete")?"Chitin Shell":"Chitin";}
+    if(job&&family)x.name=`${job} ${family} ${part}`;
+   }
+  }
   const ws=knightWeaponSpec(x.name);if(x.type==="gear"&&slotFor(x)==="weapon"&&!ws)continue;
   if(x.type==="gear"&&ws){const savedPlus=Math.max(1,Math.min(10,Math.floor(Number(x.plus)||1)));Object.assign(x,knightWeaponMeta(x.name));x.name=String(x.name).replace(/\s*\+\d+$/,"");x.plus=savedPlus;x.attack=ws.attack;x.defense=ws.defense||0;}
   if(x.class==="Magician")x.class="Mage";
@@ -448,6 +459,25 @@ const KW_CHITIN_ARMOR={
  "Priest Starter Gauntlets":{job:"Priest",slot:"gauntlets",def:4,weight:0.8,req:{int:60},bonus:{mp:1}},
  "Priest Starter Boots":{job:"Priest",slot:"boots",def:4,weight:0.8,req:{int:60},bonus:{hp:1}}
 };
+
+// Knight War v5.26: class-specific Chitin / Chitin Shell armor definitions.
+const KW_ARMOR_PART_DATA={
+ Helmet:{slot:"helmet",chitin:{Mage:22,Rogue:27,Priest:31,Warrior:35},shell:{Mage:29,Rogue:35,Priest:40,Warrior:46}},
+ Pauldron:{slot:"pauldron",chitin:{Mage:30,Rogue:36,Priest:41,Warrior:47},shell:{Mage:39,Rogue:48,Priest:55,Warrior:62}},
+ Pads:{slot:"pads",chitin:{Mage:26,Rogue:31,Priest:36,Warrior:40},shell:{Mage:34,Rogue:40,Priest:45,Warrior:52}},
+ Gauntlets:{slot:"gauntlets",chitin:{Mage:21,Rogue:25,Priest:28,Warrior:31},shell:{Mage:26,Rogue:31,Priest:35,Warrior:40}},
+ Boots:{slot:"boots",chitin:{Mage:21,Rogue:26,Priest:29,Warrior:32},shell:{Mage:27,Rogue:31,Priest:35,Warrior:40}}
+};
+const KW_ARMOR_REQ={Chitin:{Warrior:{str:120,hp:90},Rogue:{dex:120,hp:90},Priest:{str:120,hp:90},Mage:{mp:120,hp:90}},"Chitin Shell":{Warrior:{str:150,hp:100},Rogue:{dex:150,hp:100},Priest:{str:150,hp:100},Mage:{mp:150,hp:120}}};
+const KW_ARMOR_JOBS=["Mage","Rogue","Priest","Warrior"];
+const KW_ARMOR_FAMILIES=["Chitin","Chitin Shell"];
+const KW_ARMOR_PARTS_V526=["Helmet","Pauldron","Pads","Gauntlets","Boots"];
+for(const key of Object.keys(KW_CHITIN_ARMOR)){if(/chitin|shell/i.test(key))delete KW_CHITIN_ARMOR[key];}
+for(const job of KW_ARMOR_JOBS)for(const family of KW_ARMOR_FAMILIES)for(const part of KW_ARMOR_PARTS_V526){
+ const data=KW_ARMOR_PART_DATA[part],def=data[family==="Chitin"?"chitin":"shell"][job];
+ KW_CHITIN_ARMOR[`${job} ${family} ${part}`]={job,slot:data.slot,def,weight:({Helmet:7.5,Pauldron:12.6,Pads:10,Gauntlets:4.9,Boots:4.9})[part],req:{...KW_ARMOR_REQ[family][job]},bonus:{}};
+}
+
 function knightArmorSpec(name){return KW_CHITIN_ARMOR[String(name||"").replace(/\s*\+\d+$/,"").trim()]||null;}
 function gearStats(name){
  const armor=knightArmorSpec(name);if(armor)return{attack:0,defense:armor.def};
@@ -460,8 +490,8 @@ function gearStats(name){
  return{attack:0,defense:tier+(slot==="helmet"?2:slot==="gauntlets"?-2:slot==="boots"?-1:0)};
 }
 function scaledGearStats(name,plus=0){
- const base=gearStats(name),p=Math.max(0,Math.min(10,Math.floor(Number(plus)||0))),bump=p*10;
- return {attack:Math.max(0,(Number(base.attack)||0)+((Number(base.attack)||0)>0?bump:0)),defense:Math.max(0,(Number(base.defense)||0)+((Number(base.defense)||0)>0?bump:0))};
+ const base=gearStats(name),p=Math.max(0,Math.min(10,Math.floor(Number(plus)||0))),bump=p*10,armor=knightArmorSpec(name),defPct=[0,5,10,15,20,25,30,40,45,50,60][p]||0;
+ return {attack:Math.max(0,(Number(base.attack)||0)+((Number(base.attack)||0)>0?bump:0)),defense:Math.max(0,armor?Math.round((Number(base.defense)||0)*(1+defPct/100)):((Number(base.defense)||0)>0?(Number(base.defense)||0)+bump:0))};
 }
 function itemBonuses(name){
  const armor=knightArmorSpec(name);if(armor)return armor.bonus;
@@ -493,7 +523,7 @@ function upgradeTier(plus){
  return {name:"Standart",cls:""};
 }
 function logUpgrade(text,ok){state.upgradeLog.push({text,ok});state.upgradeLog=state.upgradeLog.slice(-10);}
-function stats(){let worn=equippedIds().map(findItem).filter(Boolean),c=state.character;let attack=10+worn.reduce((n,x)=>n+(Number(x.attack)||0),0)+Math.floor(Math.max(0,(Number(c.str)||0)-60)/10),defense=10+worn.reduce((n,x)=>n+(Number(x.defense)||0)+(Number(x.defBonus)||0),0)+Math.floor(Math.max(0,(Number(c.dex)||0)-60)/10),bonuses={str:0,dex:0,int:0,hp:0,mp:0};for(const x of worn){const b=itemBonuses(x.name);for(const k of Object.keys(bonuses))bonuses[k]+=Number(x[k]??(k==="mp"?b.mana:b[k])??0)||0;}
+function stats(){let worn=equippedIds().map(findItem).filter(Boolean),c=state.character;let attack=10+worn.reduce((n,x)=>n+(Number(x.attack)||0),0)+Math.floor(Math.max(0,(Number(c.str)||0)-60)/10),defense=10+worn.reduce((n,x)=>n+(Number(x.defense)||0)+(Number(x.defBonus)||0),0)+Math.floor(Math.max(0,(Number(c.dex)||0)-60)/10),bonuses={str:0,dex:0,int:0,hp:0,mp:0};for(const x of worn){const b=itemBonuses(x.name);for(const k of Object.keys(bonuses))bonuses[k]+=Number(x[k]??(k==="mp"?b.mana:b[k])??0)||0;if(x.statScrollType)bonuses[x.statScrollType]=(bonuses[x.statScrollType]||0)+statScrollBonus(x.plus);}
  const setCounts={};for(const x of worn){const m=String(x.name||"").match(/^(Warrior|Rogue|Mage|Priest) (Iron Set|Warrior Set|Sovereign Set|Dexter Set|Assassin Set|Shadow Set|Elemental Set|Archmage Set|Mystic Set|Holy Set|Guardian Set|Divine Set) ([ABC]) (Necklace|Belt|Earring|Ring)$/i);if(m){const key=`jewel-${m[1]}-${m[3]}`;setCounts[key]=(setCounts[key]||0)+1;}const a=String(x.name||"").match(/^(Warrior|Rogue|Mage|Priest) (Chitin Shell|Chitin|Krowaz) ([CBA]) (Helmet|Pauldron|Pads|Gauntlets|Boots)$/i);if(a){const key=`armor-${a[1]}-${a[3]}`;setCounts[key]=(setCounts[key]||0)+1;}}
  for(const [key,count] of Object.entries(setCounts)){const bits=key.split("-");if(bits[0]==="jewel"){const set=KW_JEWELRY_SETS[bits[1]]?.[bits[2]];if(!set)continue;const levels=count>=6?[set.bonus2,set.bonus4,set.bonus6]:count>=4?[set.bonus2,set.bonus4]:count>=2?[set.bonus2]:[];for(const bonus of levels)for(const [k,v] of Object.entries(bonus))if(k in bonuses)bonuses[k]+=v;}else{const set=KW_ARMOR_SETS[bits[1]]?.[bits[2]];if(!set)continue;const levels=count>=5?[set.bonus2,set.bonus4,set.bonus5]:count>=4?[set.bonus2,set.bonus4]:count>=2?[set.bonus2]:[];for(const bonus of levels)for(const [k,v] of Object.entries(bonus))if(k in bonuses)bonuses[k]+=v;}}
  const maxHp=100+Math.max(0,(Number(c.hp)||60)-60)*10+bonuses.hp,maxMp=100+Math.max(0,(Number(c.mp)||60)-60)*10+bonuses.mp;return{attack,defense,maxHp,maxMp,power:attack+defense+Object.values(bonuses).reduce((a,b)=>a+b,0),bonuses}}
@@ -671,28 +701,13 @@ const SPECIAL_MINING_DROPS=[
  ["Red Treasure Chest","box",1.00],["Green Treasure Chest","box",0.60],["Blue Treasure Chest","box",0.20],
  // Requested direct mining rates.
  ["Gold Bar","material",0.05],["Silver Bar","material",0.50],["Gold Coin","material",1.00],["Silver Coin","material",3.00],
- ["Blessed Upgrade Scroll","scroll",1.00],["Upgrade Scroll","scroll",0.50],
+ ["Blessed Upgrade Scroll","scroll",1.00],["Upgrade Scroll","scroll",0.50],["DEX Stat Scroll","scroll",0.20],["STR Stat Scroll","scroll",0.20],["HP Stat Scroll","scroll",0.20],["MP Stat Scroll","scroll",0.20],
  ].map(([name,type,chance])=>[name,type,chance,1,{}]);
 
 // Class-wide armor drops: 3% total Chitin + 1% total Chitin Shell per mining attempt.
 // Each family rate is distributed evenly across all 20 class/slot pieces.
 const KW_ARMOR_MINING_DROPS=[];
-for(const [job,tiers] of Object.entries(KW_ARMOR_SETS)){
- for(const tier of ["C","B"]){
-  const set=tiers[tier],family=tier==="C"?"Chitin":"Chitin Shell";
-  for(const part of KW_ARMOR_PARTS){
-   const slot=({Helmet:"helmet",Pauldron:"pauldron",Pads:"pads",Gauntlets:"gauntlets",Boots:"boots"})[part];
-   const name=`${job} ${set.name} ${tier} ${part}`;
-   const totalRate=tier==="C"?3:1;
-   KW_ARMOR_MINING_DROPS.push([name,"gear",totalRate/20,1,{
-    class:job,slot,armorSetId:`${job}-${tier}`,armorTier:tier,
-    family,groupRate:totalRate
-   }]);
-  }
- }
-}
-const UNIQUE_REWARD_WEAPONS=["Dark Vane","Sherion","Enion Bow","Chitin Bow","Hell Breaker","Gigantic Axe","Lugias","Haunguk Sword","Dried Shield","Hell Blood","Garp","Erenion"];
-const UNIQUE_REWARD_JEWELRY=USKO_CATALOG.filter(it=>it.grade==="Unique"||it.grade==="Unique Set").map(it=>it.name);
+for(const job of KW_ARMOR_JOBS)for(const family of KW_ARMOR_FAMILIES)for(const part of KW_ARMOR_PARTS_V526){const name=`${job} ${family} ${part}`,rate=family==="Chitin"?3/20:1/20,spec=knightArmorSpec(name);KW_ARMOR_MINING_DROPS.push([name,"gear",rate,1,{class:job,slot:spec.slot,defense:spec.def,armorFamily:family}]);}
 const KROWAZ_REWARDS=Object.keys(KW_CHITIN_ARMOR).filter(n=>/^Krowaz /i.test(n));
 const GENERATOR_MATERIAL_REWARDS=["Taş","Gold Coin","Silver Bar","Upgrade Scroll","Blessed Upgrade Scroll"];
 function rollGeneratorReward(kind){
@@ -711,7 +726,7 @@ function rollMiningReward(){
  // ordinary weapons/armor, scrolls and materials). Premium affects only this part.
  if(Math.random()<0.60){return {drop:["Taş","material",1,1,{}],pity:false};}
  if(Math.random()<currentDropChance()/100){
-  const pool=pools["Crystal Cave"],total=pool.reduce((n,d)=>n+d[2],0);let pick=Math.random()*total;
+  const pool=pools["Crystal Cave"].filter(d=>!/(chitin|shell)/i.test(d[0])||!!knightArmorSpec(d[0])),total=pool.reduce((n,d)=>n+d[2],0);let pick=Math.random()*total;
   const drop=pool.find(d=>{pick-=d[2];return pick<0;})||null;return {drop,pity:false};
  }
  return {drop:null,pity:false};
@@ -805,7 +820,7 @@ function rollMiningReward(){
  // increased multiplicatively by the active Premium tier (Bronze +1%, Silver +3%, Gold +5%).
  const premiumBoost=({bronze:1,silver:3,gold:5}[premiumTier()]||0);
  const miningDropScale=name=>/Gem$/i.test(name)?0.60:/Fragment$/i.test(name)?0.65:/Treasure Chest$/i.test(name)?0.40:1;
- const specialPool=[...SPECIAL_MINING_DROPS,...KW_ARMOR_MINING_DROPS].map(d=>({...d,adjustedChance:d[2]*(d[4]?.family?1:miningDropScale(d[0])*(1+premiumBoost/100))}));
+ const specialPool=[...SPECIAL_MINING_DROPS,...KW_ARMOR_MINING_DROPS].map(d=>({...d,adjustedChance:d[2]*(d[4]?.armorFamily?1:miningDropScale(d[0])*(1+premiumBoost/100))}));
  const specialTotal=specialPool.reduce((n,d)=>n+d.adjustedChance,0);
  let roll=Math.random()*100,cursor=0;
  for(const d of specialPool){cursor+=d.adjustedChance;if(roll<cursor){return {drop:d,pity:false};}}
@@ -813,7 +828,7 @@ function rollMiningReward(){
  // This keeps ordinary weapons, armor, scrolls, materials and Taş available.
  if(Math.random()<0.60){return {drop:["Taş","material",1,1,{}],pity:false};}
  if(Math.random()<currentDropChance()/100){
-  const pool=pools["Crystal Cave"],total=pool.reduce((n,d)=>n+d[2],0);let pick=Math.random()*total;
+  const pool=pools["Crystal Cave"].filter(d=>!/(chitin|shell)/i.test(d[0])||!!knightArmorSpec(d[0])),total=pool.reduce((n,d)=>n+d[2],0);let pick=Math.random()*total;
   const drop=pool.find(d=>{pick-=d[2];return pick<0;})||null;return {drop,pity:false};
  }
  return {drop:null,pity:false};
@@ -850,7 +865,7 @@ function itemTooltip(x){
 }
 function renderInventory(v){
  const b=bag(),x=selectedItem(),c=state.character;
- const detail=x?`<h3>${esc(x.name)} ${x.type==='gear'?'+'+(x.plus||0):''}</h3><p>${esc(x.grade||(x.type==='gear'?'Ekipman':'Malzeme'))}${classForItem(x)?' · '+esc(classForItem(x)):''}</p><div class="kw-v5-detail-grid">${x.type==='gear'?`<div><span>Saldırı gücü</span><b>${Number(x.attack)||0}</b></div><div><span>Savunma</span><b>${Number(x.defense)||0}</b></div><div><span>Geliştirme</span><b>+${Number(x.plus)||0}</b></div><div><span>Sınıf</span><b>${esc(classForItem(x)||'Genel')}</b></div>${(()=>{const r=itemRequirements(x),a=knightArmorSpec(x.name);return `${a?`<div><span>Ağırlık</span><b>${a.weight.toFixed(2)}</b></div>`:""}<div><span>Gerekli ${r.main.toUpperCase()}</span><b>${r.stat}</b></div>${(r.extra||[]).map(([k,v])=>`<div><span>Gerekli ${k.toUpperCase()}</span><b>${v}</b></div>`).join("")}<div><span>Gerekli seviye</span><b>${r.level}</b></div><div><span>Irk</span><b>${esc(r.race)}</b></div><div><span>Durum</span><b>${meetsRequirements(x)?'Giyilebilir':'Gereksinim eksik'}</b></div>`})()}`:`<div><span>Miktar</span><b>${x.qty||1}</b></div>`}</div><div class="kw-v5-detail-actions">${x.type==='gear'?`<button class="primary" data-equip ${meetsRequirements(x)?'':'disabled'}>KUŞAN</button>`:''}<button data-anvil>ÖRSE GİT</button><button data-sell>SAT</button></div>`:`<h3>Eşya bilgisi</h3><p>Detaylarını görmek için envanterden bir eşya seç.</p>`;
+ const detail=x?`<h3>${esc(x.name)} ${x.type==='gear'?'+'+(x.plus||0):''}</h3><p>${esc(x.grade||(x.type==='gear'?'Ekipman':'Malzeme'))}${classForItem(x)?' · '+esc(classForItem(x)):''}</p><div class="kw-v5-detail-grid">${x.type==='gear'?`<div><span>Saldırı gücü</span><b>${Number(x.attack)||0}</b></div><div><span>Savunma</span><b>${Number(x.defense)||0}</b></div><div><span>Geliştirme</span><b>+${Number(x.plus)||0}</b></div>${x.statScrollType?`<div><span>Stat Scroll</span><b>${statScrollName(x.statScrollType)} +${statScrollBonus(x.plus)}</b></div>`:""}<div><span>Sınıf</span><b>${esc(classForItem(x)||'Genel')}</b></div>${(()=>{const r=itemRequirements(x),a=knightArmorSpec(x.name);return `${a?`<div><span>Ağırlık</span><b>${a.weight.toFixed(2)}</b></div>`:""}<div><span>Gerekli ${r.main.toUpperCase()}</span><b>${r.stat}</b></div>${(r.extra||[]).map(([k,v])=>`<div><span>Gerekli ${k.toUpperCase()}</span><b>${v}</b></div>`).join("")}<div><span>Gerekli seviye</span><b>${r.level}</b></div><div><span>Irk</span><b>${esc(r.race)}</b></div><div><span>Durum</span><b>${meetsRequirements(x)?'Giyilebilir':'Gereksinim eksik'}</b></div>`})()}`:`<div><span>Miktar</span><b>${x.qty||1}</b></div>`}</div><div class="kw-v5-detail-actions">${x.type==='gear'?`<button class="primary" data-equip ${meetsRequirements(x)?'':'disabled'}>KUŞAN</button>${knightArmorSpec(x.name)&&!x.statScrollType?allowedStatScrolls(classForItem(x)).map(k=>`<button data-stat-scroll="${k}">${statScrollName(k)} SCROLL</button>`).join(''):''}`:''}<button data-anvil>ÖRSE GİT</button><button data-sell>SAT</button></div>`:`<h3>Eşya bilgisi</h3><p>Detaylarını görmek için envanterden bir eşya seç.</p>`;
  v.innerHTML=`<div class="usko-window kw-inventory-v5"><div class="usko-title"><span>⚔ KNIGHT WAR · ENVANTER</span><span>${esc(c.race)} ${esc(c.job)} · ${b.length}/48 SLOT</span></div>
  <div class="kw-v5-inventory-layout">
   <section class="kw-v5-bag"><div class="kw-v5-heading">ENVANTER <b>${b.length}/48</b></div>
@@ -912,8 +927,8 @@ function specialItemArt(name){
  if(n==="silver coin")return `<svg class="special-art coin-art" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="silverCoin" cx="32%" cy="24%"><stop stop-color="#fff"/><stop offset=".4" stop-color="#dce8f3"/><stop offset="1" stop-color="#53677d"/></radialGradient></defs><circle cx="24" cy="24" r="20" fill="url(#silverCoin)" stroke="#f8edcf" stroke-width="2"/><circle cx="24" cy="24" r="16" fill="none" stroke="#64798e" stroke-width="1.4"/><path d="M29 13c-9-4-16 1-16 7 0 8 18 4 18 12 0 6-8 9-16 5M24 10v28" fill="none" stroke="#52677d" stroke-width="2.8" stroke-linecap="round"/></svg>`;
  const chest=n.includes("treasure chest"),fragment=n.includes("fragment");
  const red=n.includes("red")||n.includes("rage")||n.includes("arrogance");
- const green=n.includes("green")||n.includes("gluttony")||n.includes("sloth");
- const blue=n.includes("blue")||n.includes("jealousy")||n.includes("leechery");
+ const green=n.includes("green")||n.includes("gluttony");
+ const blue=n.includes("blue")||n.includes("sloth")||n.includes("jealousy")||n.includes("leechery");
  const yellow=n.includes("yellow")||n.includes("avarice")||n.includes("passion");
  const silver=n.includes("silver");
  const main=red?"#f16b56":green?"#59d59a":blue?"#55baf0":yellow?"#f3cb64":silver?"#d5e4f2":"#a58af2";
@@ -935,13 +950,30 @@ function icon(x){
  else if(x.type==="box"){g="📦";tone="box"}else if(x.type==="tool"){g="⛏️";tone="tool"}else if(n.includes("kaba maden taşı")){g="🪨";tone="silver"}else if(n.includes("gold")){g="🟡";tone="gold"}else if(n.includes("gem")){g="💎";tone="gem"}else if(n.includes("silver")){g="🥈";tone="silver"}
  return `<span class="ico ${tone}" title="${esc(x.name)}">${g}</span>`;
 }
-function detailHTML(x){let tier=x.type==="gear"?upgradeTier(x.plus):null;return `<div class="item-detail"><div class="item-heading">${icon(x)}<h3>${esc(x.name)}</h3></div>${x.type==="gear"?`<span class="tier-tag ${tier.cls}">${tier.name}</span><b>+${x.plus}</b><p class="muted small">Saldırı: ${x.attack} · Savunma: ${x.defense}${Object.entries(itemBonuses(x.name)).map(([k,val])=>` · ${k.toUpperCase()} +${val}`).join("")}</p>${itemAllowedForJob(x)?`<button class="primary" data-equip>Karaktere tak</button>`:`<p class="small bad">Bu eşya ${esc(classForItem(x))} sınıfına ait. ${esc(state.character.job)} karakteri kuşanamaz.</p>`} <button data-anvil>Örs'e götür</button>`:`<p class="muted small">Miktar: ${x.qty}</p>${x.type==="box"?`<button class="primary" data-openbox>Kutuyu aç</button>`:x.type==="tool"?`<p class="small good">Madencilik ganimet ihtimalini %35’ten %40’a çıkarır.</p>`:""}`} <button class="danger" data-sell>NPC'ye sat</button></div>`}
-function bindDetail(v,x){if(!x)return;let e=v.querySelector("[data-equip]");if(e)e.onclick=equipSelected;let a=v.querySelector("[data-anvil]");if(a)a.onclick=()=>switchTab("anvil");let s=v.querySelector("[data-sell]");if(s)s.onclick=sellSelected;let o=v.querySelector("[data-openbox]");if(o)o.onclick=openBox;}
+function statScrollBonus(plus){const p=Math.max(0,Math.min(10,Math.floor(Number(plus)||0)));return [0,2,4,6,8,10,12,15,20,25,30][p]||0;}
+function allowedStatScrolls(job){return ({Warrior:["str","hp"],Rogue:["dex","hp"],Priest:["str","hp"],Mage:["mp","hp"]})[job]||[];}
+function statScrollName(stat){return ({str:"STR",dex:"DEX",hp:"HP",mp:"MP"})[stat]||String(stat).toUpperCase();}
+function applyStatScroll(itemId,stat){
+ const x=findItem(itemId);if(!x||x.type!=="gear")return;const armor=knightArmorSpec(x.name),job=classForItem(x);
+ if(!armor){msg("Stat Scroll yalnızca Chitin ve Chitin Shell zırhlarına uygulanabilir.","bad");return;}
+ if(x.statScrollType){msg("Bu zırha zaten bir Stat Scroll uygulanmış. İkinci bir tür kullanılamaz.","bad");return;}
+ if(!allowedStatScrolls(job).includes(stat)){msg(`${job} bu Stat Scroll türünü kullanamaz.`,"bad");return;}
+ const scrollName=`${statScrollName(stat)} Stat Scroll`,scroll=state.items.find(z=>z.name===scrollName&&z.qty>0);
+ if(!scroll){msg(`Envanterinde ${scrollName} bulunmuyor.`,"bad");return;}
+ scroll.qty--;if(scroll.qty<=0)state.items=state.items.filter(z=>z.id!==scroll.id);x.statScrollType=stat;
+ msg(`${scrollName} başarıyla uygulandı. ${x.name} +${x.plus} artık +${statScrollBonus(x.plus)} ${statScrollName(stat)} verir. Başarı oranı %100.`,`good`);render();
+}
+function detailHTML(x){
+ let tier=x.type==="gear"?upgradeTier(x.plus):null;const armor=x.type==="gear"?knightArmorSpec(x.name):null,job=armor?classForItem(x):"",choices=armor?allowedStatScrolls(job):[];
+ const statUI=armor?(x.statScrollType?`<p class="small good">Stat Scroll: ${statScrollName(x.statScrollType)} +${statScrollBonus(x.plus)} (upgrade ile otomatik artar)</p>`:`<div class="stat-scroll-panel"><p class="small muted">Bu zırha tek bir stat türü yükleyebilirsin. Başarı oranı %100.</p><div class="two">${choices.map(k=>`<button data-stat-scroll="${k}" class="primary">${statScrollName(k)} Scroll Uygula</button>`).join("")}</div></div>`):"";
+ return `<div class="item-detail"><div class="item-heading">${icon(x)}<h3>${esc(x.name)}</h3></div>${x.type==="gear"?`<span class="tier-tag ${tier.cls}">${tier.name}</span><b>+${x.plus}</b><p class="muted small">Saldırı: ${x.attack} · Savunma: ${x.defense}${Object.entries(itemBonuses(x.name)).map(([k,val])=>` · ${k.toUpperCase()} +${val}`).join("")}</p>${statUI}${itemAllowedForJob(x)?`<button class="primary" data-equip>Karaktere tak</button>`:`<p class="small bad">Bu eşya ${esc(classForItem(x))} sınıfına ait. ${esc(state.character.job)} karakteri kuşanamaz.</p>`} <button data-anvil>Örs'e götür</button>`:`<p class="muted small">Miktar: ${x.qty}</p>${x.type==="box"?`<button class="primary" data-openbox>Kutuyu aç</button>`:x.type==="tool"?`<p class="small good">Madencilik ganimet ihtimalini %35’ten %40’a çıkarır.</p>`:""}`} <button class="danger" data-sell>NPC'ye sat</button></div>`;
+}
+function bindDetail(v,x){if(!x)return;let e=v.querySelector("[data-equip]");if(e)e.onclick=equipSelected;let a=v.querySelector("[data-anvil]");if(a)a.onclick=()=>switchTab("anvil");let s=v.querySelector("[data-sell]");if(s)s.onclick=sellSelected;let o=v.querySelector("[data-openbox]");if(o)o.onclick=openBox;v.querySelectorAll("[data-stat-scroll]").forEach(b=>b.onclick=()=>applyStatScroll(x.id,b.dataset.statScroll));}
 function equipToSlot(id,slot){let x=findItem(id);if(!x||x.type!=="gear")return;if(!meetsRequirements(x)){msg(`Gerekli özellikler karşılanmıyor: ${requirementText(x)}.`,"bad");return;}if(!itemAllowedForJob(x)){msg(`${x.name} ${classForItem(x)} sınıfına ait.`,"bad");return;}if(!canEquipInSlot(x,slot)){msg(`${x.name}, ${state.character.job} için bu yuvaya uygun değil.` ,"bad");return;}let old=state.equipment[slot];state.equipment[slot]=x.id;state.selected=old||0;msg(`${x.name}, ${slotNames[slot]} yuvasına takıldı.`,"good");render();}
-function itemRequirements(x){const a=knightArmorSpec(x.name),s=knightWeaponSpec(x.name),job=classForItem(x),slot=slotFor(x),race=state.character.race||"Human";if(["ring","earring","necklace","belt"].includes(slot))return{main:"str",stat:0,mp:0,extra:[],level:1,race};if(a){const main=job==="Rogue"?"dex":job==="Mage"||job==="Priest"?"int":"str";return{main,stat:a.req[main]||0,mp:a.req.mp||0,extra:Object.entries(a.req).filter(([k])=>k!==main&&k!=="mp"),level:8+Math.max(0,Number(x.plus)||0)*4,race};}const main=s?s.stat:job==="Rogue"?"dex":job==="Mage"||job==="Priest"?"int":"str";const weapon=slot==="weapon",armor=["helmet","pauldron","pads","gauntlets","boots","shield"].includes(slot);const stat=s?s.req:(weapon?(job==="Rogue"?68:job==="Mage"?66:job==="Priest"?65:70):armor?(job==="Rogue"?62:job==="Mage"?60:job==="Priest"?62:65):60)+Math.max(0,Number(x.plus)||0)*(weapon?4:3);return {main,stat,mp:s?.mpReq||0,extra:[],level:(weapon?10:armor?8:5)+Math.max(0,Number(x.plus)||0)*(weapon?5:4),race};}
+function itemRequirements(x){const a=knightArmorSpec(x.name),s=knightWeaponSpec(x.name),job=classForItem(x),slot=slotFor(x),race=state.character.race||"Human";if(["ring","earring","necklace","belt"].includes(slot))return{main:"str",stat:0,mp:0,extra:[],level:1,race};if(a){const main=job==="Rogue"?"dex":job==="Mage"?"mp":"str";return{main,stat:a.req[main]||0,mp:0,extra:Object.entries(a.req).filter(([k])=>k!==main),level:1,race};}const main=s?s.stat:job==="Rogue"?"dex":job==="Mage"||job==="Priest"?"int":"str";const weapon=slot==="weapon",armor=["helmet","pauldron","pads","gauntlets","boots","shield"].includes(slot);const stat=s?s.req:(weapon?(job==="Rogue"?68:job==="Mage"?66:job==="Priest"?65:70):armor?(job==="Rogue"?62:job==="Mage"?60:job==="Priest"?62:65):60)+Math.max(0,Number(x.plus)||0)*(weapon?4:3);return {main,stat,mp:s?.mpReq||0,extra:[],level:(weapon?10:armor?8:5)+Math.max(0,Number(x.plus)||0)*(weapon?5:4),race};}
 function meetsRequirements(x){const r=itemRequirements(x),c=state.character;return Number(c[r.main]||0)>=r.stat&&Number(c.mp||0)>=r.mp&&(r.extra||[]).every(([k,v])=>Number(c[k]||0)>=v);}
 function enforceStatEquipment(){for(const k of Object.keys(slotNames)){const x=findItem(state.equipment[k]);if(x&&!meetsRequirements(x))state.equipment[k]=0;}}
-function requirementText(x){const r=itemRequirements(x);return `${r.main.toUpperCase()} ${r.stat}${(r.extra||[]).map(([k,v])=>` · ${k.toUpperCase()} ${v}`).join("")}${r.mp?` · MP ${r.mp}`:""} · Irk ${r.race}`;}
+function requirementText(x){const r=itemRequirements(x);return `${r.main.toUpperCase()} ${r.stat}${(r.extra||[]).map(([k,v])=>` · ${k.toUpperCase()} ${v}`).join("")}`;}
 function equipSelected(){
  let x=selectedItem();if(!x||x.type!=="gear"){msg("Takmak için ekipman seçmelisin.","bad");return}
  if(!itemAllowedForJob(x)){msg(`${x.name}, ${classForItem(x)} sınıfına ait; ${state.character.job} kuşanamaz.`,"bad");return}
