@@ -217,20 +217,30 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
 .anvil-slot .ico .gear-art-image{width:42px;height:42px}
 
 
-/* Knight War v5.27 */
-.kw-mine-immersive{position:relative;min-height:390px;border:1px solid #5b503e;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#52616a 0%,#28333a 28%,#151b20 68%,#090d11 100%);box-shadow:inset 0 0 100px #000b,0 14px 34px #0008;margin:12px 0}
-.kw-mine-immersive:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b1118aa 0%,transparent 35%,#090b10 100%),repeating-linear-gradient(112deg,transparent 0 54px,#d5e7f008 55px 57px);pointer-events:none}
-.kw-mine-immersive .mine-rock{position:absolute;inset:0;background:radial-gradient(ellipse at 10% 15%,#657078 0 2%,transparent 28%),radial-gradient(ellipse at 90% 12%,#4b5962 0 3%,transparent 30%),linear-gradient(165deg,transparent 30%,#090d11 31% 100%);clip-path:polygon(0 0,100% 0,100% 75%,82% 66%,70% 82%,50% 69%,30% 84%,14% 70%,0 83%)}
-.mine-crystal{position:absolute;bottom:18%;width:58px;height:110px;filter:drop-shadow(0 0 18px #63d8ff99);background:linear-gradient(110deg,#b8f4ff,#2b86b9 45%,#123c5b);clip-path:polygon(50% 0,82% 24%,100% 76%,58% 100%,10% 78%,0 35%)}
-.mine-crystal.c1{left:13%;transform:scale(.75)}.mine-crystal.c2{right:15%;height:145px;width:75px}.mine-crystal.c3{right:28%;height:68px;width:36px;opacity:.7}
-.mine-miner{position:absolute;left:50%;bottom:10%;width:110px;height:190px;transform:translateX(-50%);filter:drop-shadow(0 12px 8px #000b)}
-.mine-head{position:absolute;left:35px;top:18px;width:42px;height:48px;border-radius:45%;background:linear-gradient(135deg,#d4c29a,#4c5553 55%,#171d22);border:3px solid #9b8965;box-shadow:0 0 0 7px #202a2c}
-.mine-body{position:absolute;left:20px;top:68px;width:72px;height:110px;border-radius:25px 25px 10px 10px;background:linear-gradient(90deg,#18252a,#8b9a8d 48%,#27353a);border:3px solid #a18b60;clip-path:polygon(18% 0,82% 0,100% 85%,78% 100%,22% 100%,0 85%)}
-.mine-pick{position:absolute;z-index:2;left:54%;top:17%;height:155px;width:9px;background:linear-gradient(90deg,#6b4324,#d1a46a,#59351c);border-radius:8px;transform:rotate(42deg);transform-origin:bottom;box-shadow:0 0 0 1px #20170f}
-.mine-pick:after{content:"";position:absolute;top:-8px;left:-27px;width:62px;height:14px;border-radius:10px;background:linear-gradient(#e7eff0,#5e7279);transform:rotate(-12deg)}
-.kw-mine-immersive.active .mine-pick{animation:kwPick .85s ease-in-out infinite}.kw-mine-immersive.active .mine-miner{animation:kwMiner .85s ease-in-out infinite}
-@keyframes kwPick{0%,100%{transform:rotate(42deg)}48%{transform:rotate(-22deg)}68%{transform:rotate(55deg)}}@keyframes kwMiner{0%,100%{translate:0 0}50%{translate:0 5px}}
-.mine-label{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:#d9e8ed;font-size:12px;letter-spacing:2px;text-shadow:0 2px 6px #000}
+/* Knight War v5.28 — Crystal Cave immersive mining */
+.kw-mine-immersive{position:relative;isolation:isolate;min-height:430px;margin:12px 0;border:1px solid #52616a;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#526d79 0%,#263d49 25%,#17232b 58%,#090e13 100%);box-shadow:inset 0 0 90px #000d,0 16px 38px #0009}
+.kw-mine-immersive:before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(180deg,#08101899,transparent 22%,transparent 65%,#05090edb),radial-gradient(ellipse at center,transparent 35%,#02060999 100%)}
+.kw-mine-immersive:after{content:"";position:absolute;inset:0;z-index:1;opacity:.3;pointer-events:none;background:repeating-linear-gradient(118deg,transparent 0 46px,#d7f5ff0a 47px 49px)}
+.mine-cave-back{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 8%,#8aaab2 0,transparent 24%),linear-gradient(180deg,#1b303b,#17242b 55%,#10171b)}
+.mine-cave-ridge{position:absolute;inset:0;background:linear-gradient(150deg,#65737a,#26343b 38%,#111a20 70%);clip-path:polygon(0 0,100% 0,100% 28%,91% 20%,82% 34%,72% 19%,60% 31%,49% 14%,37% 29%,25% 17%,14% 32%,0 18%);filter:drop-shadow(0 12px 12px #000)}
+.mine-rock{position:absolute;z-index:2;left:-4%;right:-4%;bottom:-8%;height:54%;background:linear-gradient(165deg,#59636a 0%,#303b40 20%,#151d22 58%,#080d11 100%);clip-path:polygon(0 35%,12% 22%,24% 31%,36% 12%,49% 29%,62% 9%,77% 26%,89% 13%,100% 30%,100% 100%,0 100%);box-shadow:inset 0 18px 35px #b5d5df22}
+.mine-glow{position:absolute;z-index:1;left:18%;right:18%;bottom:14%;height:42%;background:radial-gradient(ellipse,#63d8f655,transparent 68%);filter:blur(14px);animation:mineGlow28 4s ease-in-out infinite alternate}
+.mine-crystal{position:absolute;z-index:3;bottom:17%;width:65px;height:130px;background:linear-gradient(105deg,#e2fbff 0%,#76d8ee 18%,#2586aa 48%,#10394e 78%,#8deaff);clip-path:polygon(48% 0,78% 17%,100% 72%,62% 100%,12% 83%,0 31%);filter:drop-shadow(0 0 14px #65dfffaa);box-shadow:inset 8px 0 12px #fff8}
+.mine-crystal:after{content:"";position:absolute;inset:8% 48% 18% 18%;background:linear-gradient(180deg,#fff9,transparent);clip-path:polygon(0 0,100% 18%,55% 100%)}
+.mine-crystal.c1{left:10%;height:105px;width:52px;transform:rotate(-8deg)}.mine-crystal.c2{right:12%;height:165px;width:82px}.mine-crystal.c3{right:29%;height:76px;width:39px;opacity:.8}.mine-crystal.c4{left:27%;height:62px;width:32px;opacity:.65}
+.mine-miner{position:absolute;z-index:4;left:50%;bottom:9%;width:145px;height:220px;transform:translateX(-50%);filter:drop-shadow(0 15px 12px #000c)}
+.mine-head{position:absolute;left:51px;top:22px;width:45px;height:48px;border:3px solid #82745a;border-radius:43% 43% 48% 48%;background:linear-gradient(135deg,#d6c39b,#6d756e 48%,#202a2c);box-shadow:0 0 0 7px #202b2d,inset 0 0 10px #fff5}
+.mine-body{position:absolute;left:31px;top:76px;width:88px;height:132px;border:3px solid #9c855c;border-radius:24px 24px 12px 12px;background:linear-gradient(90deg,#172329,#53666a 34%,#9b9b82 52%,#34434a 78%,#10191e);clip-path:polygon(18% 0,82% 0,100% 86%,78% 100%,22% 100%,0 86%);box-shadow:inset 0 0 20px #0009}
+.mine-arm{position:absolute;right:-3px;top:83px;width:27px;height:90px;border-radius:15px;background:linear-gradient(90deg,#1c2a30,#a18d6a,#303a3a);transform:rotate(-25deg);transform-origin:top center}
+.mine-pick{position:absolute;z-index:6;left:55%;top:18%;height:190px;width:11px;border-radius:8px;background:linear-gradient(90deg,#392617,#d6ad72 45%,#674222);transform:rotate(35deg);transform-origin:bottom center;box-shadow:0 2px 5px #000}
+.mine-pick:after{content:"";position:absolute;top:-8px;left:-34px;width:78px;height:17px;border-radius:12px;background:linear-gradient(180deg,#e7f2f1,#61747a 55%,#28343a);box-shadow:0 2px 5px #000}
+.mine-scene-top{position:absolute;z-index:7;top:13px;left:13px;right:13px;display:flex;justify-content:space-between;gap:8px}.mine-scene-chip{padding:6px 9px;border:1px solid #b4d4df66;border-radius:7px;background:#07131bbd;color:#d9f5ff;font-size:10px;letter-spacing:1px;text-shadow:0 1px 3px #000}
+.mine-label{position:absolute;z-index:7;left:0;right:0;bottom:12px;text-align:center;color:#d9f3f7;font-size:11px;letter-spacing:2px;text-shadow:0 2px 8px #000}
+.kw-mine-immersive.active .mine-pick{animation:kwPick28 1s cubic-bezier(.4,0,.2,1) infinite}.kw-mine-immersive.active .mine-miner{animation:kwMiner28 1s ease-in-out infinite}.kw-mine-immersive.active .mine-crystal{animation:crystalPulse28 1s ease-in-out infinite}
+@keyframes kwPick28{0%,15%{transform:rotate(28deg)}42%{transform:rotate(-24deg)}57%{transform:rotate(48deg)}72%,100%{transform:rotate(28deg)}}@keyframes kwMiner28{0%,100%{translate:0 0}48%,58%{translate:0 5px}}@keyframes mineGlow28{to{opacity:.55;transform:scale(1.12)}}@keyframes crystalPulse28{0%,48%,100%{filter:brightness(1) drop-shadow(0 0 12px #65dfff88)}56%{filter:brightness(1.8) drop-shadow(0 0 24px #b4f5ff)}}
+.mining-dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}.mining-metric{padding:9px 8px;background:#17120f;border:1px solid #493a2a;border-radius:9px;text-align:center;min-width:0}.mining-metric small{display:block;color:var(--muted);font-size:10px}.mining-metric b{display:block;color:var(--gold2);font-size:17px;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}.mining-progress{height:8px;border-radius:99px;background:#3a3026;overflow:hidden;margin:8px 0 4px}.mining-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6e9eae,#d5b16b);border-radius:99px;transition:width .3s}.mining-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.mining-actions button{min-height:46px}.mining-feed{display:grid;gap:5px;margin-top:8px}.mining-feed-row{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;background:#17120f;border:1px solid #3a3026;border-radius:7px;font-size:11px}.mining-feed-row b{color:var(--gold2);font-weight:600}
+@media(max-width:620px){.kw-mine-immersive{min-height:350px}.mine-miner{transform:translateX(-50%) scale(.82);transform-origin:bottom center}.mine-crystal.c2{right:7%}.mine-crystal.c1{left:6%}.mine-scene-chip{font-size:9px;padding:5px 6px}.mining-actions{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.kw-mine-immersive *{animation:none!important;transition:none!important}}
 .kw-sale-list{display:grid;gap:7px;margin-top:12px}.kw-sale-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:9px;border:1px solid #493a2a;border-radius:9px;background:#1b1712}.kw-sale-row small{display:block;color:var(--muted)}
 .kw-sale-total{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px;background:#30251a;border:1px solid #73552f;border-radius:10px;margin-top:12px}
 .kw-inv-switch{display:flex;gap:7px;margin:10px 0}.kw-inv-switch button.active{border-color:var(--gold);background:#49361f;color:#fff}
@@ -241,7 +251,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
 </head>
 <body>
 <div class="wrap">
-<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 5.27</span></header>
+<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 5.28</span></header>
 <section class="stats">
  <div class="stat"><small>Seviye</small><strong id="level">4</strong><div class="xpbar"><span id="xpbar"></span></div><small id="xptext">155 / 400 XP</small></div>
  <div class="stat"><small>Coins</small><strong id="coins">20.000.000</strong></div>
@@ -256,7 +266,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
  <div class="panel"><b>Geliştirme istatistikleri</b><div class="row small" style="margin-top:10px"><span class="muted">Deneme</span><b id="attempts">2</b></div><div class="row small"><span class="muted">Başarı</span><b id="successes">1</b></div><div class="row small"><span class="muted">Başarısızlık</span><b id="failures">0</b></div><div class="row small"><span class="muted">En yüksek geliştirme</span><b id="bestPlus">+0</b></div><div class="row small"><span class="muted">Rekor eşya</span><b id="bestItem" style="text-align:right">Henüz yok</b></div></div>
  <div class="panel"><b>Oyun kaydı</b><p class="small muted">İlerlemen bu tarayıcıda otomatik saklanır. Ayrıca yedek dosyası indirebilir veya önceki yedeği yükleyebilirsin.</p><div class="two"><button id="exportSave">Yedeği indir</button><button id="importBtn">Yedek yükle</button></div><input id="importFile" type="file" accept="application/json" hidden><button class="subtle" style="width:100%;margin-top:8px" id="resetBtn">Yeni oyun başlat</button></div>
  </aside></main>
-<footer>Knight War v5.27 · Geliştirilmiş madencilik, EXP dengesi ve seçmeli toplu satış</footer>
+<footer>Knight War v5.28 · Geliştirilmiş madencilik, EXP dengesi ve seçmeli toplu satış</footer>
 </div>
 <script>
 "use strict";
@@ -757,10 +767,12 @@ function rollMiningReward(){
 function renderMine(v){
  const afkLimit=afkHours(),running=!!state.afk;
  v.innerHTML=hero("Madencilik","Otomatik madencilik ile oyun kapalıyken de ganimet biriktir.")+
- `<div class="panel"><div class="row"><div><b>⛏️ Knight War Madeni</b><div class="small muted">Tüm seviyeler için tek ve ortak maden alanı · Kazı başına ${(miningXpRate()*(1+miningXpLevelBonus())).toLocaleString("tr-TR",{maximumFractionDigits:2})} EXP</div></div><span class="tier-tag">${afkLimit} saat kapasite</span></div><div class="kw-mine-immersive ${running?"active":""}" role="img" aria-label="Kristal mağarası ve kazı yapan madenci">
-<div class="mine-rock"></div><i class="mine-crystal c1"></i><i class="mine-crystal c2"></i><i class="mine-crystal c3"></i>
-<div class="mine-miner"><span class="mine-head"></span><span class="mine-body"></span></div><div class="mine-pick"></div>
-<div class="mine-label">CRYSTAL CAVE · ${running?"MADENCİLİK DEVAM EDİYOR":"KAZI ALANI"}</div></div><div class="mining-dashboard"><div class="mining-metric"><small>Toplam kazı</small><b>${state.mines.toLocaleString("tr-TR")}</b></div><div class="mining-metric"><small>Son ganimet</small><b style="font-size:12px">${esc(state.lastDrop||"Henüz yok")}</b></div></div>
+ `<div class="panel"><div class="row"><div><b>⛏️ Knight War Madeni</b><div class="small muted">Tüm seviyeler için tek ve ortak maden alanı · Kazı başına ${(miningXpRate()*(1+miningXpLevelBonus())).toLocaleString("tr-TR",{maximumFractionDigits:2})} EXP</div></div><span class="tier-tag">${afkLimit} saat kapasite</span></div><div class="kw-mine-immersive ${running?"active":""}" role="img" aria-label="Derinlik hissi veren Crystal Cave kristal mağarası ve kazı yapan madenci">
+<div class="mine-cave-back"></div><div class="mine-cave-ridge"></div><div class="mine-glow"></div><div class="mine-rock"></div>
+<i class="mine-crystal c1"></i><i class="mine-crystal c2"></i><i class="mine-crystal c3"></i><i class="mine-crystal c4"></i>
+<div class="mine-miner"><span class="mine-head"></span><span class="mine-body"></span><span class="mine-arm"></span></div><div class="mine-pick"></div>
+<div class="mine-scene-top"><span class="mine-scene-chip">✦ CRYSTAL CAVE</span><span class="mine-scene-chip">${running?"⛏ KAZI SÜRÜYOR":"◆ MADEN ALANI"}</span></div>
+<div class="mine-label">THE FORGOTTEN CRYSTAL CHAMBER</div></div><div class="mining-dashboard"><div class="mining-metric"><small>Toplam kazı</small><b>${state.mines.toLocaleString("tr-TR")}</b></div><div class="mining-metric"><small>Son ganimet</small><b style="font-size:12px">${esc(state.lastDrop||"Henüz yok")}</b></div></div>
  ${running?`<div class="small muted row"><span>Otomatik madencilik ilerlemesi</span><b id="mineCountdown">Hesaplanıyor…</b></div><div class="mining-progress"><i id="mineProgress"></i></div><p class="small muted">Başlangıç: ${new Date(state.afk.startedAt).toLocaleString("tr-TR")} · Ganimetler doğrudan envanterine aktarılır.</p>`:`<p class="small muted">${afkLimit} saate kadar otomatik madencilik yapabilirsin. Oyunu kapatsan da süre işlemeye devam eder. Dakikada 30 kazı yapılır.</p>`}
  <div class="mining-actions"><button class="${running?"danger":"primary"}" id="afkBtn">${running?"■ Madenciliği Durdur":"▶ Otomatik Madencilik"}</button></div>
  <div class="notice">${running?"Madenci çalışıyor. Her 2 saniyede bir kazı yapılıyor (dakikada 30 kazı).":"Madencilik hazır. Bir kazı yap veya otomatik madenciliği başlat."}</div>
