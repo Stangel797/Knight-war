@@ -217,9 +217,11 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
 .anvil-slot .ico .gear-art-image{width:42px;height:42px}
 
 
-/* Knight War v5.29 — Animated Crystal Mine */
+/* Knight War v5.30 — Animated Crystal Mine & Generator Fix */
 .kw-mine-immersive{position:relative;isolation:isolate;min-height:430px;margin:12px 0;border:1px solid #52616a;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#526d79 0%,#263d49 25%,#17232b 58%,#090e13 100%);box-shadow:inset 0 0 90px #000d,0 16px 38px #0009}
+.kw-mine-immersive{height:clamp(270px,42vw,390px);min-height:0;aspect-ratio:3/2}
 .kw-mine-animated-art{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+@media(max-width:620px){.kw-mine-immersive{height:clamp(250px,68vw,310px);min-height:0;aspect-ratio:3/2}}
 .kw-mine-immersive{background:#07111b}
 .kw-mine-immersive:before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(180deg,#08101899,transparent 22%,transparent 65%,#05090edb),radial-gradient(ellipse at center,transparent 35%,#02060999 100%)}
 .kw-mine-immersive:after{content:"";position:absolute;inset:0;z-index:1;opacity:.3;pointer-events:none;background:repeating-linear-gradient(118deg,transparent 0 46px,#d7f5ff0a 47px 49px)}
@@ -253,7 +255,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
 </head>
 <body>
 <div class="wrap">
-<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 5.29</span></header>
+<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 5.30</span></header>
 <section class="stats">
  <div class="stat"><small>Seviye</small><strong id="level">4</strong><div class="xpbar"><span id="xpbar"></span></div><small id="xptext">155 / 400 XP</small></div>
  <div class="stat"><small>Coins</small><strong id="coins">20.000.000</strong></div>
@@ -268,7 +270,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
  <div class="panel"><b>Geliştirme istatistikleri</b><div class="row small" style="margin-top:10px"><span class="muted">Deneme</span><b id="attempts">2</b></div><div class="row small"><span class="muted">Başarı</span><b id="successes">1</b></div><div class="row small"><span class="muted">Başarısızlık</span><b id="failures">0</b></div><div class="row small"><span class="muted">En yüksek geliştirme</span><b id="bestPlus">+0</b></div><div class="row small"><span class="muted">Rekor eşya</span><b id="bestItem" style="text-align:right">Henüz yok</b></div></div>
  <div class="panel"><b>Oyun kaydı</b><p class="small muted">İlerlemen bu tarayıcıda otomatik saklanır. Ayrıca yedek dosyası indirebilir veya önceki yedeği yükleyebilirsin.</p><div class="two"><button id="exportSave">Yedeği indir</button><button id="importBtn">Yedek yükle</button></div><input id="importFile" type="file" accept="application/json" hidden><button class="subtle" style="width:100%;margin-top:8px" id="resetBtn">Yeni oyun başlat</button></div>
  </aside></main>
-<footer>Knight War v5.29 · Geliştirilmiş madencilik, EXP dengesi ve seçmeli toplu satış</footer>
+<footer>Knight War v5.30 · Geliştirilmiş madencilik, EXP dengesi ve seçmeli toplu satış</footer>
 </div>
 <script>
 "use strict";
@@ -745,12 +747,18 @@ const KW_ARMOR_MINING_DROPS=[];
 for(const job of KW_ARMOR_JOBS)for(const family of KW_ARMOR_FAMILIES)for(const part of KW_ARMOR_PARTS_V526){const name=`${job} ${family} ${part}`,rate=family==="Chitin"?3/20:1/20,spec=knightArmorSpec(name);KW_ARMOR_MINING_DROPS.push([name,"gear",rate,1,{class:job,slot:spec.slot,defense:spec.def,armorFamily:family}]);}
 const KROWAZ_REWARDS=Object.keys(KW_CHITIN_ARMOR).filter(n=>/^Krowaz /i.test(n));
 const GENERATOR_MATERIAL_REWARDS=["Taş","Gold Coin","Silver Bar","Upgrade Scroll","Blessed Upgrade Scroll"];
+const UNIQUE_REWARD_WEAPONS=["Raptor","Dark Vane","Shard","Mirage Dagger","Hell Breaker","Codex Gigas","Smite Hammer","Windforce","Scorpion Scythe","Hepa's Exceptional Raptor","Hepa's Exceptional Elixir Staff"];
+const UNIQUE_REWARD_JEWELRY=USKO_CATALOG.filter(it=>it.grade==="Unique"&&it.type==="gear").map(it=>it.name);
+
 function rollGeneratorReward(kind){
- const isGem=/Gem$/i.test(kind),isFragment=/Fragment$/i.test(kind),weaponChance=isGem?10:isFragment?15:20,jewelryChance=weaponChance;
+ const n=String(kind||"");
+ const isGem=/Gem$/i.test(n),isFragment=/Fragment of /i.test(n)||/Fragment$/i.test(n),isChest=/Treasure Chest$/i.test(n);
+ const weaponChance=isGem?10:isFragment?15:isChest?20:20;
+ const jewelryChance=weaponChance;
  const roll=Math.random()*100;
- if(roll<0.01)return KROWAZ_REWARDS[Math.floor(Math.random()*KROWAZ_REWARDS.length)];
- if(roll<0.01+weaponChance)return UNIQUE_REWARD_WEAPONS[Math.floor(Math.random()*UNIQUE_REWARD_WEAPONS.length)];
- if(roll<0.01+weaponChance+jewelryChance)return UNIQUE_REWARD_JEWELRY[Math.floor(Math.random()*UNIQUE_REWARD_JEWELRY.length)];
+ if(roll<0.01&&KROWAZ_REWARDS.length)return KROWAZ_REWARDS[Math.floor(Math.random()*KROWAZ_REWARDS.length)];
+ if(roll<0.01+weaponChance&&UNIQUE_REWARD_WEAPONS.length)return UNIQUE_REWARD_WEAPONS[Math.floor(Math.random()*UNIQUE_REWARD_WEAPONS.length)];
+ if(roll<0.01+weaponChance+jewelryChance&&UNIQUE_REWARD_JEWELRY.length)return UNIQUE_REWARD_JEWELRY[Math.floor(Math.random()*UNIQUE_REWARD_JEWELRY.length)];
  return GENERATOR_MATERIAL_REWARDS[Math.floor(Math.random()*GENERATOR_MATERIAL_REWARDS.length)];
 }
 function rollMiningReward(){
@@ -1240,14 +1248,19 @@ function renderGenerator(v){
  const crack=v.querySelector("#generatorCrack");if(crack)crack.onclick=()=>crackGeneratorItem(generatorSelectedName);
 }
 function crackGeneratorItem(kind){
- const stone=state.items.find(x=>x.name===kind&&x.qty>0);if(!stone){msg(`${kind} bulunmuyor.`,'bad');return;}
+ const stone=state.items.find(x=>x.name===kind&&Number(x.qty)>0);
+ if(!stone){msg(`${kind} bulunmuyor.`,"bad");return;}
  const reward=rollGeneratorReward(kind);
- const armor=knightArmorSpec(reward),spec=knightWeaponSpec(reward),type=(spec||armor||UNIQUE_REWARD_JEWELRY.includes(reward))?"gear":(reward.includes("Scroll")?"scroll":"material");
- if(bag().length>=48&&!state.items.some(a=>a.name===reward&&a.stack&&a.qty<99)){msg("Envanterde ödüle yer yok. Taş/kutu tüketilmedi.","bad");return;}
- stone.qty--;if(stone.qty<=0)state.items=state.items.filter(a=>a.id!==stone.id);
- const catalogItem=USKO_CATALOG.find(it=>it.name===reward);const meta=spec?knightWeaponMeta(reward):{class:armor?.job||catalogItem?.class||"All Classes",slot:armor?.slot||catalogItem?.slot,setId:catalogItem?.setId,setTier:catalogItem?.setTier};
- addLoot(reward,type,1,meta);
- lastGeneratorReward=reward;msg(`${kind} açıldı: ${reward} kazandın.`, "good");render();
+ const armor=knightArmorSpec(reward),spec=knightWeaponSpec(reward),catalogItem=USKO_CATALOG.find(it=>it.name===reward);
+ const type=(spec||armor||UNIQUE_REWARD_JEWELRY.includes(reward)||catalogItem?.type==="gear")?"gear":(reward.includes("Scroll")?"scroll":"material");
+ const meta=spec?knightWeaponMeta(reward):{class:armor?.job||catalogItem?.class||"All Classes",slot:armor?.slot||catalogItem?.slot,setId:catalogItem?.setId,setTier:catalogItem?.setTier};
+ // Add the reward first. If the inventory is full, keep the input item untouched.
+ if(!addLoot(reward,type,1,meta)){msg("Envanterde ödüle yer yok. Taş/kutu tüketilmedi.","bad");return;}
+ stone.qty--;
+ if(stone.qty<=0)state.items=state.items.filter(a=>a.id!==stone.id);
+ lastGeneratorReward=reward;
+ msg(`${kind} açıldı: ${reward} kazandın.`,"good");
+ render();
 }
 
 function gmRequire(){
