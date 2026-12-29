@@ -220,7 +220,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
 </head>
 <body>
 <div class="wrap">
-<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 5.24</span></header>
+<header><div><h1>KNIGHT WAR</h1><div class="subtitle">MADENCİLİK · GANİMET · BÜYÜLÜ ÖRS</div></div><span class="version">HTML Sürümü 5.25</span></header>
 <section class="stats">
  <div class="stat"><small>Seviye</small><strong id="level">4</strong><div class="xpbar"><span id="xpbar"></span></div><small id="xptext">155 / 400 XP</small></div>
  <div class="stat"><small>Coins</small><strong id="coins">20.000.000</strong></div>
@@ -235,7 +235,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 0}
  <div class="panel"><b>Geliştirme istatistikleri</b><div class="row small" style="margin-top:10px"><span class="muted">Deneme</span><b id="attempts">2</b></div><div class="row small"><span class="muted">Başarı</span><b id="successes">1</b></div><div class="row small"><span class="muted">Başarısızlık</span><b id="failures">0</b></div><div class="row small"><span class="muted">En yüksek geliştirme</span><b id="bestPlus">+0</b></div><div class="row small"><span class="muted">Rekor eşya</span><b id="bestItem" style="text-align:right">Henüz yok</b></div></div>
  <div class="panel"><b>Oyun kaydı</b><p class="small muted">İlerlemen bu tarayıcıda otomatik saklanır. Ayrıca yedek dosyası indirebilir veya önceki yedeği yükleyebilirsin.</p><div class="two"><button id="exportSave">Yedeği indir</button><button id="importBtn">Yedek yükle</button></div><input id="importFile" type="file" accept="application/json" hidden><button class="subtle" style="width:100%;margin-top:8px" id="resetBtn">Yeni oyun başlat</button></div>
  </aside></main>
-<footer>Knight War v5.24 · Character creation, shared armor drops and gear requirements, başlangıç ekipmanları ve ganimet görselleri</footer>
+<footer>Knight War v5.25 · Character creation, shared armor drops and gear requirements, başlangıç ekipmanları ve ganimet görselleri</footer>
 </div>
 <script>
 "use strict";
@@ -673,6 +673,24 @@ const SPECIAL_MINING_DROPS=[
  ["Gold Bar","material",0.05],["Silver Bar","material",0.50],["Gold Coin","material",1.00],["Silver Coin","material",3.00],
  ["Blessed Upgrade Scroll","scroll",1.00],["Upgrade Scroll","scroll",0.50],
  ].map(([name,type,chance])=>[name,type,chance,1,{}]);
+
+// Class-wide armor drops: 3% total Chitin + 1% total Chitin Shell per mining attempt.
+// Each family rate is distributed evenly across all 20 class/slot pieces.
+const KW_ARMOR_MINING_DROPS=[];
+for(const [job,tiers] of Object.entries(KW_ARMOR_SETS)){
+ for(const tier of ["C","B"]){
+  const set=tiers[tier],family=tier==="C"?"Chitin":"Chitin Shell";
+  for(const part of KW_ARMOR_PARTS){
+   const slot=({Helmet:"helmet",Pauldron:"pauldron",Pads:"pads",Gauntlets:"gauntlets",Boots:"boots"})[part];
+   const name=`${job} ${set.name} ${tier} ${part}`;
+   const totalRate=tier==="C"?3:1;
+   KW_ARMOR_MINING_DROPS.push([name,"gear",totalRate/20,1,{
+    class:job,slot,armorSetId:`${job}-${tier}`,armorTier:tier,
+    family,groupRate:totalRate
+   }]);
+  }
+ }
+}
 const UNIQUE_REWARD_WEAPONS=["Dark Vane","Sherion","Enion Bow","Chitin Bow","Hell Breaker","Gigantic Axe","Lugias","Haunguk Sword","Dried Shield","Hell Blood","Garp","Erenion"];
 const UNIQUE_REWARD_JEWELRY=USKO_CATALOG.filter(it=>it.grade==="Unique"||it.grade==="Unique Set").map(it=>it.name);
 const KROWAZ_REWARDS=Object.keys(KW_CHITIN_ARMOR).filter(n=>/^Krowaz /i.test(n));
@@ -734,7 +752,7 @@ function renderMine(v){
  <div class="mining-actions"><button class="${running?"danger":"primary"}" id="afkBtn">${running?"■ Madenciliği Durdur":"▶ Otomatik Madencilik"}</button></div>
  <div class="notice">${running?"Madenci çalışıyor. Her 4 saniyede bir kazı yapılıyor (dakikada 15 kazı).":"Madencilik hazır. Bir kazı yap veya otomatik madenciliği başlat."}</div>
  <div class="small muted" style="margin-top:10px">Son bulunanlar</div><div class="mining-feed">${(state.miningHistory||[]).slice().reverse().map(z=>`<div class="mining-feed-row"><span>${esc(z.name)} ×${z.qty}</span><b>${new Date(z.at).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})}</b></div>`).join("")||'<div class="small muted">Henüz ganimet kaydı yok.</div>'}</div>
- <details class="loot-guide"><summary>Maden ganimetlerini göster</summary><p class="small muted">Gem, Fragment ve kutuların temel oranları listelenmiştir. Aktif Premium bu oranları Bronze +%1, Silver +%3 veya Gold +%5 oranında artırır. Artış, her ganimetin temel oranına uygulanır. Belirlediğin silah ve sınıfa özel zırh setleri dışında ekipman düşmez. Parşömenler, malzemeler ve para birimleri korunur.</p><div class="loot-list">${(()=>{const boost=({bronze:1,silver:3,gold:5}[premiumTier()]||0);return SPECIAL_MINING_DROPS.map(d=>{const adjusted=d[2]*(1+boost/100);return `<div class="loot-entry"><span>${d[0]}</span><b>%${adjusted.toLocaleString("tr-TR",{maximumFractionDigits:3})}</b></div>`}).join("")+`<div class="loot-entry"><span>Aktif Premium bonusu</span><b>+%${boost}</b></div><div class="loot-entry"><span>Diğer malzeme ve para ganimetleri</span><b>Devam ediyor</b></div>`})()}</div></details></div>`;
+ <details class="loot-guide"><summary>Maden ganimetlerini göster</summary><p class="small muted">Gem, Fragment ve kutu oranlarına Premium bonusu uygulanır. Chitin ve Chitin Shell oranları ise tüm sınıflar ve zırh parçaları arasında ortak havuz olarak dağıtılır; sınıf kısıtlaması olmadan herkes düşürebilir.</p><div class="loot-list">${(()=>{const boost=({bronze:1,silver:3,gold:5}[premiumTier()]||0);return SPECIAL_MINING_DROPS.map(d=>{const adjusted=d[2]*(1+boost/100);return `<div class="loot-entry"><span>${d[0]}</span><b>%${adjusted.toLocaleString("tr-TR",{maximumFractionDigits:3})}</b></div>`}).join("")+`<div class="loot-entry"><span>Chitin zırh ailesi (toplam)</span><b>%3</b></div><div class="loot-entry"><span>Chitin Shell zırh ailesi (toplam)</span><b>%1</b></div>`+KW_ARMOR_MINING_DROPS.map(d=>`<div class="loot-entry"><span>${d[0]}</span><b>%${d[2].toLocaleString("tr-TR",{maximumFractionDigits:3})}</b></div>`).join("")+`<div class="loot-entry"><span>Aktif Premium bonusu (Gem/Fragment/Kutu)</span><b>+%${boost}</b></div><div class="loot-entry"><span>Diğer malzeme ve para ganimetleri</span><b>Devam ediyor</b></div>`})()}</div></details></div>`;
  $("afkBtn").onclick=running?stopAfk:startAfk;
  if(running)updateMiningProgress();
 }
@@ -787,7 +805,7 @@ function rollMiningReward(){
  // increased multiplicatively by the active Premium tier (Bronze +1%, Silver +3%, Gold +5%).
  const premiumBoost=({bronze:1,silver:3,gold:5}[premiumTier()]||0);
  const miningDropScale=name=>/Gem$/i.test(name)?0.60:/Fragment$/i.test(name)?0.65:/Treasure Chest$/i.test(name)?0.40:1;
- const specialPool=SPECIAL_MINING_DROPS.map(d=>({...d,adjustedChance:d[2]*miningDropScale(d[0])*(1+premiumBoost/100)}));
+ const specialPool=[...SPECIAL_MINING_DROPS,...KW_ARMOR_MINING_DROPS].map(d=>({...d,adjustedChance:d[2]*(d[4]?.family?1:miningDropScale(d[0])*(1+premiumBoost/100))}));
  const specialTotal=specialPool.reduce((n,d)=>n+d.adjustedChance,0);
  let roll=Math.random()*100,cursor=0;
  for(const d of specialPool){cursor+=d.adjustedChance;if(roll<cursor){return {drop:d,pity:false};}}
@@ -891,13 +909,18 @@ function gearArt(x){
 }
 function specialItemArt(name){
  const n=String(name||"").toLowerCase();
- if(n==="silver coin")return `<svg class="special-art coin-art" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="silverCoin" cx="35%" cy="28%"><stop stop-color="#fff"/><stop offset=".42" stop-color="#cbd6e2"/><stop offset="1" stop-color="#586b80"/></radialGradient></defs><circle cx="24" cy="24" r="20" fill="url(#silverCoin)" stroke="#f3e8c9" stroke-width="2"/><circle cx="24" cy="24" r="15.5" fill="none" stroke="#536477" stroke-width="1.5"/><path d="M27.5 14.5c-7-2-12 2-12 6 0 7 16 4 16 11 0 5-7 8-14 5M24 11v26" fill="none" stroke="#52677d" stroke-width="2.5" stroke-linecap="round"/><path d="M11 17q2-7 9-9" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/></svg>`;
- const chest=n.includes("treasure chest"),fragment=n.includes("fragment"),silver=n.includes("silver"),red=n.includes("red"),green=n.includes("green"),blue=n.includes("blue"),yellow=n.includes("yellow");
- const main=red?"#e56b58":green?"#62bd8b":blue?"#68b8e8":yellow?"#e8c36b":silver?"#c9d5e3":"#8b83d8";
- const dark=red?"#682c2b":green?"#20523d":blue?"#204c70":yellow?"#705323":silver?"#46566b":"#3c315f";
- if(chest)return `<svg class="special-art chest-art" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="chestA${red?'r':green?'g':'b'}" x2="0" y2="1"><stop stop-color="${main}"/><stop offset="1" stop-color="${dark}"/></linearGradient><linearGradient id="metalChest" x2="1" y2="1"><stop stop-color="#f8e5aa"/><stop offset="1" stop-color="#8d6631"/></linearGradient></defs><path d="M7 19 10 10Q24 3 38 10l3 9v22H7Z" fill="url(#chestA${red?'r':green?'g':'b'})" stroke="#d8c69b" stroke-width="1.5"/><path d="M8 19h32v21H8z" fill="${dark}" stroke="#e6c98e" stroke-width="1.5"/><path d="M21 20h6v20h-6z" fill="url(#metalChest)"/><path d="M7 19h34v5H7z" fill="url(#metalChest)"/><rect x="19" y="27" width="10" height="9" rx="2" fill="#17130f" stroke="#f5d58d"/><path d="m24 28 3 3-3 3-3-3z" fill="${main}" stroke="#fff0c5"/></svg>`;
- if(fragment)return `<svg class="special-art fragment-art" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="frag${red?'r':green?'g':blue?'b':yellow?'y':'s'}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8f3d9"/><stop offset=".35" stop-color="${main}"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs><path d="M24 3 32 16 29 23 40 31 26 45 19 34 7 28 16 19Z" fill="url(#frag${red?'r':green?'g':blue?'b':yellow?'y':'s'})" stroke="#e9e1c9" stroke-width="1.3"/><path d="m24 3 1 20 7-7M25 23 19 34 7 28M25 23l15 8-14 14" fill="none" stroke="#fff7d9" stroke-opacity=".7" stroke-width="1.2"/><path d="M5 10l3 2m31-5 3-2M6 39l4-2" stroke="${main}" stroke-width="2" stroke-linecap="round"/></svg>`;
- return `<svg class="special-art gem-art" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="gem${red?'r':green?'g':blue?'b':yellow?'y':silver?'s':'p'}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffde9"/><stop offset=".28" stop-color="${main}"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs><path d="M15 5h18l11 13-20 26L4 18Z" fill="url(#gem${red?'r':green?'g':blue?'b':yellow?'y':silver?'s':'p'})" stroke="#e9e5d5" stroke-width="1.5"/><path d="M15 5 13 18h22L33 5M4 18h40M13 18l11 26 11-26M24 5v39" fill="none" stroke="#fff7dc" stroke-opacity=".72" stroke-width="1.2"/><path d="m15 8 6 2-5 6z" fill="#fff" opacity=".55"/></svg>`;
+ if(n==="silver coin")return `<svg class="special-art coin-art" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="silverCoin" cx="32%" cy="24%"><stop stop-color="#fff"/><stop offset=".4" stop-color="#dce8f3"/><stop offset="1" stop-color="#53677d"/></radialGradient></defs><circle cx="24" cy="24" r="20" fill="url(#silverCoin)" stroke="#f8edcf" stroke-width="2"/><circle cx="24" cy="24" r="16" fill="none" stroke="#64798e" stroke-width="1.4"/><path d="M29 13c-9-4-16 1-16 7 0 8 18 4 18 12 0 6-8 9-16 5M24 10v28" fill="none" stroke="#52677d" stroke-width="2.8" stroke-linecap="round"/></svg>`;
+ const chest=n.includes("treasure chest"),fragment=n.includes("fragment");
+ const red=n.includes("red")||n.includes("rage")||n.includes("arrogance");
+ const green=n.includes("green")||n.includes("gluttony")||n.includes("sloth");
+ const blue=n.includes("blue")||n.includes("jealousy")||n.includes("leechery");
+ const yellow=n.includes("yellow")||n.includes("avarice")||n.includes("passion");
+ const silver=n.includes("silver");
+ const main=red?"#f16b56":green?"#59d59a":blue?"#55baf0":yellow?"#f3cb64":silver?"#d5e4f2":"#a58af2";
+ const dark=red?"#64252d":green?"#164b3a":blue?"#153b67":yellow?"#71501b":silver?"#43566e":"#39265f";
+ if(chest)return `<svg class="special-art chest-art" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="chestBody${red?'r':green?'g':'b'}" x2="0" y2="1"><stop stop-color="${main}"/><stop offset="1" stop-color="${dark}"/></linearGradient><linearGradient id="chestGold" x2="1" y2="1"><stop stop-color="#fff0b9"/><stop offset=".5" stop-color="#c99543"/><stop offset="1" stop-color="#67401d"/></linearGradient></defs><path d="M5 18 9 9Q24 1 39 9l4 9-5 7H10Z" fill="url(#chestBody${red?'r':green?'g':'b'})" stroke="#f7d99a" stroke-width="1.6"/><path d="M7 21h34v21H7z" rx="3" fill="${dark}" stroke="#e7c17a" stroke-width="1.7"/><path d="M7 21h34v5H7zM21 22h6v20h-6z" fill="url(#chestGold)"/><path d="M10 13q14-9 28 0" fill="none" stroke="#fff4cf" stroke-width="1.4" opacity=".8"/><rect x="18" y="29" width="12" height="10" rx="2" fill="#17110d" stroke="#f5d58d" stroke-width="1.4"/><path d="m24 29 4 5-4 5-4-5z" fill="${main}" stroke="#fff2c7" stroke-width="1.2"/><circle cx="11" cy="31" r="1.5" fill="#f8dfaa"/><circle cx="37" cy="31" r="1.5" fill="#f8dfaa"/></svg>`;
+ if(fragment)return `<svg class="special-art fragment-art" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="fragShard${red?'r':green?'g':blue?'b':yellow?'y':'s'}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".25" stop-color="${main}"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs><path d="M23 2 31 13 28 20 43 27 35 35 27 46 18 35 5 29 14 19Z" fill="url(#fragShard${red?'r':green?'g':blue?'b':yellow?'y':'s'})" stroke="#f7edda" stroke-width="1.6" stroke-linejoin="round"/><path d="m23 2 2 19 6-8M25 21 14 19 5 29l20-8 10 14M25 21l18 6-16 19" fill="none" stroke="#fff" stroke-width="1.5" stroke-opacity=".82"/><path d="m8 9 5 3m25-5-3 5M7 40l5-3" stroke="${main}" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="21" r="2" fill="#fff8d9"/></svg>`;
+ return `<svg class="special-art gem-art" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="gemCut${red?'r':green?'g':blue?'b':yellow?'y':silver?'s':'p'}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".22" stop-color="${main}"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs><path d="M13 4h22l10 13-21 27L3 17Z" fill="url(#gemCut${red?'r':green?'g':blue?'b':yellow?'y':silver?'s':'p'})" stroke="#fff1d2" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 4 10 17h28L35 4M3 17h42M10 17l14 27 14-27M24 4v40" fill="none" stroke="#fff" stroke-width="1.5" stroke-opacity=".78"/><path d="m13 7 8 2-8 7zM35 7l-8 2 8 7z" fill="#fff" opacity=".5"/><path d="m24 4 0 13 14 0" fill="none" stroke="#fff" stroke-width="1.2" opacity=".7"/></svg>`;
 }
 function icon(x){
  let n=x.name.toLowerCase(),g="◆",tone="common";
