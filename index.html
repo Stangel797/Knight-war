@@ -310,11 +310,12 @@ main{grid-template-columns:minmax(0,1fr) 270px;gap:12px}.hero{min-height:112px;p
  <div class="panel"><b>Geliştirme istatistikleri</b><div class="row small" style="margin-top:10px"><span class="muted">Deneme</span><b id="attempts">2</b></div><div class="row small"><span class="muted">Başarı</span><b id="successes">1</b></div><div class="row small"><span class="muted">Başarısızlık</span><b id="failures">0</b></div><div class="row small"><span class="muted">En yüksek geliştirme</span><b id="bestPlus">+0</b></div><div class="row small"><span class="muted">Rekor eşya</span><b id="bestItem" style="text-align:right">Henüz yok</b></div></div>
  <div class="panel"><b>Oyun kaydı</b><p class="small muted">İlerlemen bu tarayıcıda otomatik saklanır. Ayrıca yedek dosyası indirebilir veya önceki yedeği yükleyebilirsin.</p><div class="two"><button id="exportSave">Yedeği indir</button><button id="importBtn">Yedek yükle</button></div><input id="importFile" type="file" accept="application/json" hidden><button class="subtle" style="width:100%;margin-top:8px" id="resetBtn">Yeni oyun başlat</button></div>
  </aside></main>
-<footer>Knight War v5.41 · Depo, Low/Middle Class ekipmanlar ve gelişmiş iksir sistemi</footer>
+<footer>Knight War v5.42 · Hesap ve karakter seçimi</footer>
 </div>
 <script>
 "use strict";
-const SAVE_KEY="darkmine_save_v1";
+const KW_ACTIVE_CONTEXT=(()=>{try{return JSON.parse(localStorage.getItem("kw_active_context_v1")||"null")}catch(e){return null}})();
+const SAVE_KEY=KW_ACTIVE_CONTEXT&&KW_ACTIVE_CONTEXT.accountId&&KW_ACTIVE_CONTEXT.characterId?`kw_character_save_${KW_ACTIVE_CONTEXT.accountId}_${KW_ACTIVE_CONTEXT.characterId}`:"darkmine_save_v1";
 const SAVE_VERSION=34;
 const COIN_CAP=2100000000;
 const COIN_VALUES={"Gold Bar":100000000,"Silver Bar":10000000,"Gold Coin":1000000};
@@ -1545,5 +1546,55 @@ if(state.afk)processAfk(true);
 setInterval(()=>{if(state.afk){processAfk(true);updateMiningProgress();}},1000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&state.afk)processAfk(true);});
 </script>
+
+<style>
+#kwAccountGate{position:fixed;inset:0;z-index:99999;display:none;overflow:auto;padding:24px 14px;background:radial-gradient(ellipse at 50% 0,#3b2a18 0,#17110c 48%,#090807 100%);color:#eee4d4}
+#kwAccountGate .kw-auth-shell{width:min(760px,100%);margin:4vh auto;border:1px solid #80633d;border-radius:18px;background:linear-gradient(145deg,#211a13,#100d0a);box-shadow:0 25px 90px #000b;padding:clamp(18px,4vw,34px)}
+#kwAccountGate .kw-auth-brand{text-align:center;margin-bottom:22px}.kw-auth-brand h1{font-size:clamp(30px,6vw,46px);letter-spacing:4px;color:#f0d29a;margin:0}.kw-auth-brand p{color:#b8a78d;margin:4px 0;font-size:12px;letter-spacing:2px}
+#kwAccountGate h2{color:#f0d29a;margin:0 0 8px;font-size:22px}#kwAccountGate .kw-auth-muted{color:#b8a78d;font-size:13px;margin:0 0 16px}
+#kwAccountGate input,#kwAccountGate select{width:100%;padding:12px;border:1px solid #5b462c;border-radius:9px;background:#100d0a;color:#f4e8d2;margin:5px 0 12px;outline:none}
+#kwAccountGate label{font-size:12px;color:#d5c19d}#kwAccountGate .kw-auth-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}#kwAccountGate button{min-height:43px}#kwAccountGate .kw-auth-error{color:#f09b8c;min-height:20px;font-size:12px;margin-top:8px}
+.kw-race-grid,.kw-class-grid,.kw-character-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.kw-choice{padding:16px 12px;border:1px solid #59452e;border-radius:12px;background:linear-gradient(145deg,#302417,#17110c);text-align:center;cursor:pointer;min-height:125px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}.kw-choice strong{font-size:18px;color:#f0d29a}.kw-choice span{font-size:11px;color:#b8a78d}.kw-choice.selected{border-color:#e0b66c;box-shadow:inset 0 0 0 1px #e0b66c,0 0 18px #c99b4b22;background:linear-gradient(145deg,#49351e,#21170e)}
+.kw-character-slot{min-height:145px;position:relative}.kw-character-slot .kw-slot-icon{font-size:34px}.kw-character-slot .kw-slot-empty{font-size:12px;color:#a99b88}.kw-character-slot small{color:#c4af8b}.kw-auth-warning{padding:10px;border:1px solid #69502e;background:#241a10;border-radius:8px;color:#cbb894;font-size:11px;margin-top:16px}
+#kwAccountGate .kw-auth-footer{font-size:10px;color:#877862;text-align:center;margin-top:18px}
+@media(max-width:520px){#kwAccountGate{padding:12px 8px}.kw-race-grid,.kw-class-grid,.kw-character-grid{gap:7px}.kw-choice{padding:12px 7px;min-height:118px}.kw-choice strong{font-size:15px}}
+</style>
+<div id="kwAccountGate" aria-live="polite"><div class="kw-auth-shell"><div class="kw-auth-brand"><h1>KNIGHT WAR</h1><p>THE WORLD OF ADVENTURE</p></div><div id="kwAuthContent"></div><div id="kwAuthError" class="kw-auth-error"></div><div class="kw-auth-warning">Bu sürümde hesaplar ve şifreler yalnızca bu tarayıcının yerel depolamasında tutulur. Gerçek sunucu doğrulaması veya cihazlar arası hesap erişimi sağlamaz. Gerçek hesap altyapısı oyun tamamlandığında eklenecektir.</div><div class="kw-auth-footer">KNIGHT WAR · v5.42 · LOCAL ACCOUNT TEST</div></div></div>
+<script>
+(()=>{
+ const gate=document.getElementById('kwAccountGate'),content=document.getElementById('kwAuthContent'),error=document.getElementById('kwAuthError');
+ const ACCOUNT_KEY='kw_local_accounts_v1',ACTIVE_KEY='kw_active_context_v1';
+ const read=()=>{try{return JSON.parse(localStorage.getItem(ACCOUNT_KEY)||'{}')}catch(e){return {}}};
+ const write=db=>localStorage.setItem(ACCOUNT_KEY,JSON.stringify(db));
+ const safe=s=>String(s||'').trim();
+ let accountId='',selectedRace='',selectedJob='Warrior';
+ function show(){gate.style.display='block';document.querySelector('.wrap').style.display='none';}
+ function fail(t){error.textContent=t}
+ function auth(){show();content.innerHTML=`<h2>Hesabına giriş yap</h2><p class="kw-auth-muted">Yeni hesap oluştur veya mevcut yerel hesabınla devam et.</p><label for="kwLoginId">Kullanıcı ID</label><input id="kwLoginId" autocomplete="username" maxlength="24" placeholder="Kullanıcı ID"><label for="kwLoginPass">Şifre</label><input id="kwLoginPass" type="password" autocomplete="current-password" maxlength="64" placeholder="Şifre"><div class="kw-auth-actions"><button class="primary" id="kwLogin">GİRİŞ YAP</button><button id="kwRegister">YENİ HESAP OLUŞTUR</button></div>`;
+ document.getElementById('kwLogin').onclick=()=>{const id=safe(document.getElementById('kwLoginId').value).toLowerCase(),pw=document.getElementById('kwLoginPass').value,db=read();if(!id||!pw)return fail('Kullanıcı ID ve şifre gir.');if(!db[id]||db[id].password!==pw)return fail('Kullanıcı ID veya şifre hatalı.');accountId=id;if(!db[id].race)race();else characters();};
+ document.getElementById('kwRegister').onclick=()=>{const id=safe(document.getElementById('kwLoginId').value).toLowerCase(),pw=document.getElementById('kwLoginPass').value;if(!/^[a-z0-9_]{3,24}$/.test(id))return fail('ID 3-24 karakter olmalı; İngilizce harf, rakam ve _ kullan.');if(pw.length<4)return fail('Şifre en az 4 karakter olmalı.');const db=read();if(db[id])return fail('Bu kullanıcı ID zaten kayıtlı.');db[id]={password:pw,race:null,characters:[],createdAt:Date.now()};write(db);accountId=id;race();};}
+ function race(){show();selectedRace='';content.innerHTML=`<h2>Irkını seç</h2><p class="kw-auth-muted">Bu seçim hesabına bağlanır ve karakterlerinin ırkını belirler.</p><div class="kw-race-grid"><div class="kw-choice" data-race="El Morad"><div class="kw-slot-icon">🛡️</div><strong>EL MORAD</strong><span>İnsan Krallığı</span></div><div class="kw-choice" data-race="Karus"><div class="kw-slot-icon">👹</div><strong>KARUS</strong><span>Orklar ve karanlık savaşçılar</span></div></div><div class="kw-auth-actions"><button class="primary" id="kwRaceContinue" disabled>DEVAM ET</button><button id="kwLogout">GERİ DÖN</button></div>`;
+ content.querySelectorAll('[data-race]').forEach(el=>el.onclick=()=>{selectedRace=el.dataset.race;content.querySelectorAll('[data-race]').forEach(x=>x.classList.toggle('selected',x===el));document.getElementById('kwRaceContinue').disabled=false;});
+ document.getElementById('kwRaceContinue').onclick=()=>{if(!selectedRace)return;const db=read();db[accountId].race=selectedRace;write(db);characters();};document.getElementById('kwLogout').onclick=auth;}
+ const classes=[['Warrior','⚔️','Yakın dövüş ve yüksek dayanıklılık'],['Rogue','🏹','Hız, çeviklik ve kritik saldırı'],['Mage','🔮','Element büyüleri ve yüksek hasar'],['Priest','✨','İyileştirme, destek ve kutsama']];
+ function characters(){show();const db=read(),a=db[accountId];content.innerHTML=`<div class="row"><div><h2>Karakter seçimi</h2><p class="kw-auth-muted">${a.race} · ${accountId}</p></div><button id="kwLogout">ÇIKIŞ</button></div><div class="kw-character-grid">${[0,1,2,3].map(i=>{const c=a.characters[i];return `<div class="kw-choice kw-character-slot" data-slot="${i}">${c?`<div class="kw-slot-icon">${classes.find(x=>x[0]===c.job)?.[1]||'♙'}</div><strong>${escapeHtml(c.name)}</strong><small>${escapeHtml(c.job)} · ${escapeHtml(c.race)}</small><span>Karakter ${i+1}</span><button class="primary kw-enter" data-char="${c.id}">OYUNA GİR</button>`:`<div class="kw-slot-icon">＋</div><strong>BOŞ SLOT</strong><span class="kw-slot-empty">Karakter ${i+1}</span><button class="kw-create" data-create="${i}">KARAKTER OLUŞTUR</button>`}</div>`}).join('')}</div><p class="kw-auth-muted">${a.characters.length} / 4 karakter oluşturuldu.</p>`;
+ document.getElementById('kwLogout').onclick=()=>{localStorage.removeItem(ACTIVE_KEY);auth();};
+ content.querySelectorAll('[data-create]').forEach(b=>b.onclick=()=>createCharacter(Number(b.dataset.create)));
+ content.querySelectorAll('[data-char]').forEach(b=>b.onclick=()=>enterCharacter(b.dataset.char));}
+ function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ function createCharacter(slot){const db=read(),a=db[accountId];if(a.characters.length>=4)return fail('Bir hesapta en fazla 4 karakter olabilir.');selectedJob='Warrior';content.innerHTML=`<h2>Yeni karakter oluştur</h2><p class="kw-auth-muted">${a.race} · Karakter slotu ${slot+1}</p><label>Karakter adı</label><input id="kwNewName" maxlength="16" placeholder="Karakter adı"><h3 style="color:#e4c48c;font-size:14px">Sınıfını seç</h3><div class="kw-class-grid">${classes.map(c=>`<div class="kw-choice ${c[0]==='Warrior'?'selected':''}" data-job="${c[0]}"><div class="kw-slot-icon">${c[1]}</div><strong>${c[0]}</strong><span>${c[2]}</span></div>`).join('')}</div><div class="kw-auth-actions"><button class="primary" id="kwCreateConfirm">KARAKTERİ OLUŞTUR</button><button id="kwBackChars">GERİ</button></div>`;
+ content.querySelectorAll('[data-job]').forEach(el=>el.onclick=()=>{selectedJob=el.dataset.job;content.querySelectorAll('[data-job]').forEach(x=>x.classList.toggle('selected',x===el));});
+ document.getElementById('kwBackChars').onclick=characters;document.getElementById('kwCreateConfirm').onclick=()=>{const name=safe(document.getElementById('kwNewName').value);if(name.length<3)return fail('Karakter adı en az 3 karakter olmalı.');if(a.characters.some(c=>c.name.toLowerCase()===name.toLowerCase()))return fail('Bu hesapta aynı isimde karakter var.');const id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);a.characters.push({id,name,job:selectedJob,race:a.race,slot,createdAt:Date.now()});write(db);
+ // İlk karakterde önceki tek oyunculu kaydı koru ve karaktere aktar.
+ const legacy=localStorage.getItem('darkmine_save_v1');const saveKey=`kw_character_save_${accountId}_${id}`;let initial=null;try{initial=legacy?JSON.parse(legacy):null}catch(e){}if(initial&&typeof initial==='object'&&Array.isArray(initial.items)){initial.character={...(initial.character||{}),name,created:true,race:a.race,job:selectedJob};localStorage.setItem(saveKey,JSON.stringify(initial));}else{const base={level:1,xp:0,coins:20000000,bankCoins:0,mines:0,region:'Crystal Cave',tab:'character',selected:1,nextId:5,character:{name,created:true,race:a.race,job:selectedJob,gender:'Male',str:60,dex:60,int:60,hp:60,mp:60,statPoints:0}};localStorage.setItem(saveKey,JSON.stringify(base));}characters();};}
+ function enterCharacter(id){const db=read(),a=db[accountId],c=a.characters.find(x=>x.id===id);if(!c)return fail('Karakter bulunamadı.');localStorage.setItem(ACTIVE_KEY,JSON.stringify({accountId,characterId:id}));location.reload();}
+ function escapeIfNeeded(){const ctx=(()=>{try{return JSON.parse(localStorage.getItem(ACTIVE_KEY)||'null')}catch(e){return null}})();if(ctx&&ctx.accountId&&ctx.characterId){const db=read(),a=db[ctx.accountId],c=a&&a.characters.find(x=>x.id===ctx.characterId);if(c){gate.style.display='none';document.querySelector('.wrap').style.display='';return;}localStorage.removeItem(ACTIVE_KEY);}auth();}
+ // Oyun içinden karakter seçimine dönmek için küçük sabit kontrol.
+ function addSwitch(){const b=document.createElement('button');b.textContent='Karakter değiştir';b.id='kwSwitchCharacter';b.style.cssText='position:fixed;right:10px;bottom:10px;z-index:9998;font-size:10px;padding:7px 9px;opacity:.82';b.onclick=()=>{localStorage.removeItem(ACTIVE_KEY);accountId=KW_ACTIVE_CONTEXT?.accountId||accountId;characters();};document.body.appendChild(b);}
+ if(KW_ACTIVE_CONTEXT&&KW_ACTIVE_CONTEXT.accountId)accountId=KW_ACTIVE_CONTEXT.accountId;escapeIfNeeded();if(KW_ACTIVE_CONTEXT&&document.querySelector('.wrap').style.display!=='none')addSwitch();
+})();
+</script>
+
 </body>
 </html>
